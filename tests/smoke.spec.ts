@@ -54,11 +54,12 @@ test.describe('reduced motion', () => {
   });
 });
 
-test('fonts are self-hosted (no third-party font requests)', async ({ page }) => {
+test('fonts are self-hosted (no third-party requests)', async ({ page, baseURL }) => {
+  const siteHost = new URL(baseURL ?? 'http://127.0.0.1').hostname;
   const external: string[] = [];
   page.on('request', (req) => {
     const url = new URL(req.url());
-    if (url.hostname !== '127.0.0.1') external.push(req.url());
+    if (url.hostname !== siteHost) external.push(req.url());
   });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
