@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jason Souvinette — Offquest (v4)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Mrs+Saint+Delafield&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F1E8}
+a{color:#A9441A;text-decoration:none}a:hover{color:#7E3212}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #C2541B;outline-offset:3px;border-radius:10px}
+.o{transform-box:view-box;transform-origin:92px 92px}
+.key{transition:transform .12s ease,box-shadow .12s ease}
+.key:active{transform:translateY(2px)!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.28)!important}
+.coin{position:relative;overflow:hidden}.coin .shine{position:absolute;top:0;bottom:0;left:0;width:40%;transform:translateX(-140%) skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+.coin:hover .shine{transform:translateX(320%) skewX(-20deg);transition:transform .8s ease}
+.pron .hint{opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}.pron:hover .hint,.pron:focus .hint{opacity:1;transform:none}
+@keyframes wf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes wf-tumble{0%{transform:rotate(0) scaleY(.3)}50%{transform:rotate(180deg) scaleY(1)}100%{transform:rotate(360deg) scaleY(.3)}}
+@keyframes wf-north{0%{transform:rotate(-720deg)}68%{transform:rotate(16deg)}84%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+@keyframes wf-ping{0%{box-shadow:0 0 0 0 rgba(194,84,27,.55)}100%{box-shadow:0 0 0 14px rgba(194,84,27,0)}}
+@keyframes wf-packet{0%{left:0%;opacity:0}8%,92%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes wf-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes wf-scan{0%{top:0;opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes wf-reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wf-nodA{0%,100%{transform:rotate(0)}25%,65%{transform:rotate(16deg)}45%,85%{transform:rotate(-4deg)}}
+@keyframes wf-nodB{0%,100%{transform:rotate(0)}25%,65%{transform:rotate(16deg)}45%,85%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E1C1A; background-color: #F5F1E8; background-image: radial-gradient(rgba(30,28,26,0.045) 1px, transparent 1.2px); background-size: 4px 4px; font-size: 16px; line-height: 1.55">
+
+<header style="border-bottom: 1px solid #E2DACB; background: rgba(245,241,232,0.92)">
+<nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 12px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #1E1C1A">
+<svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true" style="--bg: #F5F1E8"><path d="M 121 142.2 A 58 58 0 1 1 142.2 121" fill="none" stroke="#1E1C1A" stroke-width="16"></path><polygon points="74,74 123,97 184,184 101,119" fill="#C2541B" style="stroke: var(--bg)" stroke-width="8" stroke-linejoin="round"></polygon><polygon points="74,74 123,97 184,184" fill="#8E3A10"></polygon><circle cx="92" cy="92" r="8" fill="#1E1C1A" style="stroke: var(--bg)" stroke-width="4"></circle></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.08em">OFFQUEST</span>
+</a>
+<div aria-live="polite" aria-label="Current bearing" style="display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid #D6CDBC; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4A433B">
+<span style="display: flex; height: 1.3em; line-height: 1.3em; overflow: hidden; color: #1E1C1A; font-weight: 500">
+<sc-for list="{{digits}}" as="dg" hint-placeholder-count="3">
+<span style="display: flex; flex-direction: column; transform: translateY({{dg.y}}em); transition: transform 0.7s cubic-bezier(.3,1.25,.5,1)"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span>
+</sc-for>
+</span>
+<span>° {{bearing.c}} · {{bearing.n}}</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 600">
+<button type="button" class="key" onClick="{{toggleHurry}}" aria-pressed="{{hurry}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid {{hurryBorder}}; background: {{hurryBg}}; color: {{hurryFg}}; font: inherit; cursor: pointer">In a hurry?</button>
+<button type="button" class="key" onClick="{{openSite}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #1E1C1A; background: #1E1C1A; color: #F5F1E8; font: inherit; cursor: pointer">X-Ray this site</button>
+<button type="button" class="key" aria-label="Switch to dark theme" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #D6CDBC; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1C1A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+</div>
+</nav>
+</header>
+
+<sc-if value="{{site}}" hint-placeholder-val="{{ false }}">
+<section aria-label="X-Ray of this website" style="background-color: #171513; color: #F5F1E8; background-image: linear-gradient(rgba(224,116,58,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(224,116,58,0.08) 1px, transparent 1px); background-size: 24px 24px; animation: wf-reveal 0.6s ease-out">
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 40px)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F0A77E; letter-spacing: 0.06em">X-RAY · THIS WEBSITE · MEASURED IN YOUR BROWSER JUST NOW</div>
+<button type="button" class="key" onClick="{{closeSite}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #4A443D; background: transparent; color: #F5F1E8; font: inherit; font-weight: 600; cursor: pointer">Close</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 20px">
+<div style="border: 1px solid #4A443D; border-radius: 12px; padding: 16px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600">{{perf.kb}}</div><div style="font-size: 13px; color: #C9BFAE">KB transferred</div></div>
+<div style="border: 1px solid #4A443D; border-radius: 12px; padding: 16px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600">{{perf.ms}}</div><div style="font-size: 13px; color: #C9BFAE">ms to interactive</div></div>
+<div style="border: 1px solid #4A443D; border-radius: 12px; padding: 16px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600">{{perf.req}}</div><div style="font-size: 13px; color: #C9BFAE">requests</div></div>
+<div style="border: 1px solid #4A443D; border-radius: 12px; padding: 16px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600">{{perf.nodes}}</div><div style="font-size: 13px; color: #C9BFAE">page elements</div></div>
+<div style="border: 1px solid #E0743A; border-radius: 12px; padding: 16px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600">$0</div><div style="font-size: 13px; color: #C9BFAE">hosting / month (planned)</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; font-size: 14px">
+<span style="padding: 10px 14px; border: 1px solid #4A443D; border-radius: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C9BFAE">PAGES · </span>Cloudflare Pages</span><span aria-hidden="true" style="color: #E0743A">→</span>
+<span style="padding: 10px 14px; border: 1px solid #4A443D; border-radius: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C9BFAE">WAYFINDER · </span>Worker + Knowledge Assistant (RAG)</span><span aria-hidden="true" style="color: #E0743A">→</span>
+<span style="padding: 10px 14px; border: 1px solid #4A443D; border-radius: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C9BFAE">STATUS · </span>scheduled health checks</span>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{hurry}}" hint-placeholder-val="{{ false }}">
+<section aria-label="The 30-second version" style="max-width: 900px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 40px) 96px; animation: wf-pop 0.35s ease-out">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B5E4F; letter-spacing: 0.06em">THE 30-SECOND VERSION</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 5vw, 56px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05">Jason Souvinette builds AI products end to end.</h1>
+<div style="margin-top: 32px; border-top: 1px solid #E2DACB">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid #E2DACB"><strong style="flex: 0 0 220px">Thanh Việt</strong><span style="flex: 1 1 300px; color: #4A433B">Speech AI. Rebuilt scoring: native pass rate 33% → 94%.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid #E2DACB"><strong style="flex: 0 0 220px">Georgia Data Explorer</strong><span style="flex: 1 1 300px; color: #4A433B">1,518 indicators on one map with AI search. $0/month.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid #E2DACB"><strong style="flex: 0 0 220px">Wyrd Engine</strong><span style="flex: 1 1 300px; color: #4A433B">Multi-agent research with approval gates. 212 tests.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid #E2DACB"><strong style="flex: 0 0 220px">Knowledge Assistant</strong><span style="flex: 1 1 300px; color: #4A433B">RAG with page-level citations. Live.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid #E2DACB"><strong style="flex: 0 0 220px">touch grass</strong><span style="flex: 1 1 300px; color: #4A433B">Live game with Stripe payments and server-verified scores.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px"><a class="key" href="mailto:[YOUR EMAIL]" style="min-height: 48px; display: flex; align-items: center; padding: 0 22px; border-radius: 12px; background: #C2541B; color: #FFFFFF; font-weight: 600">Email Jason</a><button type="button" class="key" onClick="{{toggleHurry}}" style="min-height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid #D6CDBC; background: transparent; font: inherit; font-weight: 600; cursor: pointer">Show me everything</button></div>
+</section>
+</sc-if>
+
+<sc-if value="{{full}}" hint-placeholder-val="{{ true }}">
+<section ref="{{refTop}}" id="top" onMouseMove="{{onHeroMove}}" style="max-width: 1240px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 40px) 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 18px; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="display: inline-flex; justify-content: flex-end; min-width: 4.2em; color: #C2541B; font-weight: 600">
+<sc-if value="{{g0}}" hint-placeholder-val="{{ true }}"><span style="animation: wf-pop 0.35s ease-out">Hi,</span></sc-if>
+<sc-if value="{{g1}}" hint-placeholder-val="{{ false }}"><span lang="vi" style="animation: wf-pop 0.35s ease-out">Xin chào,</span></sc-if>
+<sc-if value="{{g2}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; animation: wf-pop 0.35s ease-out"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2541B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Hello in ASL"><path d="M7 12V5.5a1.4 1.4 0 0 1 2.8 0V11"></path><path d="M9.8 10.5V4a1.4 1.4 0 0 1 2.8 0v6.5"></path><path d="M12.6 10.5V4.8a1.4 1.4 0 0 1 2.8 0V11"></path><path d="M15.4 11V7.3a1.4 1.4 0 0 1 2.8 0V14a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.6-2.2L3.6 15.6a1.5 1.5 0 0 1 2.3-1.9L7 15"></path></svg><span style="font-size: 14px; font-family: 'JetBrains Mono', monospace">(ASL)</span></span></sc-if>
+</span>
+<span>I'm</span>
+<span class="pron" tabindex="0" title="Pronounced sue-veh-NET" style="position: relative; border-bottom: 1.5px dotted #A9441A; cursor: help; outline-offset: 4px">Jason Souvinette.<span class="hint" style="position: absolute; left: 0; top: 100%; margin-top: 6px; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F5F1E8; background: #1E1C1A; padding: 4px 8px; border-radius: 6px">sue · veh · NET</span></span>
+</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(44px, 6.6vw, 88px); line-height: 0.98; letter-spacing: -0.045em">I build things that think, respond, and <span style="color: #C2541B">work.</span></h1>
+<label for="ask4" style="display: block; margin-top: 38px; font-size: 13px; font-weight: 600; color: #4A433B">Ask the Wayfinder</label>
+<div style="margin-top: 8px; max-width: 620px; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #D6CDBC; border-radius: 14px; padding: 6px 6px 6px 16px; box-shadow: 0 12px 32px -18px rgba(30,28,26,0.35)">
+<input ref="{{refAsk}}" id="ask4" type="text" placeholder="What's the hardest problem he's solved?" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; color: #1E1C1A; background: transparent; padding: 10px 0">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B5E4F; border: 1px solid #D6CDBC; border-radius: 6px; padding: 3px 7px">⌘K</span>
+<span onMouseMove="{{nearAsk}}" onMouseLeave="{{awayAsk}}" style="display: inline-block; padding: 18px; margin: -18px"><button type="button" class="key" style="transform: translate({{mAsk.x}}px, {{mAsk.y}}px); transition: transform 0.25s cubic-bezier(.3,1.4,.5,1); height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 10px; background: #1E1C1A; color: #F5F1E8; font: inherit; font-weight: 600; cursor: pointer"><svg width="20" height="20" viewBox="0 0 200 200" aria-hidden="true"><g style="transform-box: view-box; transform-origin: 100px 100px; transform: rotate({{mAsk.a}}deg); transition: transform 0.3s cubic-bezier(.3,1.5,.5,1)"><polygon points="14,100 100,70 190,100 100,130" fill="#E0743A"></polygon><polygon points="14,100 100,100 190,100 100,130" fill="#E0743A" opacity="0.6"></polygon></g></svg>Ask</button></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px">
+<span onMouseMove="{{nearTour}}" onMouseLeave="{{awayTour}}" style="display: inline-block; padding: 18px; margin: -18px"><a ref="{{refTour}}" class="key" href="#work" style="transform: translate({{mTour.x}}px, {{mTour.y}}px); transition: transform 0.25s cubic-bezier(.3,1.4,.5,1); min-height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; border-radius: 999px; background: #1E1C1A; color: #F5F1E8; font-size: 14px; font-weight: 600; animation: wf-ping 1.1s ease-out 1.8s 2"><svg width="20" height="20" viewBox="0 0 200 200" aria-hidden="true"><g style="transform-box: view-box; transform-origin: 100px 100px; transform: rotate({{mTour.a}}deg); transition: transform 0.3s cubic-bezier(.3,1.5,.5,1)"><polygon points="14,100 100,70 190,100 100,130" fill="#E0743A"></polygon><polygon points="14,100 100,100 190,100 100,130" fill="#E0743A" opacity="0.6"></polygon></g></svg>Take the 2-minute tour</a></span>
+<a class="key" href="#arcade" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; border: 1px solid #D6CDBC; color: #4A433B; font-size: 14px">Play a game</a>
+<a class="key" href="#work" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; border: 1px solid #D6CDBC; color: #4A433B; font-size: 14px">Open an X-Ray</a>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<svg ref="{{wfRef}}" width="360" height="360" viewBox="0 0 200 200" role="img" aria-label="The Wayfinder, following your cursor" style="max-width: 100%; height: auto; --bg: #F5F1E8"><g class="o" style="animation: wf-float 5s ease-in-out infinite"><g class="o" style="animation: wf-tumble 9s linear infinite"><circle cx="92" cy="92" r="82" fill="none" stroke="#1E1C1A" stroke-width="1.2" opacity="0.25"></circle></g><path d="M 121 142.2 A 58 58 0 1 1 142.2 121" fill="none" stroke="#1E1C1A" stroke-width="14"></path><g class="o" style="animation: wf-north 1.8s cubic-bezier(.25,.8,.3,1) both"><g class="o" style="transform: rotate({{needle}}deg); transition: transform 0.45s cubic-bezier(.3,1.4,.5,1)"><polygon points="74,74 123,97 184,184 101,119" fill="#C2541B" style="stroke: var(--bg)" stroke-width="8" stroke-linejoin="round"></polygon><polygon points="74,74 123,97 184,184" fill="#8E3A10"></polygon></g></g><circle cx="92" cy="92" r="7" fill="#1E1C1A" style="stroke: var(--bg)" stroke-width="4"></circle></g></svg>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B5E4F">000° N · MOVE YOUR CURSOR</p>
+</div>
+</section>
+
+<section ref="{{refWork}}" id="work" style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px) 96px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 20px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600; letter-spacing: -0.02em">Work</h2><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B5E4F">045° NE</span></div>
+
+<article onMouseEnter="{{hoverThanh}}" style="border-radius: 24px; overflow: hidden; background: {{cardBg}}; color: {{cardFg}}; border: 1px solid {{rule}}; transition: background 0.4s, color 0.4s, border-color 0.4s">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 28px">
+<div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.02em">Thanh Việt</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{muted}}">SPEECH AI · LIVE</span></div>
+<button type="button" class="key" onClick="{{toggleXray}}" onMouseEnter="{{hoverXray}}" aria-pressed="{{xray}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px 0 16px; border-radius: 999px; border: 1px solid {{rule}}; background: transparent; color: {{cardFg}}; font: inherit; font-weight: 600; cursor: pointer">X-Ray
+<span style="position: relative; width: 42px; height: 24px; border-radius: 999px; background: #CFC6B6; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{fillW}}; background: #C2541B; transition: width 0.35s cubic-bezier(.4,0,.2,1)"></span><span style="position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 999px; background: #F5F1E8; box-shadow: 0 1px 2px rgba(0,0,0,.3); transform: translateX({{knobX}}px); transition: transform 0.4s cubic-bezier(.3,1.8,.5,1)"></span></span>
+</button>
+</div>
+
+<sc-if value="{{productView}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; margin: 0 14px 14px; border-radius: 16px; overflow: hidden; animation: wf-pop 0.3s ease-out">
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 8; background: #E6DFD0; color: #4A433B; display: flex; align-items: center; justify-content: center; font-size: 15px">Looping clip: a learner speaking, needle swinging</div>
+<div style="position: absolute; right: 20px; bottom: 20px; width: min(340px, calc(100% - 40px)); background: rgba(30,28,26,0.92); color: #F5F1E8; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F0A77E; letter-spacing: 0.06em">TRY IT · SAY "MÁ"</div>
+<div style="height: 46px; border-radius: 10px; background: #2E2A26; position: relative; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #4A443D"></div><div style="position: absolute; left: 58%; top: 7px; bottom: 7px; width: 3px; border-radius: 2px; background: #E0743A"></div><div style="position: absolute; right: 10px; top: 13px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9BFAE">rising ↗</div></div>
+<button type="button" class="key" style="min-height: 44px; border-radius: 10px; border: 0; background: #C2541B; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 3px 0 #7E3212">Turn on microphone</button>
+</div>
+<span style="position: absolute; left: 20px; bottom: 20px; padding: 6px 12px; border-radius: 999px; background: #F5F1E8; font-size: 14px; font-weight: 600">33% → 94% native pass rate</span>
+</div>
+</sc-if>
+
+<sc-if value="{{xray}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; margin: 0 14px 14px; border-radius: 16px; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 3px; background: #F0A77E; box-shadow: 0 0 18px 4px rgba(224,116,58,0.7); z-index: 2; animation: wf-scan 0.8s ease-in forwards"></div>
+<div style="padding: 28px; background-color: #171513; background-image: linear-gradient(rgba(224,116,58,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(224,116,58,0.08) 1px, transparent 1px); background-size: 24px 24px; animation: wf-reveal 0.8s ease-in">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 22px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F0A77E; letter-spacing: 0.06em">REQUEST PATH · VOICE → SCORE · CLICK A PART</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9BFAE">audio → pitch contour → score</div></div>
+<div style="position: relative">
+<div aria-hidden="true" style="position: absolute; left: 4%; right: 4%; top: 50%; height: 2px; background: #4A443D"><div style="position: absolute; top: -4px; width: 10px; height: 10px; border-radius: 999px; background: #E0743A; box-shadow: 0 0 12px #E0743A; animation: wf-packet 2.6s linear infinite"></div></div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px">
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="4">
+<button type="button" class="key" onClick="{{n.pick}}" aria-pressed="{{n.on}}" style="text-align: left; font: inherit; color: #F5F1E8; cursor: pointer; background: {{n.bg}}; border: 1px solid {{n.border}}; border-radius: 14px; padding: 16px; min-height: 120px; display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s, background 0.2s"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C9BFAE; letter-spacing: 0.05em">{{n.tech}}</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600">{{n.title}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #F0A77E; margin-top: auto">{{n.metric}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 24px; border-top: 1px solid #3D3732; padding-top: 20px">
+<div style="flex: 2 1 380px; min-width: 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F0A77E; letter-spacing: 0.06em">{{node.tech}}</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; margin-top: 4px">{{node.title}}</div><p style="margin: 8px 0 0; color: #E4DCCD">{{node.desc}}</p></div>
+<div style="flex: 1 1 260px; min-width: 0; background: #23201D; border: 1px solid #3D3732; border-radius: 12px; padding: 16px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9BFAE; letter-spacing: 0.06em">WHY IT'S BUILT THIS WAY</div><p style="margin: 8px 0 0; font-size: 15px; color: #F5F1E8">{{node.why}}</p></div>
+</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: #23201D; border-radius: 12px; padding: 14px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F0A77E">THE HARD PART</span><span style="flex: 1 1 300px; color: #E4DCCD; font-size: 15px">The first scoring rule failed native speakers on two-thirds of words. I rebuilt it around PhoWhisper plus native pitch contours.</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #F5F1E8">33% → 94%</span></div>
+</div>
+</div>
+</sc-if>
+</article>
+
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 24px">
+<article onMouseEnter="{{hoverGis}}" style="flex: 1 1 320px; min-width: 0; border-radius: 20px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2DACB; display: flex; flex-direction: column">
+<div style="position: relative"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #E3E6DC; color: #4A433B; display: flex; align-items: center; justify-content: center; font-size: 14px">Live map clip</div><span style="position: absolute; left: 14px; top: 14px; padding: 4px 10px; border-radius: 999px; background: #F5F1E8; font-family: 'JetBrains Mono', monospace; font-size: 11px">MAPS + AI SEARCH</span></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Georgia Data Explorer</h3><p style="margin: 0; color: #4A433B; font-size: 15px">1,518 indicators on one map. $0/month.</p><div style="display: flex; gap: 10px; margin-top: auto; padding-top: 10px"><a class="key" href="https://demo.offquest-dev.app" style="min-height: 44px; display: flex; align-items: center; padding: 0 16px; border-radius: 10px; background: #1E1C1A; color: #F5F1E8; font-weight: 600">Explore ↗</a><button type="button" class="key" onMouseEnter="{{hoverXray}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D6CDBC; background: transparent; font: inherit; font-weight: 600; cursor: pointer">X-Ray</button></div></div>
+</article>
+<article onMouseEnter="{{hoverWyrd}}" style="flex: 1 1 320px; min-width: 0; border-radius: 20px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2DACB; display: flex; flex-direction: column">
+<div style="position: relative"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #E9E1D3; color: #4A433B; display: flex; align-items: center; justify-content: center; font-size: 14px">Agents at work clip</div><span style="position: absolute; left: 14px; top: 14px; padding: 4px 10px; border-radius: 999px; background: #F5F1E8; font-family: 'JetBrains Mono', monospace; font-size: 11px">MULTI-AGENT</span></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Wyrd Engine</h3><p style="margin: 0; color: #4A433B; font-size: 15px">Research agents that ask before they act. 41/41 claims verified.</p><div style="display: flex; gap: 10px; margin-top: auto; padding-top: 10px"><a class="key" href="#video-wyrd" style="min-height: 44px; display: flex; align-items: center; padding: 0 16px; border-radius: 10px; background: #1E1C1A; color: #F5F1E8; font-weight: 600">Watch it run</a><button type="button" class="key" onMouseEnter="{{hoverXray}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D6CDBC; background: transparent; font: inherit; font-weight: 600; cursor: pointer">X-Ray</button></div></div>
+</article>
+<article onMouseEnter="{{hoverRag}}" style="flex: 1 1 320px; min-width: 0; border-radius: 20px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2DACB; display: flex; flex-direction: column">
+<div style="position: relative"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #E8E2DA; color: #4A433B; display: flex; align-items: center; justify-content: center; font-size: 14px">Answer + citation clip</div><span style="position: absolute; left: 14px; top: 14px; padding: 4px 10px; border-radius: 999px; background: #F5F1E8; font-family: 'JetBrains Mono', monospace; font-size: 11px">RAG</span></div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Knowledge Assistant</h3><p style="margin: 0; color: #4A433B; font-size: 15px">Answers with page citations. It's the Wayfinder's brain.</p><div style="display: flex; gap: 10px; margin-top: auto; padding-top: 10px"><a class="key" href="#ask4" style="min-height: 44px; display: flex; align-items: center; padding: 0 16px; border-radius: 10px; background: #1E1C1A; color: #F5F1E8; font-weight: 600">Ask it</a><button type="button" class="key" onMouseEnter="{{hoverXray}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D6CDBC; background: transparent; font: inherit; font-weight: 600; cursor: pointer">X-Ray</button></div></div>
+</article>
+</div>
+</section>
+
+<section ref="{{refArcade}}" data-k="arcade" id="arcade" onMouseEnter="{{hoverArcade}}" style="position: relative; overflow: hidden; background-color: #1E1C1A; color: #F5F1E8">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(245,241,232,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(245,241,232,0.05) 1px, transparent 1px); background-size: 32px 32px; clip-path: {{gridClip}}; transition: clip-path 1.4s cubic-bezier(.2,.7,.2,1)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(ellipse at 50% 40%, rgba(224,116,58,0.10), transparent 60%), repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px)"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 40px)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #F0A77E">ARCADE · INSERT NO COINS</p><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C9BFAE">090° E</span></div>
+<h2 style="margin: 0 0 40px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 5vw, 64px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; text-shadow: 0 0 24px rgba(224,116,58,0.35)">Press start.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<article style="flex: 1 1 480px; min-width: 0; border-radius: 22px; background: #2A2623; border: 1px solid #3D3732; padding: 14px">
+<div style="position: relative; border-radius: 14px; overflow: hidden"><div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #3A342E; color: #C9BFAE; display: flex; align-items: center; justify-content: center; font-size: 14px">Gameplay clip: touch grass</div><a class="key coin" href="https://offquest.dev" style="position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #C2541B; color: #FFFFFF; font-weight: 700; box-shadow: 0 3px 0 #7E3212"><span class="shine" aria-hidden="true"></span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#FFFFFF"></path></svg>Play now</a></div>
+<div style="padding: 18px 8px 6px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600">touch grass (almost)</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9BFAE">ONE BUTTON · LIVE</span></div>
+<p style="margin: 6px 8px 0; color: #E4DCCD; font-size: 15px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F0A77E">UNDER THE HOOD · </span>The server replays every run to catch cheaters.</p>
+</article>
+<article style="flex: 1 1 480px; min-width: 0; border-radius: 22px; background: #2A2623; border: 1px solid #3D3732; padding: 14px">
+<div style="position: relative; border-radius: 14px; overflow: hidden"><div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #3A342E; color: #C9BFAE; display: flex; align-items: center; justify-content: center; font-size: 14px">Clip: TV + phones</div><a class="key coin" href="#play-goodcompany" style="position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #F5F1E8; color: #1E1C1A; font-weight: 700; box-shadow: 0 3px 0 #A79C8A"><span class="shine" aria-hidden="true"></span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#1E1C1A"></path></svg>Start a room</a></div>
+<div style="padding: 18px 8px 6px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600">GoodCompany&amp;Ette</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9BFAE">TV + PHONES · [N] PLAYERS</span></div>
+<p style="margin: 6px 8px 0; color: #E4DCCD; font-size: 15px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F0A77E">UNDER THE HOOD · </span>[How phones join and stay in sync.]</p>
+</article>
+</div>
+</div>
+</section>
+
+<section ref="{{refWorkshop}}" data-k="workshop" id="workshop" onMouseEnter="{{hoverWorkshop}}" style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 4vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">The workshop</h2><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B5E4F">135° SE · SPECS · DECISIONS · TEST RUNS</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<a class="key" href="#spec" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2DACB; padding: 18px; color: #1E1C1A; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">CLAUDE.md</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums">{{c1}}/28</span><span style="font-size: 14px; color: #4A433B">acceptance checks passed on staging · touch grass</span></a>
+<a class="key" href="#adr" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2DACB; padding: 18px; color: #1E1C1A; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">decisions/</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums">{{c2}} ADRs</span><span style="font-size: 14px; color: #4A433B">every architecture call written down · Wyrd Engine</span></a>
+<a class="key" href="#tests" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; border-radius: 16px; background: #1E1C1A; border: 1px solid #1E1C1A; padding: 18px; color: #F5F1E8; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C9BFAE">$ pytest</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 24px; color: #8FD19E; font-variant-numeric: tabular-nums">{{c3}} passed</span><span style="font-size: 14px; color: #C9BFAE">Wyrd Engine test suite</span></a>
+<a class="key" href="#evals" style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2DACB; padding: 18px; color: #1E1C1A; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">eval/tones</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums">33 → {{c4}}%</span><span style="font-size: 14px; color: #4A433B">native pass rate after the redesign · Thanh Việt</span></a>
+</div>
+</section>
+</sc-if>
+
+<footer ref="{{refContact}}" data-k="contact" id="contact" style="border-top: 1px solid #E2DACB">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 40px) 130px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B5E4F">180° S · OFFQUEST · INDEPENDENT ENGINEERING</div>
+<h2 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 600; letter-spacing: -0.02em">Let's build something.</h2>
+<div aria-label="Signed, Jason Souvinette" style="margin-top: 6px; font-family: 'Mrs Saint Delafield', cursive; font-size: 64px; line-height: 1.1; color: #1E1C1A; clip-path: inset(-20% {{sigInset}} -20% 0); transition: clip-path 2.4s cubic-bezier(.45,.05,.4,1) 0.2s">Jason Souvinette</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<span onMouseMove="{{nearMail}}" onMouseLeave="{{awayMail}}" style="display: inline-block; padding: 18px; margin: -18px"><a class="key" href="mailto:[YOUR EMAIL]" style="transform: translate({{mMail.x}}px, {{mMail.y}}px); transition: transform 0.25s cubic-bezier(.3,1.4,.5,1); min-height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 22px 0 16px; border-radius: 12px; background: #C2541B; color: #FFFFFF; font-weight: 600; box-shadow: 0 3px 0 #7E3212"><svg width="20" height="20" viewBox="0 0 200 200" aria-hidden="true"><g style="transform-box: view-box; transform-origin: 100px 100px; transform: rotate({{mMail.a}}deg); transition: transform 0.3s cubic-bezier(.3,1.5,.5,1)"><polygon points="14,100 100,70 190,100 100,130" fill="#FFFFFF"></polygon><polygon points="14,100 100,100 190,100 100,130" fill="#FFFFFF" opacity="0.6"></polygon></g></svg>Email Jason</a></span>
+<button type="button" class="key" onClick="{{copyEmail}}" style="min-height: 48px; min-width: 140px; padding: 0 18px; border-radius: 12px; border: 1px solid #D6CDBC; background: {{copyBg}}; color: #1E1C1A; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.3s">{{copyLabel}}</button>
+<a class="key" href="https://www.linkedin.com/" style="min-height: 48px; display: flex; align-items: center; padding: 0 18px; border-radius: 12px; border: 1px solid #D6CDBC; color: #1E1C1A; font-weight: 600">LinkedIn</a>
+<a class="key" href="https://github.com/" style="min-height: 48px; display: flex; align-items: center; padding: 0 18px; border-radius: 12px; border: 1px solid #D6CDBC; color: #1E1C1A; font-weight: 600">GitHub</a>
+</div>
+</div>
+</footer>
+
+<div style="position: sticky; bottom: 24px; height: 0; z-index: 10">
+<div style="position: absolute; right: 24px; bottom: 0; display: flex; align-items: flex-end; gap: 12px">
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ true }}">
+<div style="max-width: 280px; background: #FFFFFF; border: 1px solid #E2DACB; border-radius: 16px 16px 4px 16px; padding: 12px 14px; box-shadow: 0 16px 40px -16px rgba(30,28,26,0.45); animation: wf-pop 0.25s ease-out">
+<p style="margin: 0; font-size: 15px; line-height: 1.4">{{msg}}</p>
+<div style="display: flex; gap: 8px; margin-top: 10px"><button type="button" class="key" onClick="{{toggleXray}}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: #1E1C1A; color: #F5F1E8; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Show me</button><button type="button" class="key" onClick="{{hush}}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #D6CDBC; background: transparent; color: #4A433B; font: inherit; font-size: 13px; cursor: pointer">Quiet</button></div>
+</div>
+</sc-if>
+<button type="button" class="key" ref="{{compRef}}" onClick="{{wake}}" aria-label="The Wayfinder companion" style="width: 64px; height: 64px; border-radius: 999px; border: 1px solid #E2DACB; background: #FFFFFF; box-shadow: 0 12px 28px -12px rgba(30,28,26,0.5); display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none">
+<svg width="44" height="44" viewBox="0 0 200 200" aria-hidden="true" style="--bg: #FFFFFF"><path d="M 121 142.2 A 58 58 0 1 1 142.2 121" fill="none" stroke="#1E1C1A" stroke-width="16"></path><g class="o" style="animation: {{compAnim}}"><g class="o" style="transform: rotate({{compDeg}}deg); transition: transform 0.45s cubic-bezier(.3,1.5,.5,1)"><polygon points="74,74 123,97 184,184 101,119" fill="#C2541B" style="stroke: var(--bg)" stroke-width="8" stroke-linejoin="round"></polygon><polygon points="74,74 123,97 184,184" fill="#8E3A10"></polygon></g></g><circle cx="92" cy="92" r="8" fill="#1E1C1A" style="stroke: var(--bg)" stroke-width="4"></circle></svg>
+</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+componentDidMount() {
+this.secs = this.secs || {};
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+this.greetTimer = setInterval(() => this.setState({ greet: ((this.state && this.state.greet) || 0) + 1 }), 2600);
+this.idleReset = () => { clearTimeout(this.idleT); this.idleT = setTimeout(() => this.lookAt(this.askEl), 20000); };
+window.addEventListener('mousemove', this.idleReset);
+this.idleReset();
+this.onScroll = () => this.updateBearing();
+window.addEventListener('scroll', this.onScroll, { passive: true });
+this.lookAt(this.tourEl);
+if (reduce || !('IntersectionObserver' in window)) { this.setState({ countT: 1, arcadeOn: true, sigOn: true }); return; }
+this.io = new IntersectionObserver((entries) => {
+entries.forEach((en) => {
+if (!en.isIntersecting) return;
+const k = en.target.getAttribute('data-k');
+if (k === 'workshop') this.startCount();
+if (k === 'arcade') this.setState({ arcadeOn: true });
+if (k === 'contact') this.setState({ sigOn: true });
+});
+}, { threshold: 0.2 });
+['arcade', 'workshop', 'contact'].forEach((k) => { if (this.secs[k]) this.io.observe(this.secs[k]); });
+}
+componentWillUnmount() {
+clearInterval(this.greetTimer); clearTimeout(this.idleT); clearTimeout(this.copyT);
+window.removeEventListener('mousemove', this.idleReset);
+window.removeEventListener('scroll', this.onScroll);
+if (this.io) this.io.disconnect();
+}
+lookAt(el) {
+if (!el || !this.wf) return;
+const r = this.wf.getBoundingClientRect(); const a = el.getBoundingClientRect();
+const ang = Math.atan2((a.top + a.height / 2) - (r.top + r.height * 0.46), (a.left + a.width / 2) - (r.left + r.width * 0.46)) * 180 / Math.PI;
+this.setState({ needle: ang - 45 });
+}
+updateBearing() {
+const order = ['top', 'work', 'arcade', 'workshop', 'contact'];
+const h = window.innerHeight; let idx = 0;
+order.forEach((k, i) => { const el = this.secs && this.secs[k]; if (el && el.getBoundingClientRect().top < h * 0.45) idx = i; });
+if (idx !== ((this.state && this.state.bearing) || 0)) this.setState({ bearing: idx });
+}
+startCount() {
+if (this.counting) return; this.counting = true;
+const t0 = performance.now();
+const step = (t) => { const p = Math.min(1, (t - t0) / 1400); this.setState({ countT: 1 - Math.pow(1 - p, 3) }); if (p < 1) requestAnimationFrame(step); };
+requestAnimationFrame(step);
+}
+renderVals() {
+const s = this.state || {};
+const xray = !!s.xray, hurry = !!s.hurry;
+const sel = s.node || 'score';
+const NODES = [
+{ id: 'tracker', tech: 'BROWSER · WEB AUDIO', title: 'Pitch tracker', metric: '~40 reads/sec', desc: 'Reads the microphone about 40 times a second and draws the needle as you speak.', why: 'It runs in the browser, so the needle never waits on the network.' },
+{ id: 'app', tech: 'NEXT.JS · VERCEL', title: 'Lessons & app', metric: 'installable PWA', desc: 'Listen, shadow, tune, write: lessons with mastery gates, streaks and a calm, non-competitive garden.', why: 'An installable web app: no app store, works on any phone.' },
+{ id: 'score', tech: 'FASTAPI · MODAL GPU', title: 'Scoring service', metric: '~0.9 s warm', desc: 'Compares your recording with native pitch contours and checks it with the PhoWhisper speech model.', why: 'Python, because Praat and the speech models live there. The page wakes the GPU early to hide a ~40 s cold start.' },
+{ id: 'data', tech: 'SUPABASE · POSTGRES', title: 'Data & auth', metric: 'row-level security', desc: 'Learner progress and consent-tracked native recordings. Recordings never go in git.', why: 'Each learner can only ever read their own rows; a trigger protects the role column.' }
+];
+const node = NODES.find((n) => n.id === sel) || NODES[2];
+const nodes = NODES.map((n) => ({ ...n, on: n.id === sel, bg: n.id === sel ? '#2E2520' : '#1E1C1A', border: n.id === sel ? '#E0743A' : '#4A443D', pick: () => this.setState({ node: n.id }) }));
+const B = [{ d: '000', c: 'N', n: 'Start' }, { d: '045', c: 'NE', n: 'Work' }, { d: '090', c: 'E', n: 'Arcade' }, { d: '135', c: 'SE', n: 'Workshop' }, { d: '180', c: 'S', n: 'Contact' }];
+const bearing = B[s.bearing || 0];
+const g = (s.greet || 0) % 3;
+const mag = s.mag || {};
+const m = (id) => mag[id] || { x: 0, y: 0, a: 0 };
+const near = (id) => (e) => {
+const r = e.currentTarget.getBoundingClientRect();
+const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+const a = Math.atan2(e.clientY - cy, e.clientX - (r.left + 46)) * 180 / Math.PI;
+const cur = (this.state && this.state.mag) || {};
+this.setState({ mag: { ...cur, [id]: { x: Math.max(-6, Math.min(6, (e.clientX - cx) * 0.12)), y: Math.max(-4, Math.min(4, (e.clientY - cy) * 0.18)), a: a } } });
+};
+const away = (id) => () => { const cur = (this.state && this.state.mag) || {}; this.setState({ mag: { ...cur, [id]: { x: 0, y: 0, a: 0 } } }); };
+const say = (msg) => (e) => {
+const t = e && e.currentTarget;
+let deg = s.compDeg != null ? s.compDeg : 180;
+if (t && this.comp) {
+const a = t.getBoundingClientRect(); const b = this.comp.getBoundingClientRect();
+deg = Math.atan2((a.top + a.height / 2) - (b.top + b.height / 2), (a.left + a.width / 2) - (b.left + b.width / 2)) * 180 / Math.PI - 45;
+}
+this.setState({ msg: msg, compDeg: deg });
+};
+const ref = (k) => (el) => { this.secs = this.secs || {}; this.secs[k] = el; };
+const p = s.perf || {};
+const t = s.countT || 0;
+return {
+xray: xray, productView: !xray, hurry: hurry, full: !hurry,
+toggleHurry: () => this.setState({ hurry: !hurry }),
+hurryBg: hurry ? '#C2541B' : 'transparent', hurryFg: hurry ? '#FFFFFF' : '#1E1C1A', hurryBorder: hurry ? '#C2541B' : '#D6CDBC',
+toggleXray: () => this.setState({ xray: !xray, msg: xray ? 'Back to the surface.' : 'This is the engine room. Click any part.' }),
+nodes: nodes, node: node,
+cardBg: xray ? '#1E1C1A' : '#FFFFFF', cardFg: xray ? '#F5F1E8' : '#1E1C1A', muted: xray ? '#C9BFAE' : '#6B5E4F', rule: xray ? '#3D3732' : '#E2DACB',
+fillW: xray ? '100%' : '0%', knobX: xray ? 18 : 0,
+bearing: bearing, digits: bearing.d.split('').map((ch) => ({ y: -Number(ch) * 1.3 })),
+g0: g === 0, g1: g === 1, g2: g === 2,
+needle: s.needle != null ? s.needle : 90,
+mAsk: m('ask'), mTour: m('tour'), mMail: m('mail'),
+nearAsk: near('ask'), awayAsk: away('ask'), nearTour: near('tour'), awayTour: away('tour'), nearMail: near('mail'), awayMail: away('mail'),
+site: !!s.site,
+perf: { kb: p.kb != null ? p.kb : '—', ms: p.ms != null ? p.ms : '—', req: p.req != null ? p.req : '—', nodes: p.nodes != null ? p.nodes : '—' },
+openSite: () => {
+let kb = null, ms = null, req = null;
+try {
+const nav = performance.getEntriesByType('navigation')[0];
+const res = performance.getEntriesByType('resource');
+let bytes = (nav && nav.transferSize) || 0;
+res.forEach((r) => { bytes += r.transferSize || 0; });
+kb = Math.round(bytes / 1024); req = res.length + 1;
+if (nav && nav.domInteractive) ms = Math.round(nav.domInteractive);
+} catch (err) {}
+this.setState({ site: true, perf: { kb: kb, ms: ms, req: req, nodes: document.getElementsByTagName('*').length } });
+},
+closeSite: () => this.setState({ site: false }),
+gridClip: s.arcadeOn ? 'circle(80% at 50% 45%)' : 'circle(0% at 50% 45%)',
+c1: Math.round(28 * t), c2: Math.round(27 * t), c3: Math.round(212 * t), c4: Math.round(33 + 61 * t),
+sigInset: s.sigOn ? '0%' : '100%',
+copyLabel: s.copied ? 'Copied ✓' : 'Copy email',
+copyBg: s.copied ? '#E7F0E4' : 'transparent',
+copyEmail: () => {
+try { if (navigator.clipboard) navigator.clipboard.writeText('[YOUR EMAIL]').catch(() => {}); } catch (err) {}
+this.setState({ copied: true, nod: (s.nod || 0) + 1, quiet: false, msg: 'Copied. Say hi to Jason.' });
+clearTimeout(this.copyT); this.copyT = setTimeout(() => this.setState({ copied: false }), 1800);
+},
+compAnim: s.nod ? (s.nod % 2 ? 'wf-nodA 0.8s ease-out' : 'wf-nodB 0.8s ease-out') : 'none',
+compDeg: s.compDeg != null ? s.compDeg : 180,
+msg: s.msg || 'Curious about how this works?',
+showBubble: !s.quiet,
+hush: () => this.setState({ quiet: true }),
+wake: () => this.setState({ quiet: false, msg: 'Want to inspect the architecture?' }),
+wfRef: (el) => { this.wf = el; },
+compRef: (el) => { this.comp = el; },
+refAsk: (el) => { this.askEl = el; },
+refTour: (el) => { this.tourEl = el; },
+refTop: ref('top'), refWork: ref('work'), refArcade: ref('arcade'), refWorkshop: ref('workshop'), refContact: ref('contact'),
+onHeroMove: (e) => {
+if (!this.wf) return;
+const r = this.wf.getBoundingClientRect();
+this.setState({ needle: Math.atan2(e.clientY - (r.top + r.height * 0.46), e.clientX - (r.left + r.width * 0.46)) * 180 / Math.PI - 45 });
+},
+hoverThanh: say('This one was interesting to build.'),
+hoverXray: say('There’s more underneath.'),
+hoverGis: say('1,518 indicators, and it costs nothing to host.'),
+hoverWyrd: say('These agents ask permission before they act.'),
+hoverRag: say('Fun fact: this is the system I think with.'),
+hoverArcade: say('Fair warning: it’s called touch grass for a reason.'),
+hoverWorkshop: say('Real files, from real repos.')
+};
+}
+}
+</script>
+</body>
+</html>
