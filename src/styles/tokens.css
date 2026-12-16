@@ -1,0 +1,40 @@
+/* Design tokens from the v4 mockup (CLAUDE.md). The only place raw colors live. */
+:root {
+  /* light */
+  --ivory: #F5F1E8;        /* page */
+  --ivory-2: #EDE7DA;      /* tiles, demo panels */
+  --card: #FFFFFF;
+  --ink: #1E1C1A;          /* text, dark surfaces */
+  --ink-2: #4A433B;        /* body secondary */
+  --muted: #6B5E4F;        /* mono labels */
+  --line: #E2DACB;         /* rules, card borders */
+  --line-2: #D6CDBC;       /* input/button borders */
+  --orange: #C2541B;       /* accent fills, needle */
+  --orange-deep: #8E3A10;  /* needle dark facet, pressed shadow */
+  --orange-text: #A9441A;  /* orange text on ivory (AA) */
+  --orange-hover: #7E3212;
+  /* dark surfaces (X-Ray, Arcade) */
+  --night: #171513;        /* X-Ray blueprint */
+  --night-2: #2A2623;      /* arcade cards */
+  --night-line: #3D3732;
+  --night-line-2: #4A443D;
+  --night-text: #E4DCCD;
+  --night-muted: #C9BFAE;
+  --orange-night: #E0743A; /* accents on dark */
+  --orange-night-text: #F0A77E;
+  --pass-green: #8FD19E;   /* "212 passed" */
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;  /* 500/600/700 */
+  --font-body: 'Inter', system-ui, sans-serif;             /* 400/500/600 */
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;  /* 400/500 */
+  --font-signature: 'Mrs Saint Delafield', cursive;
+
+  --radius-sm: 8px; --radius: 12px; --radius-lg: 20px; --radius-xl: 24px;
+  --ease-spring: cubic-bezier(.3, 1.4, .5, 1);
+  --ease-snap: cubic-bezier(.3, 1.8, .5, 1);
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-press: 120ms; --dur-ui: 250ms; --dur-needle: 450ms; --dur-scan: 800ms;
+
+  /* paper grain dot (ink at 4.5%), from the v4 mockup background */
+  --grain: rgb(30 28 26 / 0.045);
+}

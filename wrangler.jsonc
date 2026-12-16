@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Workers Builds project name in the OFFQUEST-dev account.
+  "name": "offquest-portfolio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist/",
+    "binding": "ASSETS",
+    // Only /api/* reaches the Worker; everything else is served straight from dist/.
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+  // Required by `npx wrangler preview` (Workers Builds preview branches). Empty means
+  // previews use the top-level settings; production `wrangler deploy` ignores it.
+  "previews": {}
+}
