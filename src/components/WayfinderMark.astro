@@ -1,0 +1,80 @@
+---
+/**
+ * The Wayfinder mark. Exact geometry from CLAUDE.md.
+ * The needle points south-east (45°) at rest; to aim at θ, rotate the needle group by θ − 45.
+ * `findNorth` plays the "finds north" load animation (wf-north from home-v4); it is
+ * skipped entirely under prefers-reduced-motion, which shows the resting needle.
+ */
+interface Props {
+  size?: number;
+  label?: string;
+  findNorth?: boolean;
+}
+
+const { size = 200, label, findNorth = false } = Astro.props;
+const decorative = label === undefined;
+---
+
+<svg
+  class="wayfinder"
+  width={size}
+  height={size}
+  viewBox="0 0 200 200"
+  role={decorative ? undefined : 'img'}
+  aria-label={label}
+  aria-hidden={decorative ? 'true' : undefined}
+  focusable="false"
+>
+  <path class="ring" d="M 121 142.2 A 58 58 0 1 1 142.2 121" />
+  <g class:list={['needle', { 'find-north': findNorth }]}>
+    <polygon class="needle-body" points="74,74 123,97 184,184 101,119" />
+    <polygon class="needle-facet" points="74,74 123,97 184,184" />
+  </g>
+  <circle class="hub" cx="92" cy="92" r="7" />
+</svg>
+
+<style>
+  .wayfinder {
+    --wf-bg: var(--ivory);
+    display: block;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .ring {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 14;
+  }
+  .needle {
+    transform-box: view-box;
+    transform-origin: 92px 92px;
+  }
+  .needle-body {
+    fill: var(--orange);
+    stroke: var(--wf-bg); /* cuts the ring */
+    stroke-width: 8;
+    stroke-linejoin: round;
+  }
+  .needle-facet {
+    fill: var(--orange-deep);
+  }
+  .hub {
+    fill: var(--ink);
+    stroke: var(--wf-bg);
+    stroke-width: 4;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .find-north {
+      animation: wf-north 1.8s cubic-bezier(.25, .8, .3, 1) both;
+    }
+  }
+
+  @keyframes wf-north {
+    0% { transform: rotate(-720deg); }
+    68% { transform: rotate(16deg); }
+    84% { transform: rotate(-6deg); }
+    100% { transform: rotate(0); }
+  }
+</style>
