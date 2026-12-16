@@ -10,5 +10,8 @@
     // Only /api/* reaches the Worker; everything else is served straight from dist/.
     "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page"
-  }
+  },
+  // Required by `npx wrangler preview` (Workers Builds preview branches). Empty means
+  // previews use the top-level settings; production `wrangler deploy` ignores it.
+  "previews": {}
 }
