@@ -24,7 +24,7 @@ const isVi = project.id === 'thanh-viet';
 ---
 
 <Base title={`${d.title} · ${site.name}`} description={d.summary} path={`/work/${project.id}`} ogImage={`/og/${project.id}.png`}>
-  <script is:inline slot="head" define:vars={{ home }}>location.replace(home);</script>
+  <script is:inline slot="head" src="/js/to-home.js" data-home={home}></script>
   <article class="wrap project" aria-labelledby="project-title">
     <p><a class="back" href={home}>← All work</a></p>
     <p class="mono meta">{d.kicker} · {d.status}</p>

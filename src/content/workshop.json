@@ -2,14 +2,67 @@
   "intro": "AI coding agents write most of the code. Jason writes the specs, makes the architecture calls, reviews every milestone, tests and ships.",
   "method": "Spec first: a product doc and a CLAUDE.md with acceptance checks. Agents build in tagged milestones, and he reviews each one against the checks. Then tests, evals and load tests.",
   "evidence": [
-    { "id": "spec", "file": "CLAUDE.md", "value": "28/28", "label": "acceptance checks passed on staging · touch grass", "dark": false },
-    { "id": "adr", "file": "decisions/", "value": "27 ADRs", "label": "every architecture call written down · Wyrd Engine", "dark": false },
-    { "id": "tests", "file": "$ pytest", "value": "212 passed", "label": "Wyrd Engine test suite", "dark": true },
-    { "id": "evals", "file": "eval/tones", "value": "33 → 94%", "label": "native pass rate after the redesign · Thanh Việt", "dark": false }
+    {
+      "id": "spec",
+      "file": "CLAUDE.md",
+      "value": "26 + 17",
+      "label": "acceptance and hardening tests · touch grass",
+      "dark": false
+    },
+    {
+      "id": "decisions",
+      "file": "decisions/",
+      "value": "27 entries",
+      "label": "decision log, ~219 decisions written down · Wyrd Engine",
+      "dark": false
+    },
+    {
+      "id": "tests",
+      "file": "$ pytest",
+      "value": "212 passed",
+      "label": "Wyrd Engine test suite",
+      "dark": true
+    },
+    {
+      "id": "evals",
+      "file": "eval/tones",
+      "value": "33 → 94%",
+      "label": "native pass rate after the redesign · Thanh Việt",
+      "dark": false
+    }
   ],
-  "moreWorkTitle": "More work",
-  "moreWork": [
-    { "title": "Legal Translation Flashcards", "summary": "Flashcard trainer for court interpreters, English to Spanish.", "status": "In development" },
-    { "title": "Video editing", "summary": "3.5M+ views. [TODO: description]", "status": "[TODO: link]" }
-  ]
+  "video": {
+    "title": "Video & animation",
+    "short": {
+      "id": "aXhorlrjgUw",
+      "url": "https://youtube.com/shorts/aXhorlrjgUw",
+      "title": "[TODO: Short title]",
+      "aiNote": "[TODO: which parts of this Short are AI-generated]",
+      "playLabel": "Play the YouTube Short",
+      "loadsNote": "Loads YouTube when you press play.",
+      "watchLabel": "Watch on YouTube"
+    },
+    "channel": {
+      "href": "https://www.youtube.com/@offquestxo",
+      "label": "YouTube channel · @offquestxo"
+    },
+    "posterTodo": "[TODO: poster image]",
+    "entries": [
+      {
+        "title": "Video editing",
+        "summary": "3.5M+ views.",
+        "status": ""
+      },
+      {
+        "title": "PPV video engine",
+        "summary": "Brief → plan → AI-generated clips → ingest and QC contact sheet → conform to 1080×1920, 24 fps ProRes LT → FCPXML/EDL for DaVinci Resolve → −14 LUFS loudness and 11 export checks. Selftest 24/24. The clips are AI-generated.",
+        "status": "[TODO: confirm from the PPV report]"
+      },
+      {
+        "title": "Blender cartoon setup",
+        "summary": "[TODO: from the PPV/Blender report]",
+        "status": "[TODO]"
+      }
+    ]
+  }
 }
