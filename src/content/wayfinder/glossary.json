@@ -1,0 +1,42 @@
+[
+  {
+    "id": "rag",
+    "term": "RAG",
+    "definition": "Retrieval-augmented generation: the AI looks things up in real documents before it answers."
+  },
+  {
+    "id": "reranker",
+    "term": "Reranker",
+    "definition": "A second model that re-sorts search results so the most relevant ones come first."
+  },
+  {
+    "id": "rls",
+    "term": "RLS",
+    "definition": "Row-level security: the database itself makes sure each user can only read their own rows."
+  },
+  {
+    "id": "pmtiles",
+    "term": "PMTiles",
+    "definition": "One map file served in small pieces, so a map loads without a map server."
+  },
+  {
+    "id": "adr",
+    "term": "ADR",
+    "definition": "Architecture decision record: a short note on why a technical choice was made."
+  },
+  {
+    "id": "mcp",
+    "term": "MCP",
+    "definition": "Model Context Protocol: a standard way to give AI agents tools and data."
+  },
+  {
+    "id": "agent",
+    "term": "Agent",
+    "definition": "An AI that plans steps and uses tools, not just one that answers."
+  },
+  {
+    "id": "cold-start",
+    "term": "Cold start",
+    "definition": "The wait while a sleeping server wakes up for its first request."
+  }
+]

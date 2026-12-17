@@ -1,0 +1,15 @@
+{
+  "intro": "AI coding agents write most of the code. Jason writes the specs, makes the architecture calls, reviews every milestone, tests and ships.",
+  "method": "Spec first: a product doc and a CLAUDE.md with acceptance checks. Agents build in tagged milestones, and he reviews each one against the checks. Then tests, evals and load tests.",
+  "evidence": [
+    { "id": "spec", "file": "CLAUDE.md", "value": "28/28", "label": "acceptance checks passed on staging · touch grass", "dark": false },
+    { "id": "adr", "file": "decisions/", "value": "27 ADRs", "label": "every architecture call written down · Wyrd Engine", "dark": false },
+    { "id": "tests", "file": "$ pytest", "value": "212 passed", "label": "Wyrd Engine test suite", "dark": true },
+    { "id": "evals", "file": "eval/tones", "value": "33 → 94%", "label": "native pass rate after the redesign · Thanh Việt", "dark": false }
+  ],
+  "moreWorkTitle": "More work",
+  "moreWork": [
+    { "title": "Legal Translation Flashcards", "summary": "Flashcard trainer for court interpreters, English to Spanish.", "status": "In development" },
+    { "title": "Video editing", "summary": "3.5M+ views. [TODO: description]", "status": "[TODO: link]" }
+  ]
+}

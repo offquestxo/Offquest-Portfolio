@@ -1,0 +1,402 @@
+[
+  {
+    "id": "who-is-jason",
+    "category": "About Jason",
+    "question": "Who is Jason?",
+    "alternatives": [],
+    "answer": "Jason Souvinette builds AI products end to end. He decides what to build, designs it, directs AI coding agents to build it, and ships it. Offquest is his independent studio.",
+    "action": "start_tour(recruiter)"
+  },
+  {
+    "id": "what-roles-is-he-looking-for",
+    "category": "About Jason",
+    "question": "What roles is he looking for?",
+    "alternatives": [],
+    "answer": "AI product engineering and solutions engineering. He’s flexible beyond that too: data center hardware, client-facing work, or building software.",
+    "action": "draft_intro"
+  },
+  {
+    "id": "is-he-available-how-do-i-reach-him",
+    "category": "About Jason",
+    "question": "Is he available? How do I reach him?",
+    "alternatives": [],
+    "answer": "He’s open to full-time roles and freelance projects. The fastest route is email, and I can draft the note for you.",
+    "action": "draft_intro"
+  },
+  {
+    "id": "where-is-he-based",
+    "category": "About Jason",
+    "question": "Where is he based?",
+    "alternatives": [],
+    "answer": "The Atlanta area. He’s open to remote, hybrid or on-site work.",
+    "action": null
+  },
+  {
+    "id": "can-i-see-his-resume",
+    "category": "About Jason",
+    "question": "Can I see his resume?",
+    "alternatives": [],
+    "answer": "He shares his resume and work history directly with companies. Want me to draft the request?",
+    "action": "draft_intro"
+  },
+  {
+    "id": "what-languages-does-he-speak",
+    "category": "About Jason",
+    "question": "What languages does he speak?",
+    "alternatives": [],
+    "answer": "English, ASL, and Vietnamese at an intermediate level. The Vietnamese is how Thanh Việt started.",
+    "action": "open_card(thanh-viet)"
+  },
+  {
+    "id": "how-do-you-pronounce-souvinette",
+    "category": "About Jason",
+    "question": "How do you pronounce Souvinette?",
+    "alternatives": [],
+    "answer": "Sue-veh-NET. You’ll get it on the second try. Everyone does.",
+    "action": null
+  },
+  {
+    "id": "does-he-write-the-code-himself",
+    "category": "How he works",
+    "question": "Does he write the code himself?",
+    "alternatives": [],
+    "answer": "Mostly no, and he’s upfront about it. AI coding agents write most of the code. Jason writes the specs, makes the architecture calls, reviews every milestone, tests and ships.",
+    "action": "navigate(workshop)"
+  },
+  {
+    "id": "how-does-he-use-ai-to-code",
+    "category": "How he works",
+    "question": "How does he use AI to code?",
+    "alternatives": [],
+    "answer": "Spec first: a product doc and a CLAUDE.md with acceptance checks. Agents build in tagged milestones, and he reviews each one against the checks. Then tests, evals and load tests.",
+    "action": "navigate(workshop)"
+  },
+  {
+    "id": "how-does-he-test-things",
+    "category": "How he works",
+    "question": "How does he test things?",
+    "alternatives": [],
+    "answer": "212 tests on Wyrd Engine. 39 of 39 end-to-end tests on the touch grass store, 28 of 28 acceptance checks on staging, plus bot playtests and k6 load tests.",
+    "action": "navigate(workshop)"
+  },
+  {
+    "id": "what-s-his-tech-stack",
+    "category": "How he works",
+    "question": "What’s his tech stack?",
+    "alternatives": [],
+    "answer": "TypeScript, React and Next.js on the front. Python, FastAPI and Postgres (Supabase) on the back. Cloudflare, Vercel, Railway and Modal for hosting. Claude, Gemini and open models for AI.",
+    "action": null
+  },
+  {
+    "id": "can-he-design",
+    "category": "How he works",
+    "question": "Can he design?",
+    "alternatives": [],
+    "answer": "Every interface here is his: Thanh Việt’s curriculum and UI, this site, and me. You’re welcome.",
+    "action": "open_card(thanh-viet)"
+  },
+  {
+    "id": "has-he-worked-with-real-clients",
+    "category": "How he works",
+    "question": "Has he worked with real clients?",
+    "alternatives": [],
+    "answer": "Yes: document-search systems, automated workflows, and multi-tenant apps where each client’s data is kept separate. One example: a document-search system built for a private business owner.",
+    "action": "open_card(knowledge-assistant)"
+  },
+  {
+    "id": "what-is-thanh-vi-t",
+    "category": "Thanh Việt",
+    "question": "What is Thanh Việt?",
+    "alternatives": [],
+    "answer": "A Vietnamese tone trainer. A live pitch needle shows your voice and scores it against native speakers.",
+    "action": "launch_demo(thanh-viet)"
+  },
+  {
+    "id": "what-was-the-hardest-problem",
+    "category": "Thanh Việt",
+    "question": "What was the hardest problem?",
+    "alternatives": [],
+    "answer": "The first scoring rule failed native speakers on two-thirds of single words. He rebuilt it around PhoWhisper speech recognition plus native pitch contours. Native pass rate went from 33% to 94%.",
+    "action": "open_xray(thanh-viet,score)"
+  },
+  {
+    "id": "how-does-the-needle-work",
+    "category": "Thanh Việt",
+    "question": "How does the needle work?",
+    "alternatives": [],
+    "answer": "Your browser reads the microphone about 40 times a second and draws the pitch live. No server needed for the needle.",
+    "action": "open_xray(thanh-viet,tracker)"
+  },
+  {
+    "id": "why-is-the-audio-service-in-python",
+    "category": "Thanh Việt",
+    "question": "Why is the audio service in Python?",
+    "alternatives": [],
+    "answer": "Praat-Parselmouth and the speech models live in Python. The app stays TypeScript; a FastAPI service on Modal GPUs does the scoring.",
+    "action": "open_xray(thanh-viet,score)"
+  },
+  {
+    "id": "how-fast-is-it-and-what-does-it-cost",
+    "category": "Thanh Việt",
+    "question": "How fast is it, and what does it cost?",
+    "alternatives": [],
+    "answer": "About 0.9 seconds warm, and about $24 a month for 20 users. The page wakes the GPU early to hide a ~40-second cold start.",
+    "action": "open_xray(thanh-viet,score)"
+  },
+  {
+    "id": "why-did-he-drop-nvidia-parakeet",
+    "category": "Thanh Việt",
+    "question": "Why did he drop NVIDIA Parakeet?",
+    "alternatives": [],
+    "answer": "He tested each speech model per tone, and by word versus phrase. Parakeet didn’t earn its place.",
+    "action": "open_xray(thanh-viet,score)"
+  },
+  {
+    "id": "how-are-the-voice-recordings-handled",
+    "category": "Thanh Việt",
+    "question": "How are the voice recordings handled?",
+    "alternatives": [],
+    "answer": "Native-speaker recordings are consent-tracked, with guardian consent for minors, and they never go in git.",
+    "action": "open_xray(thanh-viet,data)"
+  },
+  {
+    "id": "what-is-the-map-project",
+    "category": "Georgia Data Explorer",
+    "question": "What is the map project?",
+    "alternatives": [],
+    "answer": "A regional data atlas: 1,518 indicators across 23 geography levels on one map, with search, charts, comparison and export. It’s an independent prototype.",
+    "action": "open_card(gis)"
+  },
+  {
+    "id": "how-is-it-free-to-host",
+    "category": "Georgia Data Explorer",
+    "question": "How is it free to host?",
+    "alternatives": [],
+    "answer": "The data is processed once into static files and map tiles on Cloudflare, so there’s no database or map server to pay for.",
+    "action": "open_xray(gis)"
+  },
+  {
+    "id": "is-there-ai-in-it",
+    "category": "Georgia Data Explorer",
+    "question": "Is there AI in it?",
+    "alternatives": [],
+    "answer": "“Ask the Atlas” runs on Cloudflare Workers AI, with an offline fallback when the AI isn’t available.",
+    "action": "open_xray(gis)"
+  },
+  {
+    "id": "is-it-accessible",
+    "category": "Georgia Data Explorer",
+    "question": "Is it accessible?",
+    "alternatives": [],
+    "answer": "It was built to WCAG 2.1 AA.",
+    "action": "open_card(gis)"
+  },
+  {
+    "id": "what-is-wyrd-engine",
+    "category": "Wyrd Engine",
+    "question": "What is Wyrd Engine?",
+    "alternatives": [],
+    "answer": "A multi-agent research system. An orchestrator hands work to three agents, and nothing runs until a human approves the plan.",
+    "action": "launch_demo(wyrd)"
+  },
+  {
+    "id": "how-does-the-fact-checking-work",
+    "category": "Wyrd Engine",
+    "question": "How does the fact-checking work?",
+    "alternatives": [],
+    "answer": "Every claim is checked against its quoted source. Mismatched numbers and opinions stated as fact get flagged. The first full dossier verified 41 of 41 claims.",
+    "action": "open_xray(wyrd)"
+  },
+  {
+    "id": "how-does-it-pick-which-ai-model-to-use",
+    "category": "Wyrd Engine",
+    "question": "How does it pick which AI model to use?",
+    "alternatives": [],
+    "answer": "A router across four providers, with retries, fallback, schema checks and quota-aware routing. Parallel scoring handled 75 items in 47 seconds.",
+    "action": "open_xray(wyrd)"
+  },
+  {
+    "id": "how-does-it-handle-prompt-injection",
+    "category": "Wyrd Engine",
+    "question": "How does it handle prompt injection?",
+    "alternatives": [],
+    "answer": "Web content it fetches is treated as data, never instructions, and the research agent gets a restricted set of tools.",
+    "action": "open_xray(wyrd)"
+  },
+  {
+    "id": "how-big-is-it",
+    "category": "Wyrd Engine",
+    "question": "How big is it?",
+    "alternatives": [],
+    "answer": "About 12,600 lines of Python and 9,200 of TypeScript, 212 tests, and 27 written architecture decisions.",
+    "action": "navigate(workshop)"
+  },
+  {
+    "id": "can-i-see-the-code",
+    "category": "Wyrd Engine",
+    "question": "Can I see the code?",
+    "alternatives": [],
+    "answer": "It’s private, but code is available on request. The replay and X-Ray show how it works in the meantime.",
+    "action": "draft_intro"
+  },
+  {
+    "id": "what-is-the-knowledge-assistant",
+    "category": "Knowledge Assistant",
+    "question": "What is the Knowledge Assistant?",
+    "alternatives": [],
+    "answer": "It answers questions from documents and cites the exact page. Hybrid search, reranking, OCR for scanned files, and each client only ever sees its own data.",
+    "action": "open_card(knowledge-assistant)"
+  },
+  {
+    "id": "does-the-demo-use-client-data",
+    "category": "Knowledge Assistant",
+    "question": "Does the demo use client data?",
+    "alternatives": [],
+    "answer": "No. The demo runs on public manuals and reports, never client files.",
+    "action": "open_card(knowledge-assistant)"
+  },
+  {
+    "id": "what-is-touch-grass",
+    "category": "touch grass",
+    "question": "What is touch grass?",
+    "alternatives": [],
+    "answer": "A one-button browser game: over 2,000 runs so far, and a live Stripe store with real sales.",
+    "action": "navigate(arcade)"
+  },
+  {
+    "id": "how-does-it-stop-cheaters",
+    "category": "touch grass",
+    "question": "How does it stop cheaters?",
+    "alternatives": [],
+    "answer": "The physics is deterministic, so the server replays every run to check the score instead of trusting the browser.",
+    "action": "navigate(arcade)"
+  },
+  {
+    "id": "was-it-load-tested",
+    "category": "touch grass",
+    "question": "Was it load-tested?",
+    "alternatives": [],
+    "answer": "Yes, with k6 from cloud machines. A failure near 1,600 players traced to free-tier limits, not code; he hardened it with signed session tickets, cached leaderboards and CDN rules.",
+    "action": "navigate(arcade)"
+  },
+  {
+    "id": "how-do-payments-work",
+    "category": "touch grass",
+    "question": "How do payments work?",
+    "alternatives": [],
+    "answer": "Stripe, with signed webhooks, fulfillment that can’t double-charge, and protection against overselling. 39 of 39 end-to-end tests pass.",
+    "action": "navigate(arcade)"
+  },
+  {
+    "id": "is-it-safe-for-younger-players",
+    "category": "touch grass",
+    "question": "Is it safe for younger players?",
+    "alternatives": [],
+    "answer": "No login wall, playable muted and offline, no free text, and minimal personal data.",
+    "action": "navigate(arcade)"
+  },
+  {
+    "id": "what-is-goodcompany-ette",
+    "category": "GoodCompany&Ette",
+    "question": "What is GoodCompany&Ette?",
+    "alternatives": [],
+    "answer": "A Bible and family party game: the TV is the game board and everyone’s phone is the controller. Ette, a warm capybara host in a bow tie, runs trivia, bluffing and drawing games.",
+    "action": "launch_demo(goodcompany)"
+  },
+  {
+    "id": "how-many-people-can-play",
+    "category": "GoodCompany&Ette",
+    "question": "How many people can play?",
+    "alternatives": [],
+    "answer": "2 to 8 players. Round length depends on the game.",
+    "action": "launch_demo(goodcompany)"
+  },
+  {
+    "id": "how-do-the-phones-connect",
+    "category": "GoodCompany&Ette",
+    "question": "How do the phones connect?",
+    "alternatives": [],
+    "answer": "The TV opens a room with a code; phones join it over a live connection. The server runs every timer and reveal, so nobody can cheat from their phone, and a dropped phone rejoins its own seat.",
+    "action": "open_xray(goodcompany)"
+  },
+  {
+    "id": "when-does-it-launch",
+    "category": "GoodCompany&Ette",
+    "question": "When does it launch?",
+    "alternatives": [],
+    "answer": "Spring 2027. Until then, try a mini round right here.",
+    "action": "launch_demo(goodcompany)"
+  },
+  {
+    "id": "how-was-this-site-built",
+    "category": "This site and the Wayfinder",
+    "question": "How was this site built?",
+    "alternatives": [],
+    "answer": "Astro with a little React, hosted on Cloudflare for $0 a month. Open “X-Ray this site” for the live numbers.",
+    "action": "open_site_xray"
+  },
+  {
+    "id": "are-you-an-ai-what-are-you",
+    "category": "This site and the Wayfinder",
+    "question": "Are you an AI? What are you?",
+    "alternatives": [],
+    "answer": "I’m the Wayfinder: a compass with opinions. Jason wrote my answers, and a small AI model in your browser works out what you mean. No mind-reading. Mostly.",
+    "action": "open_site_xray"
+  },
+  {
+    "id": "who-made-you",
+    "category": "This site and the Wayfinder",
+    "question": "Who made you?",
+    "alternatives": [],
+    "answer": "Jason did. The specs, the answer bank, and every sarcastic remark.",
+    "action": null
+  },
+  {
+    "id": "give-me-the-short-version",
+    "category": "This site and the Wayfinder",
+    "question": "Give me the short version.",
+    "alternatives": [],
+    "answer": "Say no more.",
+    "action": "toggle_hurry"
+  },
+  {
+    "id": "show-me-around",
+    "category": "This site and the Wayfinder",
+    "question": "Show me around.",
+    "alternatives": [],
+    "answer": "Shall we see where this goes?",
+    "action": "start_tour(choose)"
+  },
+  {
+    "id": "tell-me-a-joke",
+    "category": "This site and the Wayfinder",
+    "question": "Tell me a joke.",
+    "alternatives": [],
+    "answer": "I’m a compass. I always know where I’m going, which makes me insufferable at parties.",
+    "action": null
+  },
+  {
+    "id": "coffee-latte-espresso",
+    "category": "Easter eggs",
+    "question": "Coffee? Latte? Espresso?",
+    "alternatives": [],
+    "answer": "Jason enjoys coffee, seriously: lattes, French press, cold brew, AeroPress and stovetop espresso, and he grinds and roasts his own beans. That explains a lot about his attention to detail.",
+    "action": null
+  },
+  {
+    "id": "chess",
+    "category": "Easter eggs",
+    "question": "Chess?",
+    "alternatives": [],
+    "answer": "Jason enjoys chess. He studies Magnus Carlsen, Hikaru Nakamura and Bobby Fischer, which may explain why he plans architecture three moves ahead.",
+    "action": null
+  },
+  {
+    "id": "what-does-he-read-any-book-recommendations",
+    "category": "Easter eggs",
+    "question": "What does he read? Any book recommendations?",
+    "alternatives": [],
+    "answer": "Jason enjoys books on psychology, mastering the mind, and software. Ask him for a recommendation; he has opinions.",
+    "action": "draft_intro"
+  }
+]
