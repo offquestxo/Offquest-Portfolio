@@ -1,0 +1,65 @@
+---
+import WayfinderMark from '../WayfinderMark.astro';
+import { site, section } from '../../lib/content';
+const top = section('top');
+---
+
+<section id="top" class="wrap hero" aria-labelledby="hero-title">
+  <div class="copy">
+    <p class="intro">
+      <span class="greet">{site.greeting}</span>
+      <span>I'm <strong class="name">{site.name}.</strong></span>
+      <span class="pron mono" aria-label={site.pronunciationLabel}>{site.pronunciation}</span>
+    </p>
+    <h1 id="hero-title">{site.headline.lead} <span class="accent">{site.headline.accent}</span></h1>
+    <ul class="chips" aria-label="Shortcuts">
+      {site.hero.chips.map((c) => <li><a class="chip" href={c.href}>{c.label}</a></li>)}
+    </ul>
+  </div>
+  <div class="mark">
+    <WayfinderMark size={320} label={site.hero.wayfinderLabel} />
+    <p class="mono bearing">{top.bearing} {top.compass}</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    padding-block: 64px 80px;
+  }
+  .copy { flex: 999 1 540px; min-width: 0; }
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-bottom: 18px;
+    font-family: var(--font-display);
+    font-size: clamp(21px, 2.4vw, 26px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .greet { color: var(--orange-text); font-weight: 600; }
+  .name { font-weight: 600; }
+  .pron { font-size: 12px; color: var(--muted); }
+  h1 {
+    font-size: clamp(44px, 6.6vw, 88px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+  .accent { color: var(--orange-text); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; padding: 0; list-style: none; }
+  .mark {
+    flex: 1 1 240px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .mark :global(svg) { width: min(320px, 56vw); }
+  .bearing { font-size: 12px; }
+</style>

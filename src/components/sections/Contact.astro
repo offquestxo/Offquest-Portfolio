@@ -1,0 +1,65 @@
+---
+import WayfinderMark from '../WayfinderMark.astro';
+import { site, section } from '../../lib/content';
+const s = section('contact');
+---
+
+<footer id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="wrap inner">
+    <div class="sign">
+      <p class="mono bearing">{s.bearing} {s.compass} · {s.eyebrow}</p>
+      <h2 id="contact-title">{s.title}</h2>
+      <p class="signature"><span class="visually-hidden">Signed, </span>{site.name}</p>
+      <p class="signoff">{site.signOff}</p>
+    </div>
+    <div class="reach">
+      <div class="photo" aria-hidden="true"><WayfinderMark size={72} /></div>
+      <div class="buttons">
+        <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.contact.emailLabel}</a>
+        <button type="button" class="btn btn-ghost copy" data-email={site.email} data-copied={site.contact.copiedLabel} hidden>{site.contact.copyLabel}</button>
+        <a class="btn btn-ghost" href={site.links.linkedin} target="_blank" rel="noopener me">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="btn btn-ghost" href={site.links.github} target="_blank" rel="noopener me">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+      <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a> · {site.resume}</p>
+      <p class="visually-hidden" role="status" data-copy-status></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/copy-email.js" defer is:inline></script>
+
+<style>
+  .contact { border-top: 1px solid var(--line); }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    padding-block: 64px 96px;
+  }
+  .bearing { color: var(--muted); }
+  h2 { margin-top: 8px; font-size: 36px; letter-spacing: -0.02em; }
+  .signature {
+    margin-top: 6px;
+    font-family: var(--font-signature);
+    font-size: clamp(48px, 8vw, 64px);
+    line-height: 1.1;
+  }
+  .signoff { color: var(--ink-2); }
+  .reach { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: var(--ivory-2);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+  }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .buttons .btn { min-height: 48px; }
+  .copy { min-width: 140px; }
+  .email { color: var(--ink-2); font-size: 15px; }
+  .email a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+</style>

@@ -1,0 +1,68 @@
+---
+// Tiny per-project pages that exist for link previews (SPEC 5). With JavaScript they
+// move straight to the project's card on the homepage; without it they show the card.
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
+import Facts from '../../components/Facts.astro';
+import { site } from '../../lib/content';
+import { assertContent, getProjects, type Project } from '../../lib/projects';
+
+export const getStaticPaths = (async () => {
+  await assertContent();
+  const projects = await getProjects();
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}) satisfies GetStaticPaths;
+
+interface Props { project: Project }
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const home = `/#work/${project.id}`;
+const isVi = project.id === 'thanh-viet';
+---
+
+<Base title={`${d.title} · ${site.name}`} description={d.summary} path={`/work/${project.id}`} ogImage={`/og/${project.id}.png`}>
+  <script is:inline slot="head" src="/js/to-home.js" data-home={home}></script>
+  <article class="wrap project" aria-labelledby="project-title">
+    <p><a class="back" href={home}>← All work</a></p>
+    <p class="mono meta">{d.kicker} · {d.status}</p>
+    <h1 id="project-title" lang={isVi ? 'vi' : undefined}>{d.title}</h1>
+    <p class="summary">{d.summary}</p>
+    <Media ratio="16 / 9" poster={d.poster} clip={d.clip} />
+    <Facts facts={d.facts} />
+    {d.underTheHood && <p class="hood"><span class="mono">Under the hood · </span>{d.underTheHood}</p>}
+    {d.hardPart && <p class="hood"><span class="mono">The hard part · </span>{d.hardPart.text}</p>}
+    <div class="story"><Content /></div>
+    <div class="actions">
+      {d.link ? (
+        <a class="btn btn-primary" href={d.link.href} target="_blank" rel="noopener">{d.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
+      ) : (
+        <p class="note">{d.linkNote}</p>
+      )}
+      <a class="btn btn-ghost" href={home}>See it on the homepage</a>
+    </div>
+    {d.link?.note && <p class="note">{d.link.note}</p>}
+  </article>
+</Base>
+
+<style>
+  .project {
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-block: 40px 96px;
+  }
+  .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .meta { font-size: 12px; color: var(--muted); }
+  h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1; letter-spacing: -0.035em; }
+  .summary { font-size: 20px; }
+  .hood { color: var(--ink-2); }
+  .hood .mono { font-size: 12px; color: var(--orange-text); }
+  .story { display: flex; flex-direction: column; gap: 14px; color: var(--ink-2); }
+  .story :global(p) { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .note { font-size: 14px; color: var(--muted); }
+</style>

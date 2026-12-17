@@ -9,10 +9,13 @@ interface Props {
   size?: number;
   label?: string;
   findNorth?: boolean;
+  /** Bearing the needle points at, in screen degrees (45 = south-east, the rest state). */
+  angle?: number;
 }
 
-const { size = 200, label, findNorth = false } = Astro.props;
+const { size = 200, label, findNorth = false, angle = 45 } = Astro.props;
 const decorative = label === undefined;
+const needleTransform = angle === 45 ? undefined : `rotate(${angle - 45}deg)`;
 ---
 
 <svg
@@ -26,7 +29,7 @@ const decorative = label === undefined;
   focusable="false"
 >
   <path class="ring" d="M 121 142.2 A 58 58 0 1 1 142.2 121" />
-  <g class:list={['needle', { 'find-north': findNorth }]}>
+  <g class:list={['needle', { 'find-north': findNorth }]} style={needleTransform ? `transform: ${needleTransform}` : undefined}>
     <polygon class="needle-body" points="74,74 123,97 184,184 101,119" />
     <polygon class="needle-facet" points="74,74 123,97 184,184" />
   </g>

@@ -1,0 +1,140 @@
+---
+import Media from '../Media.astro';
+import Facts from '../Facts.astro';
+import { section } from '../../lib/content';
+import type { Project } from '../../lib/projects';
+
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+const s = section('work');
+const lead = projects.find((p) => p.data.lead);
+const rest = projects.filter((p) => !p.data.lead);
+---
+
+<section id="work" class="wrap work" aria-labelledby="work-title">
+  <div class="section-head">
+    <h2 id="work-title">{s.title}</h2>
+    <span class="mono bearing">{s.bearing} {s.compass}</span>
+  </div>
+
+  {lead && (
+    <article class="lead" id={`work/${lead.id}`} aria-labelledby={`t-${lead.id}`}>
+      <div class="lead-head">
+        <h3 id={`t-${lead.id}`} lang="vi">{lead.data.title}</h3>
+        <span class="mono meta">{lead.data.kicker} · {lead.data.status}</span>
+      </div>
+      <div class="lead-body">
+        <Media ratio="16 / 10" poster={lead.data.poster} clip={lead.data.clip} />
+        <div class="lead-copy">
+          <p class="summary">{lead.data.summary}</p>
+          <Facts facts={lead.data.facts} />
+          {lead.data.hardPart && (
+            <div class="hard">
+              <span class="mono hard-label">The hard part</span>
+              <p>{lead.data.hardPart.text}</p>
+            </div>
+          )}
+          <div class="actions">
+            {lead.data.link && <a class="btn btn-primary" href={lead.data.link.href} target="_blank" rel="noopener">{lead.data.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>}
+            <a class="btn btn-ghost" href={`/work/${lead.id}`}>Read more<span class="visually-hidden"> about {lead.data.title}</span></a>
+          </div>
+          {lead.data.link?.note && <p class="note">{lead.data.link.note}</p>}
+        </div>
+      </div>
+    </article>
+  )}
+
+  <div class="cards">
+    {rest.filter((p) => p.data.group === 'work').map((p) => (
+      <article class="card" id={`work/${p.id}`} aria-labelledby={`t-${p.id}`}>
+        <Media ratio="4 / 3" poster={p.data.poster} badge={p.data.kicker} clip={p.data.clip} />
+        <div class="card-body">
+          <h3 id={`t-${p.id}`}>{p.data.title}</h3>
+          <p class="mono meta">{p.data.status}</p>
+          <p class="summary">{p.data.summary}</p>
+          <div class="actions">
+            {p.data.link ? (
+              <a class="btn btn-dark" href={p.data.link.href} target="_blank" rel="noopener">{p.data.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
+            ) : (
+              <p class="note">{p.data.linkNote}</p>
+            )}
+            <a class="btn btn-ghost" href={`/work/${p.id}`}>Read more<span class="visually-hidden"> about {p.data.title}</span></a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .work { padding-bottom: 96px; }
+  .lead {
+    border-radius: var(--radius-xl);
+    background: var(--card);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .lead-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    padding: 20px 28px;
+  }
+  .lead-head h3 { font-size: clamp(26px, 3vw, 30px); letter-spacing: -0.02em; }
+  .meta { font-size: 12px; color: var(--muted); }
+  .lead-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 0 14px 14px;
+  }
+  .lead-body > :global(.media) { flex: 1 1 420px; min-width: 0; align-self: flex-start; }
+  .lead-copy {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 8px 14px 14px;
+  }
+  .summary { color: var(--ink-2); }
+  .lead .summary { font-size: 18px; color: var(--ink); }
+  .hard {
+    border-radius: var(--radius);
+    background: var(--ivory-2);
+    padding: 14px 16px;
+  }
+  .hard-label { display: block; font-size: 12px; color: var(--orange-text); margin-bottom: 4px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; }
+  .note { font-size: 14px; color: var(--muted); }
+
+  .cards {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .card {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .card :global(.media) { border-radius: 0; }
+  .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px 20px;
+  }
+  .card h3 { font-size: 22px; letter-spacing: -0.01em; }
+  .card .summary { font-size: 15px; }
+  .card .actions { padding-top: 12px; }
+  .card .note { flex-basis: 100%; }
+</style>

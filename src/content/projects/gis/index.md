@@ -1,0 +1,30 @@
+---
+title: Georgia Data Explorer
+order: 2
+group: work
+kicker: MAPS + AI SEARCH
+status: Independent prototype
+summary: 1,518 indicators on one map. $0/month.
+poster:
+  value: "1,518"
+  label: indicators on one map
+facts:
+  - value: "1,518"
+    label: indicators
+  - value: "23"
+    label: geography levels
+  - value: $0/mo
+    label: to host
+  - value: "0"
+    label: axe violations on 18 screens
+link:
+  href: https://demo.offquest-dev.app
+  label: Explore ↗
+  note: Code on request.
+---
+
+A regional data atlas: 1,518 indicators across 23 geography levels, with a linked map, table, scatterplot and histograms drawn as custom SVG charts. It's an independent prototype.
+
+The data is served from Cloudflare Pages as PMTiles and Parquet files, loaded on demand, so there's no database or map server to pay for. AI search runs on Workers AI (Llama 3.3 70B, with a 3.1 8B fallback), and every tool call the model makes is checked against the catalog before the page acts on it.
+
+Built to WCAG 2.1 AA: axe reports 0 violations on 18 screens. 7 pytest and 18 Vitest tests.

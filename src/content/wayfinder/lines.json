@@ -1,0 +1,195 @@
+[
+  {
+    "id": "first-visit",
+    "trigger": "First visit",
+    "state": "Charming Host",
+    "lines": [
+      "Oh! A visitor. Let me look busy.",
+      "Well, look what curiosity brought in.",
+      "Welcome to Offquest. Conventional paths are over there. We don’t use those.",
+      "Ah, excellent. Someone with curiosity. My favorite kind of trouble."
+    ]
+  },
+  {
+    "id": "return-visit",
+    "trigger": "Return visit",
+    "state": "Charming Host",
+    "lines": [
+      "Back again? I knew you’d miss me.",
+      "Ah, a returning explorer. Excellent taste, as established."
+    ]
+  },
+  {
+    "id": "hover-on-a-project",
+    "trigger": "Hover on a project",
+    "state": "Exploring",
+    "lines": [
+      "Ooh. This one’s interesting.",
+      "That one took some doing.",
+      "Go on. Poke around. I dare you.",
+      "Careful. This one has layers.",
+      "Ah, one of my favorites. Don’t tell the others."
+    ]
+  },
+  {
+    "id": "hover-on-an-x-ray-button",
+    "trigger": "Hover on an X-Ray button",
+    "state": "Exploring",
+    "lines": [
+      "There’s more underneath.",
+      "There’s considerably more underneath that button."
+    ]
+  },
+  {
+    "id": "x-ray-opened",
+    "trigger": "X-Ray opened",
+    "state": "Excited",
+    "lines": [
+      "Ah! You want to see how the sausage gets made.",
+      "Finally. Someone interested in what’s underneath.",
+      "Excellent choice. Let’s take this thing apart.",
+      "Prepare yourself. It’s more complicated than it looks."
+    ]
+  },
+  {
+    "id": "ai-projects-wyrd",
+    "trigger": "AI projects (Wyrd)",
+    "state": "Curious",
+    "lines": [
+      "Ah, artificial intelligence. Such a charmingly unpredictable field.",
+      "Agents everywhere. It’s like herding very intelligent cats.",
+      "A little retrieval, a little reasoning, and a surprising amount of engineering."
+    ]
+  },
+  {
+    "id": "wyrd-engine-opened",
+    "trigger": "Wyrd Engine opened",
+    "state": "Curious",
+    "lines": [
+      "Ah. You’ve found this one. Interesting choice."
+    ]
+  },
+  {
+    "id": "another-project-opened",
+    "trigger": "Another project opened",
+    "state": "Exploring",
+    "lines": [
+      "You’re going to like this one. Trust me.",
+      "Now we’re getting somewhere."
+    ]
+  },
+  {
+    "id": "several-projects-opened",
+    "trigger": "Several projects opened",
+    "state": "Charming Host",
+    "lines": [
+      "Someone’s doing their homework. I approve."
+    ]
+  },
+  {
+    "id": "arcade",
+    "trigger": "Arcade",
+    "state": "Sarcastic",
+    "lines": [
+      "Fair warning: it’s called touch grass for a reason.",
+      "Press start. I’ll pretend not to watch your score."
+    ]
+  },
+  {
+    "id": "rage-click",
+    "trigger": "Rage click",
+    "state": "Sarcastic",
+    "lines": [
+      "Yes, yes. It works. You’ve made your point.",
+      "Bold choice. I respect it."
+    ]
+  },
+  {
+    "id": "cursor-circling-the-wayfinder",
+    "trigger": "Cursor circling the Wayfinder",
+    "state": "Sarcastic",
+    "lines": [
+      "Are you trying to catch me?",
+      "I’m a compass. I’m literally designed to avoid getting lost."
+    ]
+  },
+  {
+    "id": "long-reading",
+    "trigger": "Long reading",
+    "state": "Charming Host",
+    "lines": [
+      "Taking notes? Excellent. I do appreciate a thorough audience."
+    ]
+  },
+  {
+    "id": "return-from-another-tab",
+    "trigger": "Return from another tab",
+    "state": "Curious",
+    "lines": [
+      "Welcome back. Want to see how that was built?",
+      "Back from the real thing? There’s more underneath."
+    ]
+  },
+  {
+    "id": "leaving-once-desktop",
+    "trigger": "Leaving (once, desktop)",
+    "state": "Dramatic",
+    "lines": [
+      "Leaving so soon? And we were just getting interesting."
+    ]
+  },
+  {
+    "id": "slow-load",
+    "trigger": "Slow load",
+    "state": "Thinking",
+    "lines": [
+      "Patience. Great things occasionally need a moment.",
+      "It’s thinking. We try not to interrupt.",
+      "A brief intermission. How theatrical."
+    ]
+  },
+  {
+    "id": "error",
+    "trigger": "Error",
+    "state": "Surprised",
+    "lines": [
+      "Well. That wasn’t supposed to happen.",
+      "Interesting. Let’s pretend that was intentional.",
+      "A small detour. Nothing to panic about.",
+      "I’ve seen worse. Probably."
+    ]
+  },
+  {
+    "id": "idle-60-seconds",
+    "trigger": "Idle 60+ seconds",
+    "state": "Sleeping",
+    "lines": []
+  },
+  {
+    "id": "end-of-page",
+    "trigger": "End of page",
+    "state": "Charming Host",
+    "lines": [
+      "And there we have it. You’ve seen the whole adventure.",
+      "Well explored. You have excellent taste.",
+      "That’s everything. For now."
+    ]
+  },
+  {
+    "id": "email-copied",
+    "trigger": "Email copied",
+    "state": "Excited",
+    "lines": [
+      "Copied. Say hi to Jason.",
+      "Excellent. We do love competence."
+    ]
+  },
+  {
+    "id": "quiet-mode-on",
+    "trigger": "Quiet mode on",
+    "state": "Sarcastic",
+    "lines": [
+      "Understood. I’ll just be here, contemplating the architecture."
+    ]
+  }
+]

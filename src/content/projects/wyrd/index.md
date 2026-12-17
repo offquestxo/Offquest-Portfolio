@@ -1,0 +1,29 @@
+---
+title: Wyrd Engine
+order: 3
+group: work
+kicker: MULTI-AGENT
+status: Public repo
+summary: Research agents that ask before they act. 41/41 claims verified.
+poster:
+  value: 41/41
+  label: claims verified
+facts:
+  - value: 41/41
+    label: claims verified in a full dossier run
+  - value: "212"
+    label: tests in the public repo
+  - value: "27"
+    label: decision-log entries (~219 decisions)
+  - value: 75 in 47 s
+    label: items scored in parallel
+link:
+  href: https://github.com/offquestxo/Wyrd-Engine
+  label: View the code ↗
+---
+
+A multi-agent research system. A chat message becomes a plan card, and nothing runs until the owner approves it. A job runner then executes each step through a model router and source tools, and the results land as dossiers with fact-checks.
+
+Every claim is checked against its quoted source, with a second opinion. Mismatched numbers and opinions stated as fact get flagged. The router handles retries, fallback, schema checks and quota-aware routing, and every model answer is validated as typed JSON. Web content it fetches is treated as data, never instructions, and the research agent gets a restricted set of tools.
+
+Python (FastAPI, SQLModel, SQLite) and a Next.js front end with live updates. 13,065 lines of Python, 212 tests, and a decision log of 27 entries covering about 219 decisions.

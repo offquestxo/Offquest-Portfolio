@@ -2,5 +2,83 @@
   "name": "Jason Souvinette",
   "studio": "Offquest",
   "email": "jason@offquest-dev.app",
-  "status": "Offquest — coming soon"
+  "url": "https://offquest-dev.app",
+  "status": "Offquest — coming soon",
+  "description": "Jason Souvinette builds AI products end to end. Offquest is his independent studio.",
+  "greeting": "Hi,",
+  "pronunciation": "sue · veh · NET",
+  "pronunciationLabel": "Pronounced sue-veh-NET",
+  "headline": {
+    "lead": "I build things that think, respond, and",
+    "accent": "work."
+  },
+  "roles": "AI product engineering and solutions engineering.",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/jason-souvinette-ba178b405/",
+    "github": "https://github.com/offquestxo"
+  },
+  "resume": "Resume on request.",
+  "signOff": "Stay curious. Take the scenic route.",
+  "contact": {
+    "emailLabel": "Email Jason",
+    "copyLabel": "Copy email",
+    "copiedLabel": "Copied ✓"
+  },
+  "hero": {
+    "chips": [
+      {
+        "label": "Play a game",
+        "href": "#arcade"
+      }
+    ],
+    "wayfinderLabel": "The Wayfinder, Offquest's compass mark"
+  },
+  "sections": [
+    {
+      "id": "top",
+      "bearing": "000°",
+      "compass": "N",
+      "name": "Start"
+    },
+    {
+      "id": "work",
+      "bearing": "045°",
+      "compass": "NE",
+      "name": "Work",
+      "title": "Work"
+    },
+    {
+      "id": "arcade",
+      "bearing": "090°",
+      "compass": "E",
+      "name": "Arcade",
+      "title": "Press start.",
+      "eyebrow": "ARCADE · INSERT NO COINS"
+    },
+    {
+      "id": "workshop",
+      "bearing": "135°",
+      "compass": "SE",
+      "name": "Workshop",
+      "title": "The workshop",
+      "eyebrow": "SPECS · DECISIONS · TEST RUNS"
+    },
+    {
+      "id": "contact",
+      "bearing": "180°",
+      "compass": "S",
+      "name": "Contact",
+      "title": "Let's build something.",
+      "eyebrow": "OFFQUEST · INDEPENDENT ENGINEERING"
+    }
+  ],
+  "notFound": {
+    "title": "The Wayfinder wandered off.",
+    "body": "This page isn't on the map.",
+    "back": "Back to the start"
+  },
+  "analytics": {
+    "token": "64df57d5cb1846e992c7032312f342ab",
+    "host": "offquest-dev.app"
+  }
 }

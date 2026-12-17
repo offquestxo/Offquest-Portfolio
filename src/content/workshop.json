@@ -1,0 +1,78 @@
+{
+  "intro": "AI coding agents write most of the code. Jason writes the specs, makes the architecture calls, reviews every milestone, tests and ships.",
+  "method": "Spec first: a product doc and a CLAUDE.md with acceptance checks. Agents build in tagged milestones, and he reviews each one against the checks. Then tests, evals and load tests.",
+  "evidence": [
+    {
+      "id": "spec",
+      "file": "CLAUDE.md",
+      "value": "26 + 17",
+      "label": "acceptance and hardening tests · touch grass",
+      "dark": false
+    },
+    {
+      "id": "decisions",
+      "file": "decisions/",
+      "value": "27 entries",
+      "label": "decision log, ~219 decisions written down · Wyrd Engine",
+      "dark": false
+    },
+    {
+      "id": "tests",
+      "file": "$ pytest",
+      "value": "212 passed",
+      "label": "Wyrd Engine test suite",
+      "dark": true
+    },
+    {
+      "id": "evals",
+      "file": "eval/tones",
+      "value": "33 → 94%",
+      "label": "native pass rate after the redesign · Thanh Việt",
+      "dark": false
+    }
+  ],
+  "video": {
+    "title": "Video & animation",
+    "short": {
+      "id": "aXhorlrjgUw",
+      "url": "https://youtube.com/shorts/aXhorlrjgUw",
+      "title": "day 1: develop a game",
+      "aiNote": "Some parts are AI-generated: the animated parts.",
+      "playLabel": "Play the YouTube Short",
+      "loadsNote": "Loads YouTube when you press play.",
+      "watchLabel": "Watch on YouTube"
+    },
+    "channel": {
+      "href": "https://www.youtube.com/@offquestxo",
+      "label": "YouTube channel · @offquestxo"
+    },
+    "posterTodo": "[TODO: poster image]",
+    "entries": [
+      {
+        "title": "Video editing",
+        "summary": "3.5M+ views.",
+        "status": ""
+      },
+      {
+        "title": "PPV video engine",
+        "summary": "A Claude Code pipeline that plans 20–30 s vertical AI video ads so every shot looks like the same film: brief → look bible → shot list → sound plan → prompts → Jason generates the clips by hand → ingest → QC → conform and timeline → grade and mix in DaVinci Resolve → delivery check. Python standard library and ffmpeg. Selftest 24/24.",
+        "notes": [
+          "Colour-match QC measures each shot’s brightness, saturation and warmth against the others and flags jumps. In the dry run it caught a shot at +67.8 warmth.",
+          "Source footage is read-only: conform refuses to write to it, and the selftest checksums it before and after."
+        ],
+        "status": "Pipeline demo, no generated footage"
+      },
+      {
+        "title": "Gobby & Senti",
+        "summary": "Blender cartoon shorts, a tie-in to touch grass. Blender runs headless from code: procedural voxel sets with a fixed seed, flat card characters with pose, blink and mouth swaps, camera moves stored as data, Rhubarb lip sync, EEVEE review renders and Cycles finals.",
+        "notes": [
+          "Character and background art: image AI (ChatGPT / Nano Banana), touched up by Jason.",
+          "Scripts: Jason, with Claude.",
+          "Blender code, sets, camera, lip sync and renders: written and run by Claude Code, directed by Jason.",
+          "Voices: recorded by Jason. No AI video service."
+        ],
+        "status": "Private repo"
+      }
+    ]
+  }
+}
