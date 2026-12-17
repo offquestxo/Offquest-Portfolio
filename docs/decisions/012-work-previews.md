@@ -19,7 +19,12 @@ Each Work panel gets a small preview, chosen by a `preview` field (a zod union o
 - Ticker lines that haven't "run" yet are dimmed with `--night-muted`, never invisible, so they pass AA at every moment.
 
 ## Georgia data and attribution
-- Values: median household income (`acs_2024_econ_income.mMedHHInc_e24`) and households with broadband (`acs_2024_social_computerinternet.pWithBroadband_e24`), county level.
-- They were read once from the local georgia-data-explorer repo (read-only; that repo was not modified) and copied into `src/content/previews/georgia-counties.json`. Boundaries come from its `County.geojson`, projected and simplified (Douglas–Peucker, 1.1 px at 300 px wide). The file is 28.8 KB raw and 9.3 KB gzipped, inlined into the page as SVG.
-- Nothing loads from demo.offquest-dev.app or any other host.
-- The figures are U.S. Census Bureau ACS 2020–2024 5-year estimates, and the source is cited as the Census Bureau. The explorer's copy is republished under CC BY 4.0 by a regional body that the site must not name (hard rules). **[TODO: Jason to confirm that citing the Census Bureau as the source, without naming the republisher, is acceptable.]**
+- **Values come straight from the U.S. Census Bureau:** ACS 2020–2024 5-year estimates, county level, from the Bureau's 2024 table-based summary files on www2.census.gov (`acsdt5y2024-b19013.dat`, `acsdt5y2024-b28002.dat`), filtered to Georgia's 159 counties (`GEO_ID` `0500000US13…`).
+  - Median household income = `B19013_E001`.
+  - Households with broadband = `B28002_E004` ÷ `B28002_E001`, as a percentage rounded to 0.1.
+  - The Census API (api.census.gov) now needs a key, so the keyless summary files were used instead. Same publisher, same estimates.
+- **Cross-check:** the values first copied from the local georgia-data-explorer repo matched the Census figures exactly for all 159 counties on both indicators. So the swap changed no number on the page, and citing "U.S. Census Bureau, ACS 2020–2024 5-year estimates" alone is accurate. No republisher is named or needed.
+- **County outlines** are still the explorer repo's `County.geojson` (read-only), projected and simplified (Douglas–Peucker, 1.1 px at 300 px wide). **[TODO: confirm the outlines' origin (likely Census TIGER/Line cartographic boundaries) or swap in the Bureau's cartographic boundary file the same way.]**
+- The file is 28.8 KB raw and 9.3 KB gzipped, inlined into the page as SVG. Nothing loads from demo.offquest-dev.app or any other host at runtime.
+
+To rebuild the values: stream the two `.dat` files above, keep the header plus rows whose `GEO_ID` starts with `0500000US13`, and join on the last five digits (the county FIPS).

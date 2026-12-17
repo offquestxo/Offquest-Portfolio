@@ -99,7 +99,7 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
   - Study: "College and technical coding courses since 2020, still ongoing." Certificates: NVIDIA DLI (RAG) and AWS Cloud Practitioner Essentials. No course names.
   - Line: "I learned the fundamentals, studied how good systems are built, and now I design them and direct AI agents, which write most of the code. The specs, decisions and tests are mine."
 - Previews: Thanh Việt pitch curve is illustrative, labelled "Illustration". Georgia mini map uses a few real county values read from the georgia-data-explorer repo (read-only). InterpHQ flip card waits for the learner's sign-off.
-  - Georgia preview data (built 2026-12-17): 159 counties; median household income $28,380–$143,784; households with broadband 63.2%–97.7%; U.S. Census Bureau ACS 2020–2024 5-year estimates. File: src/content/previews/georgia-counties.json.
+  - Georgia preview data (built 2026-12-17): 159 counties; median household income $28,380–$143,784; households with broadband 63.2%–97.7%; U.S. Census Bureau ACS 2020–2024 5-year estimates (tables B19013 and B28002, pulled from the Census Bureau's 2024 summary files, 2026-12-17; identical to the explorer repo's values). File: src/content/previews/georgia-counties.json.
   - Wyrd ticker lines describe the flow (chat → plan card → owner approves → job runner → dossier with an excerpt check per claim → second opinion) and end on the real "41/41 verified".
 - Arcade: INSERT COIN on GoodCompany&Ette plays its clip with "Launches spring 2027" until the M5 demo.
 - Coffee easter egg: how Jason brews (lattes, French press, cold brew, AeroPress, stovetop espresso, grinding and roasting his own beans). No tip or payment link.

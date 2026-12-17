@@ -14,7 +14,7 @@ const clip = z.object({
   alt: z.string(),
 });
 
-/** The moving preview on each Work panel (M1.5, decision 011). */
+/** The moving preview on each Work panel (M1.5, decision 012). */
 const preview = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('pitch'), label: z.string() }),
   z.object({ kind: z.literal('ticker'), label: z.string(), lines: z.array(z.string()).min(1), done: z.string() }),

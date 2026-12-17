@@ -1,4 +1,4 @@
-// Work panel previews (M1.5, decision 011). The server renders every preview in its end state;
+// Work panel previews (M1.5, decision 012). The server renders every preview in its end state;
 // this script adds the motion. Motion runs only while its panel is selected and on screen,
 // loops get a Pause control, and prefers-reduced-motion keeps the end state.
 (() => {
