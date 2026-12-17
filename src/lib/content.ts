@@ -45,8 +45,23 @@ const workshopSchema = z.object({
   evidence: z.array(
     z.object({ id: z.string(), file: z.string(), value: z.string(), label: z.string(), dark: z.boolean() }),
   ),
-  moreWorkTitle: z.string(),
-  moreWork: z.array(z.object({ title: z.string(), summary: z.string(), status: z.string() })),
+  video: z.object({
+    title: z.string(),
+    short: z.object({
+      id: z.string().regex(/^[\w-]{11}$/),
+      url: z.url(),
+      title: z.string(),
+      aiNote: z.string(),
+      playLabel: z.string(),
+      loadsNote: z.string(),
+      watchLabel: z.string(),
+    }),
+    channel: z.object({ href: z.url(), label: z.string() }),
+    posterTodo: z.string(),
+    entries: z.array(
+      z.object({ title: z.string(), summary: z.string(), notes: z.array(z.string()).default([]), status: z.string() }),
+    ),
+  }),
 });
 
 const guardrailsSchema = z.object({

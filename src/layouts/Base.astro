@@ -45,15 +45,7 @@ const { token, host } = site.analytics;
 
     <!-- Cloudflare Web Analytics (cookieless). Loaded only on the production host,
          so previews, local dev and tests don't send page views. -->
-    <script is:inline define:vars={{ token, host }}>
-      if (location.hostname === host) {
-        const s = document.createElement('script');
-        s.defer = true;
-        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-        s.setAttribute('data-cf-beacon', JSON.stringify({ token }));
-        document.head.appendChild(s);
-      }
-    </script>
+    <script src="/js/analytics.js" data-token={token} data-host={host} defer is:inline></script>
     <slot name="head" />
   </head>
   <body>

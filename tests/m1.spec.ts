@@ -56,17 +56,15 @@ test.describe('without JavaScript', () => {
   }
 });
 
-// axe needs JavaScript, and with JavaScript the page moves to the homepage. So serve the
-// page with its one-line redirect removed (test only) and audit what no-JS visitors see.
+// axe needs JavaScript, and with JavaScript the page moves to the homepage. So stub out
+// the redirect script (test only) and audit what no-JS visitors see.
 for (const slug of slugs) {
   test(`/work/${slug} passes axe`, async ({ page }) => {
-    await page.route(`**/work/${slug}`, async (route) => {
-      const res = await route.fetch();
-      const body = (await res.text()).replace(/location\.replace\([^)]*\);?/, '');
-      await route.fulfill({ response: res, body });
-    });
+    await page.route('**/js/to-home.js', (route) =>
+      route.fulfill({ contentType: 'text/javascript', body: '' }),
+    );
     await page.goto(`/work/${slug}`);
-    await expect(page).toHaveURL(new RegExp(`/work/${slug}$`));
+    await expect(page).toHaveURL(new RegExp(`/work/${slug}/?$`));
     expect((await axe(page)).violations).toEqual([]);
   });
 }

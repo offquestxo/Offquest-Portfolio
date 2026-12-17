@@ -39,7 +39,6 @@ A portfolio that is itself the proof. It should make a big-tech or AI-startup re
 | `demo.offquest-dev.app` | Georgia Data Explorer | Separate Pages project — **do not touch** |
 | `offquest.dev` | touch grass | Other Cloudflare account — **do not touch** |
 | `thanhviet.offquest-dev.app` | Thanh Việt (CNAME to Vercel) | Added by Jason in M6 |
-| `rag.offquest-dev.app` | Knowledge Assistant demo (Railway) | Added when the demo is back online |
 | `goodcompanyandette.business` | GoodCompany&Ette (launch spring 2027) | Later |
 | `jason@offquest-dev.app` | Email forward to Gmail (receive-only) | Done |
 
@@ -57,7 +56,8 @@ Deploys: Cloudflare Workers Builds is connected to this repo (project `offquest-
 | Hosting | Cloudflare Workers with static assets; one Worker for `/api/*` | $0, same account as the domain |
 | Backup AI | Cloudflare Workers AI (small open model), free allowance | No outside AI provider |
 | In-browser matcher | Small quantized sentence-embedding model run with transformers.js (~25 MB), lazy-loaded on first question | Free, private, instant after load |
-| Analytics | Cloudflare Web Analytics | Free, cookieless, no banner |
+| Analytics | Cloudflare Web Analytics | Free, cookieless, no banner. Production host only |
+| Video | YouTube Short via click-to-play facade | youtube-nocookie.com, loaded only after the visitor presses Play |
 | Tests | Playwright (smoke + interactions), axe (accessibility), Lighthouse CI | Proof always |
 | CI | GitHub Actions: typecheck, build, tests on every push and PR | Main deploys only when green |
 
@@ -70,9 +70,9 @@ One page, plus a few lightweight routes. Every section has a compass bearing.
 | Bearing | Section | Contents |
 |---|---|---|
 | 000° N | Hero | Greeting cycle (Hi → Xin chào → ASL icon) + "I'm Jason Souvinette." (hover: "sue · veh · NET", play recorded audio when provided) · headline "I build things that think, respond, and work." · Ask the Wayfinder bar (⌘K) · chips: Take the 2-minute tour / Play a game / Open an X-Ray · large Wayfinder that tracks the cursor |
-| 045° NE | Work | Lead card (Thanh Việt) + three cards (Georgia Data Explorer, Wyrd Engine, Knowledge Assistant). Each expands in place (section 6) |
+| 045° NE | Work | Lead card (Thanh Việt) + three cards (Georgia Data Explorer, Wyrd Engine, InterpHQ). Each expands in place (section 6) |
 | 090° E | Arcade | Dark CRT section "Press start." · touch grass · GoodCompany&Ette |
-| 135° SE | Workshop | Evidence cards: `CLAUDE.md 28/28`, `decisions/ 27 ADRs`, `$ pytest 212 passed`, `eval/tones 33 → 94%`, plus Wayfinder eval pass rate (M4) · More work: Legal Translation Flashcards, video editing (3.5M+ views) |
+| 135° SE | Workshop | Evidence cards: `CLAUDE.md 26 + 17` (touch grass acceptance + hardening tests), `decisions/ 27 entries` (Wyrd decision log, ~219 decisions; never "ADRs"), `$ pytest 212 passed`, `eval/tones 33 → 94%`, plus Wayfinder eval pass rate (M4) · Video & animation: YouTube Short as a click-to-play facade (nothing from YouTube loads before the click), Watch on YouTube + channel links, Video editing (3.5M+ views), PPV video engine and Gobby & Senti (Blender) sub-entries with who-did-what lines, AI-generated parts labeled |
 | 180° S | Contact | "Let's build something." · self-drawing signature (script font) · small photo · Email Jason (magnetic, needle) · Copy email · LinkedIn · GitHub · "Resume on request." · sign-off "Stay curious. Take the scenic route." |
 
 **Header:** OFFQUEST mark + wordmark · bearing odometer ("045° NE · Work") · In a hurry? · X-Ray this site · theme toggle.
@@ -91,12 +91,12 @@ Three levels of depth: (1) card on the homepage → (2) card expands in place wi
 
 | Project | Level 2 | Level 3 |
 |---|---|---|
-| Thanh Việt | **Mini demo:** in-browser pitch needle (mic) + "Play a native speaker" button (no permission needed). Label: "pitch only; full scoring in the app." Wakes the GPU on card open. | thanhviet.offquest-dev.app (sign-up required; say so) |
-| Georgia Data Explorer | Overview: clip + X-Ray | demo.offquest-dev.app. Say "independent prototype" only — **no mention of RFP828 or ARC** until Jason says so (award expected late Dec 2026) |
-| Wyrd Engine | **Mini demo:** replay of a real recorded run (plan card → agents → fact-check 41/41), clearly labeled "Replay of a real run" | "Code on request" (private repo) |
-| Knowledge Assistant | Clip + X-Ray of the system built for a private business owner (never named). Copy must not claim it powers the Wayfinder: the Wayfinder runs on its own answer bank. Demo link once it's back online with public manuals/reports | rag.offquest-dev.app (later) |
-| touch grass | Overview in the Arcade: clip, "over 2,000 runs," "live Stripe store with real sales" | offquest.dev (new tab). No live leaderboard |
-| GoodCompany&Ette | **Mini demo:** single-visitor versions of 2–4 modes (trivia, Bible trivia, Kart Party, doodle guessing), phone controller and TV board shown side by side. Start with one trivia round; add modes after M5 | "Launches spring 2027" |
+| Thanh Việt | **Mini demo:** in-browser pitch needle (mic), pitch only. Label: "pitch only; full scoring in the app." No GPU scoring for guests. Lesson audio is synthesized (TTS) placeholders: never claim native-speaker recordings ship. | thanhviet.offquest-dev.app (sign-up required; say so) |
+| Georgia Data Explorer | Overview: clip + X-Ray | demo.offquest-dev.app. Say "independent prototype" only — **no mention of RFP828 or ARC** until Jason says so (award expected late Dec 2026). Code on request (no public repo) |
+| Wyrd Engine | **Mini demo:** replay of a real recorded run (plan card → agents → fact-check 41/41), clearly labeled "Replay of a real run" | Public repo: github.com/offquestxo/Wyrd-Engine. Use the public repo's numbers (212 tests) until Jason says the replayed commits are public |
+| InterpHQ | Expanded card at the same depth as the other featured projects: offline-first flashcard and drill app for a court-interpreter oral exam, used daily by one real learner. Never name the learner, never link the private repo, never show the full deck | Guest demo (original ~25-term sample deck) once the learner signs off: [TODO: guest URL] |
+| touch grass | Overview in the Arcade: clip, store line `[TODO: after Jason checks Stripe]`. No total run count. Load-test breaking point is a floor measured on a free tier, not a ceiling | offquest.dev (new tab). No live leaderboard |
+| GoodCompany&Ette | **Mini demo:** single-visitor versions of three modes (Family Trivia, Guesstimate, PartyKart vs CPU), phone controller and TV board shown side by side. Start with one trivia round; add modes after M5 | "Launches spring 2027" |
 
 **X-Ray content** per project lives in `src/content/projects/<slug>/xray.json`: parts (id, tech label, title, metric, what it does, why it's built this way), the hard part, numbers. Thanh Việt's X-Ray content is fully written in the v4 mockup.
 
@@ -113,7 +113,7 @@ src/content/
   site.json                     # name, email, links, sign-off
 ```
 
-Facts already confirmed (see `docs/wayfinder-guide.md` for the full answer bank): Thanh Việt 33% → 94% native pass rate on held-out speakers, ~0.9 s warm, ~$24/mo for 20 users, 58 tests, 2–3 months build; Georgia 1,518 indicators, 23 geography levels, $0/mo, WCAG 2.1 AA; Wyrd 212 tests, 27 ADRs, 41/41 claims, ~12.6k Python / ~9.2k TS lines, 75 items in 47 s; touch grass 2,000+ runs, real sales, 39/39 e2e, 28/28 acceptance checks; GoodCompany&Ette 2–8 players.
+Facts already confirmed: `docs/gathered/project-facts.md` is the source of truth and wins over this file and the mockups; only what's there may ship. In short: Thanh Việt 33% → 94% native pass rate on held-out speakers, ~0.9 s warm, ~$24/mo for 20 users, 63 tone-engine tests, 2–3 months build; Georgia 1,518 indicators, 23 geography levels, $0/mo, WCAG 2.1 AA, axe 0 violations on 18 screens, 7 pytest + 18 Vitest; Wyrd 212 tests (public repo), 27 decision-log entries (~219 decisions), 41/41 claims, 13,065 Python lines, 75 items in 47 s; InterpHQ 215 unit, 33 database, 51 end-to-end tests; touch grass 1,000 concurrent steady (p95 ~330 ms, 0% errors), breaking point ~1.0–1.6k on a free tier (a floor), 36 unit, 26 acceptance + 17 hardening, 49 store checks, 60 fps average on iPhone (TikTok build), 429 KB gzipped game code, store line pending a Stripe check; GoodCompany&Ette 2–8 players, 13 modes, 209 engine + 34 kart tests, launches spring 2027.
 
 ## 8. The Wayfinder
 
@@ -213,7 +213,7 @@ Each milestone ends with: all acceptance checks passing, CI green, a git tag (`m
 - ✅ Checks: eval pass rate ≥ 95% overall and 100% on guardrail cases; no answer contains a number absent from its sources; matcher model is not downloaded until the first question; Worker costs $0 at expected traffic.
 
 **M5 — Mini demos + extras**
-- Thanh Việt pitch needle + native-speaker playback; Wyrd replay (from Jason's fresh run); GoodCompany&Ette first trivia round; In a hurry?; X-Ray this site; welcome back; exit-intent line.
+- Thanh Việt pitch needle (pitch only); Wyrd replay (from Jason's fresh run); GoodCompany&Ette first trivia round; In a hurry?; X-Ray this site; welcome back; exit-intent line.
 - ✅ Checks: each demo works offline after load and degrades gracefully (mic denied → playback still works); each labeled honestly.
 
 **M6 — Launch**
@@ -229,5 +229,14 @@ Each milestone ends with: all acceptance checks passing, CI green, a git tag (`m
 | Answer bank edits + 3–5 alternative phrasings per question | M4 |
 | Fresh Wyrd Engine run (AI startup / failing hardware / emerging tech story), events saved | M5 |
 | GoodCompany&Ette: confirm room/connection setup in `wrangler.toml` | M5 |
-| Knowledge Assistant demo back online with public manuals/reports | When ready |
+| Video poster image at `src/content/workshop/video/poster.jpg`, QC contact sheet and Gobby & Senti clips (optional) | M1 (placeholders until then) |
+| InterpHQ guest URL (after the learner signs off) | When ready |
 | Permission to mention RFP828/ARC (after award, late Dec 2026) | Optional |
+
+## 13. Later ideas
+
+Not scheduled. Raise each one when planning the milestone named.
+
+| Idea | Notes | Raise at |
+|---|---|---|
+| Coffee Break section | Expands the coffee easter egg (how Jason brews: lattes, French press, cold brew, AeroPress, stovetop espresso, grinding and roasting his own beans) into its own section. No tip or payment link. | M5/M6 planning |

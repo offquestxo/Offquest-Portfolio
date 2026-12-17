@@ -16,8 +16,8 @@ facts:
     label: to score a recording, warm
   - value: ~$24/mo
     label: to run for 20 users
-  - value: "58"
-    label: tests
+  - value: "63"
+    label: tone-engine tests in the public repo
   - value: 2–3 months
     label: to build
 hardPart:
@@ -33,4 +33,4 @@ Your browser reads the microphone about 40 times a second and draws the pitch li
 
 Scoring runs in a FastAPI service on Modal GPUs, because Praat-Parselmouth and the speech models live in Python. It compares your recording with native pitch contours and checks it with the PhoWhisper speech model. The page wakes the GPU early to hide a ~40-second cold start.
 
-Native-speaker recordings are consent-tracked, with guardian consent for minors, and they never go in git.
+Lesson audio is synthesized for now, as placeholders. The code is public: [github.com/offquestxo/ThanhViet](https://github.com/offquestxo/ThanhViet).

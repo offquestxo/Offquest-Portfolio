@@ -15,13 +15,16 @@ facts:
     label: geography levels
   - value: $0/mo
     label: to host
-  - value: WCAG 2.1 AA
-    label: accessibility target
+  - value: "0"
+    label: axe violations on 18 screens
 link:
   href: https://demo.offquest-dev.app
   label: Explore ↗
+  note: Code on request.
 ---
 
-A regional data atlas: 1,518 indicators across 23 geography levels on one map, with search, charts, comparison and export. It's an independent prototype.
+A regional data atlas: 1,518 indicators across 23 geography levels, with a linked map, table, scatterplot and histograms drawn as custom SVG charts. It's an independent prototype.
 
-The data is processed once into static files and map tiles on Cloudflare, so there's no database or map server to pay for. "Ask the Atlas" runs on Cloudflare Workers AI, with an offline fallback when the AI isn't available. It was built to WCAG 2.1 AA.
+The data is served from Cloudflare Pages as PMTiles and Parquet files, loaded on demand, so there's no database or map server to pay for. AI search runs on Workers AI (Llama 3.3 70B, with a 3.1 8B fallback), and every tool call the model makes is checked against the catalog before the page acts on it.
+
+Built to WCAG 2.1 AA: axe reports 0 violations on 18 screens. 7 pytest and 18 Vitest tests.
