@@ -10,6 +10,9 @@ why: "It started as a college course project to learn game mechanics, UI and UX.
 result:
   value: "1,000"
   label: "players, p95 ~330 ms (free tier)"
+preview:
+  kind: clip
+  label: "[TODO: clip]"
 underTheHood: The server replays every run to check the score.
 poster:
   value: "1,000"

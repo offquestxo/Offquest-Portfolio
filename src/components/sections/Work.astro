@@ -7,6 +7,7 @@
  */
 import WayfinderMark from '../WayfinderMark.astro';
 import Facts from '../Facts.astro';
+import Preview from '../previews/Preview.astro';
 import { render } from 'astro:content';
 import { section } from '../../lib/content';
 import type { Project } from '../../lib/projects';
@@ -131,8 +132,8 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
               )}
             </div>
           </div>
-          <div class="preview" aria-hidden="true">
-            <span class="todo">[TODO: preview]</span>
+          <div class="preview">
+            <Preview project={p} />
           </div>
           <details class="deeper" data-dial-details>
             <summary>
@@ -162,10 +163,11 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
     </div>
   </div>
   <script is:inline src="/js/work-dial.js" defer></script>
+  <script is:inline src="/js/previews.js" defer></script>
 </section>
 
 <style>
-  .work { padding-block: 48px 64px; }
+  .work { padding-block: 40px 56px; }
   .work .section-head { margin-bottom: 8px; }
   .layout {
     display: grid;
@@ -175,7 +177,6 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
   }
   @media (min-width: 1280px) {
     .layout { grid-template-columns: minmax(0, 1.5fr) minmax(360px, 1fr); gap: 40px; }
-    .layout .preview { max-height: 240px; } /* dial + panel fit one 1440×900 screen */
   }
 
   /* ---- the dial: an instrument face, labels outside the bezel ---- */
@@ -245,8 +246,8 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
   .panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding: 24px;
+    gap: 16px;
+    padding: 22px 24px;
     border-radius: var(--radius-xl);
     background: var(--card);
     border: 1px solid var(--line);
@@ -280,14 +281,7 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
   .result-label { color: var(--ink-2); }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .note { font-size: 14px; color: var(--muted); }
-  .preview {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    max-height: 300px;
-    border-radius: var(--radius-lg);
-    background: var(--ivory-2);
-  }
+  .preview { min-width: 0; container-type: inline-size; }
 
   /* ---- one tap deeper ---- */
   .deeper { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 4px; }
@@ -347,7 +341,7 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
     scrollbar-width: none;
   }
   :global(.is-deck) .panels::-webkit-scrollbar { display: none; }
-  :global(.is-deck) .panel { flex: 0 0 100%; scroll-snap-align: start; }
+  :global(.is-deck) .panel { flex: 0 0 100%; scroll-snap-align: start; align-content: start; }
 
   @media (prefers-reduced-motion: reduce) {
     .dial-mark :global(.needle) { transition: none; }

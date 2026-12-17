@@ -137,6 +137,56 @@ test.describe('wide screens: tabs', () => {
   });
 });
 
+test.describe('previews', () => {
+  test.skip(({ isMobile }) => isMobile, 'checked on desktop');
+
+  test('Thanh Việt: the illustration loops with a Pause control; none under reduced motion', async ({ page }) => {
+    await page.goto('/#work/thanh-viet');
+    const pv = page.locator('[id="work/thanh-viet"]');
+    await expect(pv.getByText('Illustration', { exact: true })).toBeVisible();
+    const pause = pv.getByRole('button', { name: 'Pause' });
+    await expect(pause).toBeVisible();
+    await pause.click();
+    await expect(pv.getByRole('button', { name: 'Play' })).toBeVisible();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(pv.getByRole('button', { name: 'Pause' })).toBeHidden();
+  });
+
+  test('Wyrd: the ticker ends on the real result', async ({ page }) => {
+    await page.goto('/#work/wyrd');
+    await expect(page.locator('[id="work/wyrd"] .done')).toHaveClass(/on/, { timeout: 6000 });
+    await expect(page.locator('[id="work/wyrd"] .done')).toContainText('41/41 verified');
+  });
+
+  test('Georgia: Broadband recolors the map and swaps the legend', async ({ page }) => {
+    await page.goto('/#work/gis');
+    const pv = page.locator('[id="work/gis"]');
+    await pv.getByRole('button', { name: 'Broadband' }).click();
+    await expect(pv.getByRole('button', { name: 'Broadband' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(pv.locator('[data-map]')).toHaveAttribute('data-indicator', 'broadband');
+    await expect(pv.getByText('Households with broadband, 159 Georgia counties')).toBeVisible();
+    await expect(pv.locator('[data-map] path')).toHaveCount(159);
+  });
+
+  test('InterpHQ: the card flips and only the face showing is read', async ({ page }) => {
+    await page.goto('/#work/interphq');
+    const pv = page.locator('[id="work/interphq"]');
+    await pv.getByRole('button', { name: 'Flip the card' }).click();
+    await expect(pv.getByRole('button', { name: 'Flip the card' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(pv.locator('[data-face="back"]')).toHaveAttribute('aria-hidden', 'false');
+    await expect(pv.locator('[data-face="front"]')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('axe: every panel with its preview', async ({ page }) => {
+    for (const { s: slug } of ordered) {
+      // A query string forces a real load; a hash-only change would play the swap fade mid-scan.
+      await page.goto(`/?axe=${slug}#work/${slug}`);
+      expect((await new AxeBuilder({ page }).include('#work').withTags(wcag).analyze()).violations, slug).toEqual([]);
+    }
+  });
+});
+
 test.describe('phones: swipe deck', () => {
   test.skip(({ isMobile }) => !isMobile, 'deck mode is for phones');
 

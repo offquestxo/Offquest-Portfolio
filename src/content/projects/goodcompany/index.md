@@ -10,6 +10,9 @@ why: "A real game my family can play together, and a fun way to learn along the 
 result:
   value: "13"
   label: "game modes"
+preview:
+  kind: clip
+  label: "[TODO: clip]"
 underTheHood: The TV opens a room with a 4-letter code and QR; phones join it. Every game runs on one deterministic engine, so it can be tested and replayed without a server.
 poster:
   value: 2–8

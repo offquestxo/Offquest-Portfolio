@@ -14,6 +14,15 @@ const clip = z.object({
   alt: z.string(),
 });
 
+/** The moving preview on each Work panel (M1.5, decision 011). */
+const preview = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('pitch'), label: z.string() }),
+  z.object({ kind: z.literal('ticker'), label: z.string(), lines: z.array(z.string()).min(1), done: z.string() }),
+  z.object({ kind: z.literal('map'), label: z.string() }),
+  z.object({ kind: z.literal('flipcard'), label: z.string(), front: z.string(), back: z.string() }),
+  z.object({ kind: z.literal('clip'), label: z.string() }),
+]);
+
 const projects = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/projects', generateId: folderId }),
   schema: z.object({
@@ -28,6 +37,7 @@ const projects = defineCollection({
     summary: z.string(),
     why: z.string(),
     result: z.object({ value: z.string(), label: z.string() }),
+    preview,
     underTheHood: z.string().optional(),
     poster: z.object({ value: z.string(), label: z.string() }),
     facts: z.array(z.object({ value: z.string(), label: z.string() })),

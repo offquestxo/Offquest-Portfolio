@@ -10,6 +10,11 @@ why: "Someone close to me is preparing for an interpreter certification exam. No
 result:
   value: "2,118"
   label: "cards · used daily"
+preview:
+  kind: flipcard
+  label: Sample card
+  front: "[TODO: sample term, after the learner signs off]"
+  back: FSRS spaced repetition decides when this card comes back.
 poster:
   value: "215"
   label: unit tests

@@ -10,6 +10,16 @@ why: "I needed an agent that finds overlooked stories and pulls in the right sou
 result:
   value: "41/41"
   label: "claims verified"
+preview:
+  kind: ticker
+  label: Illustration of the flow · result from a real run
+  lines:
+    - chat message → plan card
+    - owner approves the plan
+    - job runner → model router + source tools
+    - dossier → excerpt check per claim
+    - second opinion
+  done: 41/41 verified
 poster:
   value: 41/41
   label: claims verified

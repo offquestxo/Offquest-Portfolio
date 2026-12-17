@@ -11,6 +11,9 @@ why: "I'm learning Vietnamese, and no app could grade my tones, so I built one."
 result:
   value: "33% → 94%"
   label: "native pass rate on held-out speakers"
+preview:
+  kind: pitch
+  label: Illustration
 poster:
   value: 33% → 94%
   label: native pass rate

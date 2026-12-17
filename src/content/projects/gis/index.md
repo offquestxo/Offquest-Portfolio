@@ -10,6 +10,9 @@ why: "To show my region's public data can be explored on one fast map, with no s
 result:
   value: "1,518"
   label: "indicators · 23 levels · $0/month"
+preview:
+  kind: map
+  label: Real county data · 159 counties
 poster:
   value: "1,518"
   label: indicators on one map
