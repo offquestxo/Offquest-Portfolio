@@ -136,7 +136,7 @@ Every scripted line lives here, grouped by trigger; the engine picks one at rand
 | Hover on a project | Exploring | “Ooh. This one’s interesting.” · “That one took some doing.” · “Go on. Poke around. I dare you.” · “Careful. This one has layers.” · “Ah, one of my favorites. Don’t tell the others.” |
 | Hover on an X-Ray button | Exploring | “There’s more underneath.” · “There’s considerably more underneath that button.” |
 | X-Ray opened | Excited | “Ah! You want to see how the sausage gets made.” · “Finally. Someone interested in what’s underneath.” · “Excellent choice. Let’s take this thing apart.” · “Prepare yourself. It’s more complicated than it looks.” |
-| AI projects (Wyrd, Knowledge Assistant) | Curious | “Ah, artificial intelligence. Such a charmingly unpredictable field.” · “Agents everywhere. It’s like herding very intelligent cats.” · “A little retrieval, a little reasoning, and a surprising amount of engineering.” |
+| AI projects (Wyrd) | Curious | “Ah, artificial intelligence. Such a charmingly unpredictable field.” · “Agents everywhere. It’s like herding very intelligent cats.” · “A little retrieval, a little reasoning, and a surprising amount of engineering.” |
 | Wyrd Engine opened | Curious | “Ah. You’ve found this one. Interesting choice.” |
 | Another project opened | Exploring | “You’re going to like this one. Trust me.” · “Now we’re getting somewhere.” |
 | Several projects opened | Charming Host | “Someone’s doing their homework. I approve.” |
@@ -157,11 +157,9 @@ Every scripted line lives here, grouped by trigger; the engine picks one at rand
 
 | Term | One-line explanation |
 | --- | --- |
-| RAG | Retrieval-augmented generation: the AI looks things up in real documents before it answers. |
-| Reranker | A second model that re-sorts search results so the most relevant ones come first. |
 | RLS | Row-level security: the database itself makes sure each user can only read their own rows. |
 | PMTiles | One map file served in small pieces, so a map loads without a map server. |
-| ADR | Architecture decision record: a short note on why a technical choice was made. |
+| Decision log | A running record of why each technical choice was made. |
 | MCP | Model Context Protocol: a standard way to give AI agents tools and data. |
 | Agent | An AI that plans steps and uses tools, not just one that answers. |
 | Cold start | The wait while a sleeping server wakes up for its first request. |
@@ -190,10 +188,10 @@ Each answer is matched by meaning, so one written question covers many phrasings
 | --- | --- | --- |
 | Does he write the code himself? | Mostly no, and he’s upfront about it. AI coding agents write most of the code. Jason writes the specs, makes the architecture calls, reviews every milestone, tests and ships. | navigate(workshop) |
 | How does he use AI to code? | Spec first: a product doc and a CLAUDE.md with acceptance checks. Agents build in tagged milestones, and he reviews each one against the checks. Then tests, evals and load tests. | navigate(workshop) |
-| How does he test things? | 212 tests on Wyrd Engine. 39 of 39 end-to-end tests on the touch grass store, 28 of 28 acceptance checks on staging, plus bot playtests and k6 load tests. | navigate(workshop) |
+| How does he test things? | 212 tests on Wyrd Engine. On touch grass: 36 unit tests, 26 acceptance and 17 hardening tests, 49 store checks, plus bot playtests and k6 load tests. | navigate(workshop) |
 | What’s his tech stack? | TypeScript, React and Next.js on the front. Python, FastAPI and Postgres (Supabase) on the back. Cloudflare, Vercel, Railway and Modal for hosting. Claude, Gemini and open models for AI. | none |
 | Can he design? | Every interface here is his: Thanh Việt’s curriculum and UI, this site, and me. You’re welcome. | open\_card(thanh-viet) |
-| Has he worked with real clients? | Yes: document-search systems, automated workflows, and multi-tenant apps where each client’s data is kept separate. One example: a document-search system built for a private business owner. | open\_card(knowledge-assistant) |
+| Has he worked with real clients? | That’s one Jason answers himself. Want me to draft a note to him? | draft\_intro |
 
 **Thanh Việt**
 
@@ -205,43 +203,43 @@ Each answer is matched by meaning, so one written question covers many phrasings
 | Why is the audio service in Python? | Praat-Parselmouth and the speech models live in Python. The app stays TypeScript; a FastAPI service on Modal GPUs does the scoring. | open\_xray(thanh-viet, score) |
 | How fast is it, and what does it cost? | About 0.9 seconds warm, and about $24 a month for 20 users. The page wakes the GPU early to hide a \~40-second cold start. | open\_xray(thanh-viet, score) |
 | Why did he drop NVIDIA Parakeet? | He tested each speech model per tone, and by word versus phrase. Parakeet didn’t earn its place. | open\_xray(thanh-viet, score) |
-| How are the voice recordings handled? | Native-speaker recordings are consent-tracked, with guardian consent for minors, and they never go in git. | open\_xray(thanh-viet, data) |
+| How are the voice recordings handled? | Lesson audio is synthesized for now, as placeholders, so no native-speaker recordings ship. The pitch needle runs in your browser. | open\_xray(thanh-viet, tracker) |
 
 **Georgia Data Explorer**
 
 | Question | Answer | Action |
 | --- | --- | --- |
-| What is the map project? | A regional data atlas: 1,518 indicators across 23 geography levels on one map, with search, charts, comparison and export. It’s an independent prototype. | open\_card(gis) |
+| What is the map project? | A regional data atlas: 1,518 indicators across 23 geography levels, with a linked map, table, scatterplot and histograms. It’s an independent prototype. | open\_card(gis) |
 | How is it free to host? | The data is processed once into static files and map tiles on Cloudflare, so there’s no database or map server to pay for. | open\_xray(gis) |
 | Is there AI in it? | “Ask the Atlas” runs on Cloudflare Workers AI, with an offline fallback when the AI isn’t available. | open\_xray(gis) |
-| Is it accessible? | It was built to WCAG 2.1 AA. | open\_card(gis) |
+| Is it accessible? | It was built to WCAG 2.1 AA. axe reports 0 violations on 18 screens. | open\_card(gis) |
 
 **Wyrd Engine**
 
 | Question | Answer | Action |
 | --- | --- | --- |
 | What is Wyrd Engine? | A multi-agent research system. An orchestrator hands work to three agents, and nothing runs until a human approves the plan. | launch\_demo(wyrd) |
-| How does the fact-checking work? | Every claim is checked against its quoted source. Mismatched numbers and opinions stated as fact get flagged. The first full dossier verified 41 of 41 claims. | open\_xray(wyrd) |
-| How does it pick which AI model to use? | A router across four providers, with retries, fallback, schema checks and quota-aware routing. Parallel scoring handled 75 items in 47 seconds. | open\_xray(wyrd) |
+| How does the fact-checking work? | Every claim is checked against its quoted source, with a second opinion. Mismatched numbers and opinions stated as fact get flagged. A full dossier run verified 41 of 41 claims. | open\_xray(wyrd) |
+| How does it pick which AI model to use? | A model router, with retries, fallback, schema checks and quota-aware routing. Parallel scoring handled 75 items in 47 seconds. | open\_xray(wyrd) |
 | How does it handle prompt injection? | Web content it fetches is treated as data, never instructions, and the research agent gets a restricted set of tools. | open\_xray(wyrd) |
-| How big is it? | About 12,600 lines of Python and 9,200 of TypeScript, 212 tests, and 27 written architecture decisions. | navigate(workshop) |
-| Can I see the code? | It’s private, but code is available on request. The replay and X-Ray show how it works in the meantime. | draft\_intro |
+| How big is it? | 13,065 lines of Python, 212 tests in the public repo, and a decision log of 27 entries covering about 219 decisions. | navigate(workshop) |
+| Can I see the code? | Yes. The repo is public on GitHub: github.com/offquestxo/Wyrd-Engine. | open\_card(wyrd) |
 
-**Knowledge Assistant**
+**InterpHQ**
 
 | Question | Answer | Action |
 | --- | --- | --- |
-| What is the Knowledge Assistant? | It answers questions from documents and cites the exact page. Hybrid search, reranking, OCR for scanned files, and each client only ever sees its own data. | open\_card(knowledge-assistant) |
-| Does the demo use client data? | No. The demo runs on public manuals and reports, never client files. | open\_card(knowledge-assistant) |
+| What is InterpHQ? | A flashcard and drill app for a court-interpreter oral exam, used daily by one real learner. It works offline, syncs when it can, and schedules reviews with FSRS spaced repetition. | open\_card(interphq) |
+| Does the demo use real study data? | No. The guest demo uses an original sample deck of about 25 terms, and your progress stays in your browser. | open\_card(interphq) |
 
 **touch grass**
 
 | Question | Answer | Action |
 | --- | --- | --- |
-| What is touch grass? | A one-button browser game: over 2,000 runs so far, and a live Stripe store with real sales. | navigate(arcade) |
+| What is touch grass? | A one-button browser game with server-checked scores, and a Stripe store with real sales (paused). | navigate(arcade) |
 | How does it stop cheaters? | The physics is deterministic, so the server replays every run to check the score instead of trusting the browser. | navigate(arcade) |
-| Was it load-tested? | Yes, with k6 from cloud machines. A failure near 1,600 players traced to free-tier limits, not code; he hardened it with signed session tickets, cached leaderboards and CDN rules. | navigate(arcade) |
-| How do payments work? | Stripe, with signed webhooks, fulfillment that can’t double-charge, and protection against overselling. 39 of 39 end-to-end tests pass. | navigate(arcade) |
+| Was it load-tested? | Yes, with k6 from cloud machines: 1,000 concurrent players held steady at p95 ~330 ms with 0% errors. It broke at about 1.0–1.6k on a free-tier database with nano compute, so that’s a floor, not a ceiling. | navigate(arcade) |
+| How do payments work? | Stripe, with signed webhooks, fulfillment that can’t double-charge, and protection against overselling, covered by 49 store checks. The store has made real sales and is paused for now. | navigate(arcade) |
 | Is it safe for younger players? | No login wall, playable muted and offline, no free text, and minimal personal data. | navigate(arcade) |
 
 **GoodCompany&Ette**
@@ -329,7 +327,6 @@ Return JSON: {"answer": string, "sources": [section ids], "action": one of the a
 - [ ] Record yourself saying “Jason Souvinette” for the pronunciation tooltip.
 - [ ] Do a fresh Wyrd Engine run on an AI startup, failing hardware or emerging tech story, and save its events for the replay.
 - [ ] Confirm in GoodCompany&Ette’s wrangler.toml how rooms and connections run.
-- [ ] Put the Knowledge Assistant demo back online with public manuals or reports.
 - [ ] Add 3–5 alternative phrasings per answer bank question (Google Cloud credits can help before they expire).
 - [ ] Write the \~40-question eval set, including 10 attempts to break the guardrails.
 

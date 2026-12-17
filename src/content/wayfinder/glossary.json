@@ -1,15 +1,5 @@
 [
   {
-    "id": "rag",
-    "term": "RAG",
-    "definition": "Retrieval-augmented generation: the AI looks things up in real documents before it answers."
-  },
-  {
-    "id": "reranker",
-    "term": "Reranker",
-    "definition": "A second model that re-sorts search results so the most relevant ones come first."
-  },
-  {
     "id": "rls",
     "term": "RLS",
     "definition": "Row-level security: the database itself makes sure each user can only read their own rows."
@@ -20,9 +10,9 @@
     "definition": "One map file served in small pieces, so a map loads without a map server."
   },
   {
-    "id": "adr",
-    "term": "ADR",
-    "definition": "Architecture decision record: a short note on why a technical choice was made."
+    "id": "decision-log",
+    "term": "Decision log",
+    "definition": "A running record of why each technical choice was made."
   },
   {
     "id": "mcp",

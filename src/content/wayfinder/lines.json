@@ -52,8 +52,8 @@
     ]
   },
   {
-    "id": "ai-projects-wyrd-knowledge-assistant",
-    "trigger": "AI projects (Wyrd, Knowledge Assistant)",
+    "id": "ai-projects-wyrd",
+    "trigger": "AI projects (Wyrd)",
     "state": "Curious",
     "lines": [
       "Ah, artificial intelligence. Such a charmingly unpredictable field.",

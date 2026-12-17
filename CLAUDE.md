@@ -104,7 +104,7 @@ Motion states and timings: `docs/reference/wayfinder-states.dc.html` and `home-v
 
 ## Reading the reference mockups
 `docs/reference/*.dc.html` are design-tool files: inline-styled HTML inside `<x-dc>` with `{{holes}}`, `<sc-if>`/`<sc-for>`, and a `class Component extends DCLogic` script. Use them for layout, copy, styles and behavior logic. Do **not** copy their runtime syntax; rebuild as Astro components + islands.
-Their copy is a draft. Where it conflicts with `SPEC.md` or `src/content/`, SPEC and content win. Known conflicts: the Knowledge Assistant card says "It's the Wayfinder's brain" (wrong — the Wayfinder runs on its own answer bank), and `[YOUR EMAIL]` is now `jason@offquest-dev.app`.
+Their copy is a draft. Where it conflicts with `docs/gathered/project-facts.md`, `SPEC.md` or `src/content/`, those win (the facts file first). Known conflict: `[YOUR EMAIL]` is now `jason@offquest-dev.app`.
 
 ## Code conventions
 - TypeScript strict. No `any` without a comment explaining why.

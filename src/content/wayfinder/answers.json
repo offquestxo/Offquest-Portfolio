@@ -76,7 +76,7 @@
     "category": "How he works",
     "question": "How does he test things?",
     "alternatives": [],
-    "answer": "212 tests on Wyrd Engine. 39 of 39 end-to-end tests on the touch grass store, 28 of 28 acceptance checks on staging, plus bot playtests and k6 load tests.",
+    "answer": "212 tests on Wyrd Engine. On touch grass: 36 unit tests, 26 acceptance and 17 hardening tests, 49 store checks, plus bot playtests and k6 load tests.",
     "action": "navigate(workshop)"
   },
   {
@@ -100,8 +100,8 @@
     "category": "How he works",
     "question": "Has he worked with real clients?",
     "alternatives": [],
-    "answer": "Yes: document-search systems, automated workflows, and multi-tenant apps where each client’s data is kept separate. One example: a document-search system built for a private business owner.",
-    "action": "open_card(knowledge-assistant)"
+    "answer": "That’s one Jason answers himself. Want me to draft a note to him?",
+    "action": "draft_intro"
   },
   {
     "id": "what-is-thanh-vi-t",
@@ -156,15 +156,15 @@
     "category": "Thanh Việt",
     "question": "How are the voice recordings handled?",
     "alternatives": [],
-    "answer": "Native-speaker recordings are consent-tracked, with guardian consent for minors, and they never go in git.",
-    "action": "open_xray(thanh-viet,data)"
+    "answer": "Lesson audio is synthesized for now, as placeholders, so no native-speaker recordings ship. The pitch needle runs in your browser.",
+    "action": "open_xray(thanh-viet,tracker)"
   },
   {
     "id": "what-is-the-map-project",
     "category": "Georgia Data Explorer",
     "question": "What is the map project?",
     "alternatives": [],
-    "answer": "A regional data atlas: 1,518 indicators across 23 geography levels on one map, with search, charts, comparison and export. It’s an independent prototype.",
+    "answer": "A regional data atlas: 1,518 indicators across 23 geography levels, with a linked map, table, scatterplot and histograms. It’s an independent prototype.",
     "action": "open_card(gis)"
   },
   {
@@ -188,7 +188,7 @@
     "category": "Georgia Data Explorer",
     "question": "Is it accessible?",
     "alternatives": [],
-    "answer": "It was built to WCAG 2.1 AA.",
+    "answer": "It was built to WCAG 2.1 AA. axe reports 0 violations on 18 screens.",
     "action": "open_card(gis)"
   },
   {
@@ -204,7 +204,7 @@
     "category": "Wyrd Engine",
     "question": "How does the fact-checking work?",
     "alternatives": [],
-    "answer": "Every claim is checked against its quoted source. Mismatched numbers and opinions stated as fact get flagged. The first full dossier verified 41 of 41 claims.",
+    "answer": "Every claim is checked against its quoted source, with a second opinion. Mismatched numbers and opinions stated as fact get flagged. A full dossier run verified 41 of 41 claims.",
     "action": "open_xray(wyrd)"
   },
   {
@@ -212,7 +212,7 @@
     "category": "Wyrd Engine",
     "question": "How does it pick which AI model to use?",
     "alternatives": [],
-    "answer": "A router across four providers, with retries, fallback, schema checks and quota-aware routing. Parallel scoring handled 75 items in 47 seconds.",
+    "answer": "A model router, with retries, fallback, schema checks and quota-aware routing. Parallel scoring handled 75 items in 47 seconds.",
     "action": "open_xray(wyrd)"
   },
   {
@@ -228,7 +228,7 @@
     "category": "Wyrd Engine",
     "question": "How big is it?",
     "alternatives": [],
-    "answer": "About 12,600 lines of Python and 9,200 of TypeScript, 212 tests, and 27 written architecture decisions.",
+    "answer": "13,065 lines of Python, 212 tests in the public repo, and a decision log of 27 entries covering about 219 decisions.",
     "action": "navigate(workshop)"
   },
   {
@@ -236,31 +236,31 @@
     "category": "Wyrd Engine",
     "question": "Can I see the code?",
     "alternatives": [],
-    "answer": "It’s private, but code is available on request. The replay and X-Ray show how it works in the meantime.",
-    "action": "draft_intro"
+    "answer": "Yes. The repo is public on GitHub: github.com/offquestxo/Wyrd-Engine.",
+    "action": "open_card(wyrd)"
   },
   {
-    "id": "what-is-the-knowledge-assistant",
-    "category": "Knowledge Assistant",
-    "question": "What is the Knowledge Assistant?",
+    "id": "what-is-interphq",
+    "category": "InterpHQ",
+    "question": "What is InterpHQ?",
     "alternatives": [],
-    "answer": "It answers questions from documents and cites the exact page. Hybrid search, reranking, OCR for scanned files, and each client only ever sees its own data.",
-    "action": "open_card(knowledge-assistant)"
+    "answer": "A flashcard and drill app for a court-interpreter oral exam, used daily by one real learner. It works offline, syncs when it can, and schedules reviews with FSRS spaced repetition.",
+    "action": "open_card(interphq)"
   },
   {
-    "id": "does-the-demo-use-client-data",
-    "category": "Knowledge Assistant",
-    "question": "Does the demo use client data?",
+    "id": "does-the-demo-use-real-study-data",
+    "category": "InterpHQ",
+    "question": "Does the demo use real study data?",
     "alternatives": [],
-    "answer": "No. The demo runs on public manuals and reports, never client files.",
-    "action": "open_card(knowledge-assistant)"
+    "answer": "No. The guest demo uses an original sample deck of about 25 terms, and your progress stays in your browser.",
+    "action": "open_card(interphq)"
   },
   {
     "id": "what-is-touch-grass",
     "category": "touch grass",
     "question": "What is touch grass?",
     "alternatives": [],
-    "answer": "A one-button browser game: over 2,000 runs so far, and a live Stripe store with real sales.",
+    "answer": "A one-button browser game with server-checked scores, and a Stripe store with real sales (paused).",
     "action": "navigate(arcade)"
   },
   {
@@ -276,7 +276,7 @@
     "category": "touch grass",
     "question": "Was it load-tested?",
     "alternatives": [],
-    "answer": "Yes, with k6 from cloud machines. A failure near 1,600 players traced to free-tier limits, not code; he hardened it with signed session tickets, cached leaderboards and CDN rules.",
+    "answer": "Yes, with k6 from cloud machines: 1,000 concurrent players held steady at p95 ~330 ms with 0% errors. It broke at about 1.0–1.6k on a free-tier database with nano compute, so that’s a floor, not a ceiling.",
     "action": "navigate(arcade)"
   },
   {
@@ -284,7 +284,7 @@
     "category": "touch grass",
     "question": "How do payments work?",
     "alternatives": [],
-    "answer": "Stripe, with signed webhooks, fulfillment that can’t double-charge, and protection against overselling. 39 of 39 end-to-end tests pass.",
+    "answer": "Stripe, with signed webhooks, fulfillment that can’t double-charge, and protection against overselling, covered by 49 store checks. The store has made real sales and is paused for now.",
     "action": "navigate(arcade)"
   },
   {
