@@ -23,7 +23,9 @@
     "@fontsource/mrs-saint-delafield": "^5.3.1",
     "@fontsource/space-grotesk": "^5.3.1",
     "@playwright/test": "^1.66.0",
+    "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.5.2",
+    "satori": "^0.66.1",
     "typescript": "^6.0.3",
     "wrangler": "^4.175.0"
   },
