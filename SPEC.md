@@ -232,3 +232,11 @@ Each milestone ends with: all acceptance checks passing, CI green, a git tag (`m
 | Video poster image at `src/content/workshop/video/poster.jpg`, QC contact sheet and Gobby & Senti clips (optional) | M1 (placeholders until then) |
 | InterpHQ guest URL (after the learner signs off) | When ready |
 | Permission to mention RFP828/ARC (after award, late Dec 2026) | Optional |
+
+## 13. Later ideas
+
+Not scheduled. Raise each one when planning the milestone named.
+
+| Idea | Notes | Raise at |
+|---|---|---|
+| Coffee Break section | Expands the coffee easter egg (how Jason brews: lattes, French press, cold brew, AeroPress, stovetop espresso, grinding and roasting his own beans) into its own section. No tip or payment link. | M5/M6 planning |
