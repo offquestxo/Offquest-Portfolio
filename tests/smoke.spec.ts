@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import site from '../src/content/site.json' with { type: 'json' };
+import { ALLOWED_THIRD_PARTY } from './helpers';
 
 test('home page loads with no console errors', async ({ page }) => {
   const errors: string[] = [];
@@ -13,11 +14,12 @@ test('home page loads with no console errors', async ({ page }) => {
   expect(response?.status()).toBe(200);
   await page.waitForLoadState('networkidle');
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(site.name);
-  await expect(page.getByText(site.status)).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(site.headline.lead);
+  await expect(page.getByText(`${site.name}.`, { exact: true })).toBeVisible();
   await expect(page.getByRole('img', { name: /Wayfinder/ })).toBeVisible();
+  for (const id of ['work', 'arcade', 'workshop', 'contact']) await expect(page.locator(`#${id}`)).toBeVisible();
 
-  const email = page.getByRole('link', { name: site.email });
+  const email = page.getByRole('link', { name: site.contact.emailLabel });
   await expect(email).toHaveAttribute('href', `mailto:${site.email}`);
 
   expect(errors).toEqual([]);
@@ -48,18 +50,18 @@ test.describe('reduced motion', () => {
 
   test('needle shows its resting state with no animation', async ({ page }) => {
     await page.goto('/');
-    const needle = page.locator('.wayfinder .needle');
+    const needle = page.locator('#top .wayfinder .needle');
     const animation = await needle.evaluate((el) => getComputedStyle(el).animationName);
     expect(animation).toBe('none');
   });
 });
 
-test('fonts are self-hosted (no third-party requests)', async ({ page, baseURL }) => {
+test('fonts are self-hosted (no third-party requests beyond analytics)', async ({ page, baseURL }) => {
   const siteHost = new URL(baseURL ?? 'http://127.0.0.1').hostname;
   const external: string[] = [];
   page.on('request', (req) => {
     const url = new URL(req.url());
-    if (url.hostname !== siteHost) external.push(req.url());
+    if (url.hostname !== siteHost && !ALLOWED_THIRD_PARTY.includes(url.hostname)) external.push(req.url());
   });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
