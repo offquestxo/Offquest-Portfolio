@@ -175,10 +175,14 @@
         p.setAttribute('aria-roledescription', 'slide');
         p.setAttribute('aria-label', `${k + 1} of ${n}`);
       });
-      startDeck();
     }
     select(current, { updateHash: false, scroll: false, animate: false });
-    if (mode === 'deck') track.scrollLeft = panels[current].offsetLeft;
+    if (mode === 'deck') {
+      // Jump straight to the current slide (CSS smooth scrolling would animate even this),
+      // then start tracking swipes, so the tracker never reports the slide we're leaving.
+      track.scrollTo({ left: panels[current].offsetLeft, behavior: 'instant' });
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (mode === 'deck' && !io) startDeck(); }));
+    }
   }
 
   prev && prev.addEventListener('click', () => select(current - 1));
