@@ -260,7 +260,7 @@
     "category": "touch grass",
     "question": "What is touch grass?",
     "alternatives": [],
-    "answer": "A one-button browser game with server-checked scores, and a Stripe store with real sales (paused).",
+    "answer": "A one-button browser game with server-checked scores, and a Stripe store that’s paused for now.",
     "action": "navigate(arcade)"
   },
   {
@@ -276,7 +276,7 @@
     "category": "touch grass",
     "question": "Was it load-tested?",
     "alternatives": [],
-    "answer": "Yes, with k6 from cloud machines: 1,000 concurrent players held steady at p95 ~330 ms with 0% errors. It broke at about 1.0–1.6k on a free-tier database with nano compute, so that’s a floor, not a ceiling.",
+    "answer": "Yes, with k6 from cloud machines, against a free-tier database with nano compute: 1,000 concurrent players held steady at p95 ~330 ms with 0% errors, and it broke at about 1.0–1.6k. That’s a floor, not a ceiling.",
     "action": "navigate(arcade)"
   },
   {
@@ -284,7 +284,7 @@
     "category": "touch grass",
     "question": "How do payments work?",
     "alternatives": [],
-    "answer": "Stripe, with signed webhooks, fulfillment that can’t double-charge, and protection against overselling, covered by 49 store checks. The store has made real sales and is paused for now.",
+    "answer": "Stripe, with signed webhooks, fulfillment that can’t double-charge, and protection against overselling, covered by 49 store checks. The store is paused for now.",
     "action": "navigate(arcade)"
   },
   {

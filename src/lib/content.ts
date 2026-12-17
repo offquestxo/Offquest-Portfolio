@@ -58,7 +58,9 @@ const workshopSchema = z.object({
     }),
     channel: z.object({ href: z.url(), label: z.string() }),
     posterTodo: z.string(),
-    entries: z.array(z.object({ title: z.string(), summary: z.string(), status: z.string() })),
+    entries: z.array(
+      z.object({ title: z.string(), summary: z.string(), notes: z.array(z.string()).default([]), status: z.string() }),
+    ),
   }),
 });
 

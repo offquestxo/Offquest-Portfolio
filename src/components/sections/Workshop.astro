@@ -64,9 +64,18 @@ const iframeTitle = hasTodo(v.short.title) ? 'YouTube Short' : `YouTube Short: $
         <ul class="more">
           {v.entries.map((w) => (
             <li>
-              <strong>{w.title}</strong>
-              <span class="summary">{parts(w.summary).map((p) => (p.todo ? <span class="todo">{p.text}</span> : p.text))}</span>
-              {w.status && <span class="mono status">{parts(w.status).map((p) => (p.todo ? <span class="todo">{p.text}</span> : p.text))}</span>}
+              <span class="head">
+                <strong>{w.title}</strong>
+                {w.status && <span class="mono status">{parts(w.status).map((p) => (p.todo ? <span class="todo">{p.text}</span> : p.text))}</span>}
+              </span>
+              <span class="summary">
+                {parts(w.summary).map((p) => (p.todo ? <span class="todo">{p.text}</span> : p.text))}
+                {w.notes.length > 0 && (
+                  <ul class="notes">
+                    {w.notes.map((n) => <li>{n}</li>)}
+                  </ul>
+                )}
+              </span>
             </li>
           ))}
         </ul>
@@ -129,7 +138,9 @@ const iframeTitle = hasTodo(v.short.title) ? 'YouTube Short' : `YouTube Short: $
     padding: 16px 0;
     border-bottom: 1px solid var(--line);
   }
-  .more strong { flex: 0 0 200px; }
+  .more .head { flex: 0 0 200px; display: flex; flex-direction: column; gap: 6px; }
   .summary { flex: 1 1 300px; color: var(--ink-2); }
   .status { font-size: 12px; color: var(--muted); }
+  .summary .notes { margin: 10px 0 0; padding-left: 18px; list-style: disc; }
+  .summary .notes li { display: list-item; padding: 0 0 4px; border: 0; font-size: 15px; }
 </style>

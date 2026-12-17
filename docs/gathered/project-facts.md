@@ -55,9 +55,9 @@ Keep the approved layout (Work, Arcade, Workshop). The only change: InterpHQ tak
 - Live: https://offquest.dev (never touched by this repo)
 - Deterministic sim with server replay: the server re-simulates each run's inputs with the same code to validate scores. Boards come from one cached CDN snapshot, so clients make no database reads.
 - Tests: 36 unit, 26 acceptance + 17 hardening, 49 store checks.
-- Load: 1,000 concurrent steady, p95 ~330 ms, 0% errors. Breaking point ~1.0–1.6k on a free-tier database with nano compute (a floor, not a ceiling).
-- 60 fps on iPhone. 429 KB gzip. Builds for TikTok, iOS, itch.
-- Store: "Stripe store with real sales (paused)".
+- Load (both on a free-tier database with nano compute): 1,000 concurrent steady, p95 ~330 ms, 0% errors. Breaking point ~1.0–1.6k on a free-tier database with nano compute (a floor, not a ceiling).
+- 60 fps average on iPhone (TikTok build). 429 KB gzipped game code. Builds for TikTok, iOS, itch.
+- Store: `[TODO: Jason checks Stripe. If there is at least one live, unrefunded payment: "Stripe store with real sales (paused)". Otherwise: "Live Stripe store, launched Oct 2026, currently paused".]`
 - No total run count claimed.
 
 ## Georgia Data Explorer
@@ -72,8 +72,13 @@ Keep the approved layout (Work, Arcade, Workshop). The only change: InterpHQ tak
 
 ## Video & animation (Workshop)
 - YouTube Short: https://youtube.com/shorts/aXhorlrjgUw (embed id `aXhorlrjgUw`, click-to-play via youtube-nocookie.com)
+  - Title: "day 1: develop a game". AI-generated parts: some parts, the animated parts (Jason, Dec 17).
 - Channel: https://www.youtube.com/@offquestxo
-- Video editing: 3.5M+ views (confirmed by Jason earlier).
-- PPV video engine: brief → plan → AI-generated clips → ingest and QC contact sheet → conform to 1080×1920, 24 fps ProRes LT → FCPXML/EDL for DaVinci Resolve → −14 LUFS loudness and 11 export checks. Selftest 24/24. `[TODO: confirm from the PPV report]`
-- Blender cartoon setup: `[TODO: from the PPV/Blender report]`
-- Say clearly which parts are AI-generated.
+- Video editing: 3.5M+ views.
+- PPV video engine (local repo, no public link): a Claude Code pipeline that plans 20–30 s vertical AI video ads so every shot looks like the same film: brief → look bible → shot list → sound plan → prompts → Jason generates the clips by hand → ingest → QC → conform + timeline → grade and mix in DaVinci Resolve → delivery check. Python standard library + ffmpeg. Selftest 24/24.
+  - Smart decision: objective colour-match QC measures each shot's brightness, saturation and warmth against the others and flags jumps (it caught a shot at +67.8 warmth in the dry run).
+  - Smart decision: source footage is read-only; conform refuses to write to it and the selftest checksums it before and after.
+  - Honest framing: "pipeline demo, no generated footage". The only export uses placeholder clips. Show the QC contact sheet, not a video.
+- Gobby & Senti (Blender cartoon shorts, tie-in to touch grass; private repo, no link): Blender runs headless from code. Procedural voxel sets with a fixed seed, flat "card" characters with pose, blink and mouth swaps, camera moves stored as data, Rhubarb lip sync, EEVEE review renders and Cycles finals.
+  - Who did what: character and background art made with image AI (ChatGPT / Nano Banana) plus Jason's touch-up; scripts by Jason with Claude; Blender code, sets, camera, lip sync and renders written and run by Claude Code, directed by Jason; voices recorded by Jason; no AI video service.
+  - Showable: ep02 scene 1 animatic (6.5 s, 1.0 MB, approved); ep01 test shot (10 s, 1080×1920, 3.8 MB, re-encode under 1.5 MB). Do not use the 44.6 s ep01 "flat" clip (origin unknown).

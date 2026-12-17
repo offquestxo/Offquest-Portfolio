@@ -236,10 +236,10 @@ Each answer is matched by meaning, so one written question covers many phrasings
 
 | Question | Answer | Action |
 | --- | --- | --- |
-| What is touch grass? | A one-button browser game with server-checked scores, and a Stripe store with real sales (paused). | navigate(arcade) |
+| What is touch grass? | A one-button browser game with server-checked scores, and a Stripe store that’s paused for now. | navigate(arcade) |
 | How does it stop cheaters? | The physics is deterministic, so the server replays every run to check the score instead of trusting the browser. | navigate(arcade) |
-| Was it load-tested? | Yes, with k6 from cloud machines: 1,000 concurrent players held steady at p95 ~330 ms with 0% errors. It broke at about 1.0–1.6k on a free-tier database with nano compute, so that’s a floor, not a ceiling. | navigate(arcade) |
-| How do payments work? | Stripe, with signed webhooks, fulfillment that can’t double-charge, and protection against overselling, covered by 49 store checks. The store has made real sales and is paused for now. | navigate(arcade) |
+| Was it load-tested? | Yes, with k6 from cloud machines, against a free-tier database with nano compute: 1,000 concurrent players held steady at p95 ~330 ms with 0% errors, and it broke at about 1.0–1.6k. That’s a floor, not a ceiling. | navigate(arcade) |
+| How do payments work? | Stripe, with signed webhooks, fulfillment that can’t double-charge, and protection against overselling, covered by 49 store checks. The store is paused for now. | navigate(arcade) |
 | Is it safe for younger players? | No login wall, playable muted and offline, no free text, and minimal personal data. | navigate(arcade) |
 
 **GoodCompany&Ette**

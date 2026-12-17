@@ -36,8 +36,8 @@
     "short": {
       "id": "aXhorlrjgUw",
       "url": "https://youtube.com/shorts/aXhorlrjgUw",
-      "title": "[TODO: Short title]",
-      "aiNote": "[TODO: which parts of this Short are AI-generated]",
+      "title": "day 1: develop a game",
+      "aiNote": "Some parts are AI-generated: the animated parts.",
       "playLabel": "Play the YouTube Short",
       "loadsNote": "Loads YouTube when you press play.",
       "watchLabel": "Watch on YouTube"
@@ -55,13 +55,23 @@
       },
       {
         "title": "PPV video engine",
-        "summary": "Brief → plan → AI-generated clips → ingest and QC contact sheet → conform to 1080×1920, 24 fps ProRes LT → FCPXML/EDL for DaVinci Resolve → −14 LUFS loudness and 11 export checks. Selftest 24/24. The clips are AI-generated.",
-        "status": "[TODO: confirm from the PPV report]"
+        "summary": "A Claude Code pipeline that plans 20–30 s vertical AI video ads so every shot looks like the same film: brief → look bible → shot list → sound plan → prompts → Jason generates the clips by hand → ingest → QC → conform and timeline → grade and mix in DaVinci Resolve → delivery check. Python standard library and ffmpeg. Selftest 24/24.",
+        "notes": [
+          "Colour-match QC measures each shot’s brightness, saturation and warmth against the others and flags jumps. In the dry run it caught a shot at +67.8 warmth.",
+          "Source footage is read-only: conform refuses to write to it, and the selftest checksums it before and after."
+        ],
+        "status": "Pipeline demo, no generated footage"
       },
       {
-        "title": "Blender cartoon setup",
-        "summary": "[TODO: from the PPV/Blender report]",
-        "status": "[TODO]"
+        "title": "Gobby & Senti",
+        "summary": "Blender cartoon shorts, a tie-in to touch grass. Blender runs headless from code: procedural voxel sets with a fixed seed, flat card characters with pose, blink and mouth swaps, camera moves stored as data, Rhubarb lip sync, EEVEE review renders and Cycles finals.",
+        "notes": [
+          "Character and background art: image AI (ChatGPT / Nano Banana), touched up by Jason.",
+          "Scripts: Jason, with Claude.",
+          "Blender code, sets, camera, lip sync and renders: written and run by Claude Code, directed by Jason.",
+          "Voices: recorded by Jason. No AI video service."
+        ],
+        "status": "Private repo"
       }
     ]
   }
