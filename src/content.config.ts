@@ -19,6 +19,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number().int(),
+    /** Compass bearing on the Work dial, three digits ("060"). */
+    bearing: z.string().regex(/^[0-3]\d{2}$/),
     group: z.enum(['work', 'arcade']),
     lead: z.boolean().default(false),
     kicker: z.string(),

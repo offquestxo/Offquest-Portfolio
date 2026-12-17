@@ -16,5 +16,8 @@ M1 shipped the approved section layout. Jason asked for a redesign milestone bet
 - **Coins** live only in localStorage, with no network requests and no analytics events; sound is off by default.
 
 ## Consequences
-- The first island arrives in M1.5, so decision 010's "revisit at M2" CSP question is settled in this milestone.
+- The dial is a plain external script (`public/js/work-dial.js`, ~2.3 KB gzipped) that upgrades server-rendered HTML, not an Astro island, so the CSP keeps `script-src 'self'` with no hashes. Decision 010's island question stays open until a real island (framework runtime) is needed.
+- Breakpoints: below 760 px the swipe deck; 760–1023 px the dial sits above the panel; from 1024 px dial and panel side by side.
+- Arcade cards now use `id="arcade/<slug>"`; `work/<slug>` belongs to the dial panels, so `/work/<slug>` and `#work/<slug>` land on the dial.
+- Until the details layer lands, the homepage panels don't show summary, facts or the hard part; `/work/<slug>` pages still do.
 - The facade test now allows the two Cloudflare Web Analytics hosts, which load on production by design (decision 008); any other third-party host still fails it.

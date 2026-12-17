@@ -1,6 +1,7 @@
 ---
 title: GoodCompany&Ette
 order: 6
+bearing: "300"
 group: arcade
 kicker: TV + PHONES · 2–8 PLAYERS
 status: Launches spring 2027

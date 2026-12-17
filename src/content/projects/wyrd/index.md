@@ -1,6 +1,7 @@
 ---
 title: Wyrd Engine
 order: 3
+bearing: "120"
 group: work
 kicker: MULTI-AGENT
 status: Public repo

@@ -1,6 +1,7 @@
 ---
 title: InterpHQ
 order: 4
+bearing: "180"
 group: work
 kicker: OFFLINE-FIRST STUDY
 status: Used daily · guest demo coming

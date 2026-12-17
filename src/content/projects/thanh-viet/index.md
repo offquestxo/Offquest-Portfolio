@@ -1,6 +1,7 @@
 ---
 title: Thanh Việt
 order: 1
+bearing: "000"
 group: work
 lead: true
 kicker: SPEECH AI
