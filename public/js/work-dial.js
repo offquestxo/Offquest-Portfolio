@@ -43,16 +43,22 @@
 
   function select(i, { focus = false, updateHash = true, scroll = true, animate = true } = {}) {
     current = (i + n) % n;
-    // Fade panels only on a visitor's swap, never on first paint.
-    root.classList.toggle('swap-anim', animate);
     aim(current);
     if (mode === 'tabs') {
       tabs.forEach((t, k) => {
         const on = k === current;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
-        panels[k].hidden = !on;
+        // Every panel stays in one grid cell (steady height); unselected ones are invisible.
+        panels[k].classList.toggle('panel-off', !on);
       });
+      // Fade only on a visitor's swap, never on first paint, never under reduced motion.
+      if (animate && !reduced.matches && panels[current].animate) {
+        panels[current].animate(
+          [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 250, easing: 'cubic-bezier(.2, .7, .2, 1)' },
+        );
+      }
       if (focus) tabs[current].focus();
     } else {
       if (count) count.textContent = `${current + 1} / ${n}`;
@@ -63,9 +69,26 @@
     if (updateHash) setHash(current);
   }
 
+  // ---- lean: on hover or focus the needle leans a little toward a label; a click commits ----
+  const MAX_LEAN = 10; // degrees
+  function shortest(from, to) {
+    return ((((to - from) % 360) + 540) % 360) - 180;
+  }
+  function lean(e) {
+    if (mode !== 'tabs' || reduced.matches || rot === null) return;
+    const target = Number(e.currentTarget.dataset.bearing) - 135;
+    const d = shortest(rot, target);
+    const l = Math.max(-MAX_LEAN, Math.min(MAX_LEAN, d * 0.15));
+    root.style.setProperty('--needle-lean', `${l.toFixed(1)}deg`);
+  }
+  function unlean() {
+    root.style.setProperty('--needle-lean', '0deg');
+  }
+
   // ---- tabs mode ----
   function onTabClick(e) {
     e.preventDefault();
+    unlean();
     select(tabs.indexOf(e.currentTarget), { focus: true });
   }
   function onTabKey(e) {
@@ -73,6 +96,7 @@
     const keys = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 };
     if (!(e.key in keys)) return;
     e.preventDefault();
+    unlean();
     select(keys[e.key], { focus: true });
   }
 
@@ -113,6 +137,10 @@
         t.setAttribute('aria-controls', panels[k].id);
         t.addEventListener('click', onTabClick);
         t.addEventListener('keydown', onTabKey);
+        t.addEventListener('pointerenter', lean);
+        t.addEventListener('pointerleave', unlean);
+        t.addEventListener('focus', lean);
+        t.addEventListener('blur', unlean);
       });
       panels.forEach((p, k) => {
         p.setAttribute('role', 'tabpanel');
@@ -130,13 +158,18 @@
         ['role', 'aria-selected', 'aria-controls', 'tabindex'].forEach((a) => t.removeAttribute(a));
         t.removeEventListener('click', onTabClick);
         t.removeEventListener('keydown', onTabKey);
+        t.removeEventListener('pointerenter', lean);
+        t.removeEventListener('pointerleave', unlean);
+        t.removeEventListener('focus', lean);
+        t.removeEventListener('blur', unlean);
       });
+      unlean();
       controls.hidden = false;
       track.setAttribute('role', 'region');
       track.setAttribute('aria-roledescription', 'carousel');
       track.setAttribute('aria-label', 'Projects');
       panels.forEach((p, k) => {
-        p.hidden = false;
+        p.classList.remove('panel-off');
         p.removeAttribute('role');
         p.removeAttribute('tabindex');
         p.setAttribute('aria-roledescription', 'slide');

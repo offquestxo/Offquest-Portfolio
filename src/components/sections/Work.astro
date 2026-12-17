@@ -15,15 +15,25 @@ const s = section('work');
 
 /** Needle rotation for a compass bearing: screen angle (bearing − 90) minus the 45° rest. */
 const needleRot = (bearing: string) => Number(bearing) - 135;
-const R = 27; // label anchor radius, % of the dial
+const GAP = 10; // px between the bezel and a project label
+/** A project label sits just outside the bezel, aligned away from the centre. */
 const place = (bearing: string) => {
   const rad = (Number(bearing) * Math.PI) / 180;
-  const x = 50 + R * Math.sin(rad);
-  const y = 50 - R * Math.cos(rad);
   const sin = Math.sin(rad);
-  const side = Math.abs(sin) < 0.3 ? (Math.cos(rad) > 0 ? 'top' : 'bottom') : sin > 0 ? 'right' : 'left';
-  return { style: `left: ${x.toFixed(2)}%; top: ${y.toFixed(2)}%`, side };
+  const cos = Math.cos(rad);
+  const side = Math.abs(sin) < 0.3 ? (cos > 0 ? 'top' : 'bottom') : sin > 0 ? 'right' : 'left';
+  const r = `(50% + ${GAP}px)`;
+  return { style: `left: calc(50% + ${sin.toFixed(4)} * ${r}); top: calc(50% - ${cos.toFixed(4)} * ${r})`, side };
 };
+/** Bezel: a tick every 10°, a longer one every 30°, with a degree number. */
+const ticks = Array.from({ length: 36 }, (_, i) => i * 10);
+const numbers = ticks
+  .filter((d) => d % 30 === 0)
+  .map((d) => {
+    const rad = (d * Math.PI) / 180;
+    return { d: String(d).padStart(3, '0'), left: 50 + 40 * Math.sin(rad), top: 50 - 40 * Math.cos(rad) };
+  });
+const projectBearings = new Set(projects.map((p) => Number(p.data.bearing)));
 const first = projects[0];
 const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
 ---
@@ -44,11 +54,24 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
     <div class="dial-side">
       <div class="dial">
         <svg class="dial-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-          <circle cx="50" cy="50" r="20" />
-          {projects.map((p) => (
-            <line x1="50" y1="27" x2="50" y2="31" transform={`rotate(${Number(p.data.bearing)} 50 50)`} />
+          <circle class="bezel" cx="50" cy="50" r="49.5" />
+          <circle class="inner" cx="50" cy="50" r="36" />
+          {ticks.map((d) => (
+            <line
+              class:list={['tick', { major: d % 30 === 0, project: projectBearings.has(d) }]}
+              x1="50"
+              y1="0.8"
+              x2="50"
+              y2={projectBearings.has(d) ? 7 : d % 30 === 0 ? 5 : 3}
+              transform={`rotate(${d} 50 50)`}
+            />
           ))}
         </svg>
+        <div class="dial-numbers" aria-hidden="true">
+          {numbers.map((n) => (
+            <span data-deg={n.d} style={`left: ${n.left.toFixed(2)}%; top: ${n.top.toFixed(2)}%`}></span>
+          ))}
+        </div>
         <div class="dial-mark"><WayfinderMark size={200} /></div>
         <nav class="dial-labels" aria-label="Projects">
           <ul data-dial-list>
@@ -63,7 +86,6 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
                     data-bearing={p.data.bearing}
                   >
                     <span class="tab-name" lang={lang(p.id)}>{p.data.title}</span>
-                    <span class="mono tab-bearing" aria-hidden="true">{p.data.bearing}°</span>
                   </a>
                 </li>
               );
@@ -115,74 +137,81 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
 </section>
 
 <style>
-  .work { padding-bottom: 96px; }
+  .work { padding-block: 48px 64px; }
+  .work .section-head { margin-bottom: 8px; }
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
     align-items: center;
   }
-  @media (min-width: 1024px) {
-    .layout {
-      grid-template-columns: minmax(480px, 560px) minmax(0, 1fr);
-      gap: 48px;
-      min-height: min(620px, 78vh);
-    }
+  @media (min-width: 1280px) {
+    .layout { grid-template-columns: minmax(0, 1.5fr) minmax(360px, 1fr); gap: 40px; }
   }
 
-  /* ---- the dial ---- */
+  /* ---- the dial: an instrument face, labels outside the bezel ---- */
+  .dial-side { padding-block: 52px; } /* room for the top and bottom labels */
   .dial {
+    --d: clamp(340px, 29vw, 430px);
     position: relative;
-    width: min(100% - 80px, 400px); /* room around it for the side labels */
+    width: var(--d);
     aspect-ratio: 1;
     margin-inline: auto;
   }
-  .dial-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .dial-ring circle { fill: none; stroke: var(--line-2); stroke-width: 0.4; }
-  .dial-ring line { stroke: var(--muted); stroke-width: 0.6; stroke-linecap: round; }
+  .dial-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dial-ring .bezel { fill: var(--card); stroke: var(--line-2); stroke-width: 0.5; }
+  .dial-ring .inner { fill: none; stroke: var(--line); stroke-width: 0.35; }
+  .tick { stroke: var(--line-2); stroke-width: 0.35; stroke-linecap: round; }
+  .tick.major { stroke: var(--muted); stroke-width: 0.5; }
+  .tick.project { stroke: var(--orange); stroke-width: 0.9; }
+  .dial-numbers span {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    line-height: 1;
+  }
+  /* Decorative markings: drawn by CSS so they are neither read aloud nor counted as facts. */
+  .dial-numbers span::before { content: attr(data-deg); }
   .dial-mark {
     position: absolute;
     /* The mark's hub sits at 92/200 of its box; put the hub on the dial's centre. */
-    width: 38%;
-    left: calc(50% - 38% * 0.46);
-    top: calc(50% - 38% * 0.46);
+    width: 54%;
+    left: calc(50% - 54% * 0.46);
+    top: calc(50% - 54% * 0.46);
   }
-  .dial-mark :global(.wayfinder) { width: 100%; height: auto; }
+  .dial-mark :global(.wayfinder) { --wf-bg: var(--card); width: 100%; height: auto; }
   .dial-mark :global(.needle) {
-    transform: rotate(var(--needle-rot, -135deg));
+    transform: rotate(calc(var(--needle-rot, -135deg) + var(--needle-lean, 0deg)));
     transition: transform var(--dur-needle) var(--ease-spring);
   }
   .dial-labels ul { margin: 0; padding: 0; list-style: none; }
-  .dial-labels li { position: absolute; width: max-content; max-width: 9.5em; }
+  .dial-labels li { position: absolute; width: max-content; max-width: 10.5em; }
   .side-top { transform: translate(-50%, -100%); text-align: center; }
   .side-bottom { transform: translate(-50%, 0); text-align: center; }
-  .side-right { transform: translate(12px, -50%); text-align: left; }
-  .side-left { transform: translate(calc(-100% - 12px), -50%); text-align: right; }
+  .side-right { transform: translate(0, -50%); text-align: left; }
+  .side-left { transform: translate(-100%, -50%); text-align: right; }
   .dial-labels a {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    align-items: baseline;
+    gap: 8px;
     min-height: 44px;
-    padding: 4px 8px;
-    border-radius: var(--radius-sm);
-    color: var(--ink-2);
+    padding: 9px 14px;
+    border-radius: 22px; /* a pill, also when a long name wraps to two lines */
+    border: 1px solid transparent;
+    color: var(--ink);
     text-decoration: none;
     line-height: 1.2;
+    transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
   }
-  .side-top a, .side-bottom a { align-items: center; }
-  .side-right a { align-items: flex-start; }
-  .side-left a { align-items: flex-end; }
-  .tab-name { font-family: var(--font-display); font-weight: 600; font-size: 15px; }
-  .tab-bearing { font-size: 11px; color: var(--muted); }
-  .dial-labels a:hover { color: var(--ink); background: var(--card); }
-  .dial-labels a[aria-selected='true'] { color: var(--orange-text); }
-  .dial-labels a[aria-selected='true'] .tab-name {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
+  .tab-name { font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+  .dial-labels a:hover { background: var(--card); border-color: var(--line-2); }
+  .dial-labels a[aria-selected='true'] { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .dial-labels a[aria-selected='true']:hover { background: var(--orange-hover); border-color: var(--orange-hover); }
 
-  /* ---- panels ---- */
+/* ---- panels ---- */
   .panels { position: relative; /* panels' offsetLeft is measured from the deck track */ display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .panel {
     display: grid;
@@ -194,10 +223,18 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
     border: 1px solid var(--line);
   }
   .panel[hidden] { display: none; }
-  @media (min-width: 1100px) {
+  /* Tabs mode: stack every panel in one grid cell so the tallest sets the height and a swap
+     never shifts the layout. Unselected panels are invisible and out of the a11y tree
+     (a class, not [hidden]: global.css forces [hidden] to display: none). */
+  :global(.is-tabs) .panels { display: grid; }
+  :global(.is-tabs) .panel { grid-area: 1 / 1; }
+  :global(.is-tabs) .panel.panel-off { visibility: hidden; }
+  /* Text and preview side by side only when the panel itself is wide. */
+  .panels { container-type: inline-size; }
+  @container (min-width: 640px) {
     .panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
   }
-  .panel-text { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .panel-text { display: flex; flex-direction: column; gap: 12px; min-width: 0; container-type: inline-size; }
   .kicker { font-size: 12px; color: var(--muted); }
   .panel h3 { font-size: clamp(26px, 3vw, 30px); letter-spacing: -0.02em; overflow-wrap: anywhere; }
   .why { font-size: 18px; color: var(--ink); }
@@ -205,7 +242,9 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
   .result-value {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(40px, 5vw, 56px);
+    /* One line always ("33% → 94%"): shrink with the panel's width instead of wrapping. */
+    font-size: min(56px, 13cqi);
+    white-space: nowrap;
     line-height: 1;
     letter-spacing: -0.03em;
   }
@@ -232,11 +271,13 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
   .deck-controls[hidden] { display: none; }
   .deck-count { margin: 0; font-size: 13px; color: var(--muted); }
   @media (max-width: 759px) {
-    .dial { width: 112px; }
-    .dial-labels { display: none; }
-    .dial-ring line { stroke-width: 2; }
-    .dial-ring circle { stroke-width: 1.2; }
-    .dial-mark { width: 64%; left: calc(50% - 64% * 0.46); top: calc(50% - 64% * 0.46); }
+    .dial-side { padding-block: 0; }
+    .dial { --d: 120px; }
+    .dial-labels, .dial-numbers { display: none; }
+    .tick { stroke-width: 1; }
+    .tick.major { stroke-width: 1.4; }
+    .tick.project { stroke-width: 2.2; }
+    .dial-ring .bezel { stroke-width: 1.2; }
   }
   :global(.is-deck) .panels {
     flex-direction: row;
@@ -249,12 +290,6 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
   }
   :global(.is-deck) .panels::-webkit-scrollbar { display: none; }
   :global(.is-deck) .panel { flex: 0 0 100%; scroll-snap-align: start; }
-
-  /* Panel swap fade (tabs mode only). */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.is-tabs.swap-anim) .panel:not([hidden]) { animation: panel-in var(--dur-ui) var(--ease-out); }
-  }
-  @keyframes panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   @media (prefers-reduced-motion: reduce) {
     .dial-mark :global(.needle) { transition: none; }

@@ -77,6 +77,39 @@ test.describe('wide screens: tabs', () => {
     expect(await dur()).toBeLessThan(0.01);
   });
 
+  test('switching projects never changes the section height', async ({ page }) => {
+    await page.goto('/');
+    const heights = new Set<number>();
+    for (const { s: slug } of ordered) {
+      await page.locator(`[data-dial-tab="${slug}"]`).click();
+      heights.add(Math.round((await page.locator('#work').boundingBox())!.height));
+    }
+    expect([...heights]).toHaveLength(1);
+  });
+
+  test('hovering a label leans the needle; reduced motion does not', async ({ page }) => {
+    await page.goto('/');
+    const lean = () => page.locator('[data-work-dial]').evaluate((el) => el.style.getPropertyValue('--needle-lean'));
+    await page.locator(`[data-dial-tab="${ordered[1]!.s}"]`).hover();
+    expect(parseFloat(await lean())).not.toBe(0);
+    await page.mouse.move(0, 0);
+    expect(parseFloat(await lean())).toBe(0);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.locator(`[data-dial-tab="${ordered[2]!.s}"]`).hover();
+    expect(parseFloat((await lean()) || '0')).toBe(0);
+  });
+
+  test('the result number stays on one line', async ({ page }) => {
+    await page.goto('/');
+    for (const { s: slug } of ordered) {
+      await page.locator(`[data-dial-tab="${slug}"]`).click();
+      const lines = await page
+        .locator(`[id="work/${slug}"] .result-value`)
+        .evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
+      expect(lines, slug).toBe(1);
+    }
+  });
+
   test('axe: dial in tabs mode', async ({ page }) => {
     await page.goto('/#work/interphq');
     expect((await new AxeBuilder({ page }).include('#work').withTags(wcag).analyze()).violations).toEqual([]);
