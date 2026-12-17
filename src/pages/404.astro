@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import WayfinderMark from '../components/WayfinderMark.astro';
+import { site } from '../lib/content';
+---
+
+<Base title={`${site.notFound.title} · ${site.name}`} description={site.notFound.body} path="/404" ogImage="/og/home.png" noindex>
+  <section class="wrap lost" aria-labelledby="lost-title">
+    <WayfinderMark size={200} angle={200} />
+    <h1 id="lost-title">{site.notFound.title}</h1>
+    <p>{site.notFound.body}</p>
+    <a class="btn btn-dark" href="/">{site.notFound.back}</a>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-block: 64px;
+    text-align: center;
+  }
+  h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.03em; }
+  p { color: var(--ink-2); }
+</style>

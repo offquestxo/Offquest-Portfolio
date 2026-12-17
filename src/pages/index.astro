@@ -1,73 +1,21 @@
 ---
-import '../styles/tokens.css';
-import '../styles/global.css';
-import WayfinderMark from '../components/WayfinderMark.astro';
-import site from '../content/site.json';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import Work from '../components/sections/Work.astro';
+import Arcade from '../components/sections/Arcade.astro';
+import Workshop from '../components/sections/Workshop.astro';
+import Contact from '../components/sections/Contact.astro';
+import { site } from '../lib/content';
+import { assertContent, getProjects } from '../lib/projects';
 
-const title = `${site.name} · ${site.studio}`;
-const description = `${site.name}. ${site.status}.`;
+await assertContent();
+const projects = await getProjects();
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#F5F1E8" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  </head>
-  <body>
-    <main class="placeholder">
-      <WayfinderMark size={240} findNorth label="The Wayfinder, Offquest's compass mark" />
-      <h1>{site.name}</h1>
-      <p class="status">{site.status}</p>
-      <p class="contact">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-      </p>
-    </main>
-  </body>
-</html>
-
-<style>
-  .placeholder {
-    min-height: 100vh;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 72px clamp(20px, 4vw, 40px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    text-align: center;
-  }
-  h1 {
-    margin: 24px 0 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(44px, 6.6vw, 88px);
-    line-height: 0.98;
-    letter-spacing: -0.045em;
-  }
-  .status {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-  }
-  .contact {
-    margin: 16px 0 0;
-  }
-  .contact a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 4px;
-    font-weight: 600;
-  }
-</style>
+<Base title={`${site.name} · ${site.studio}`} description={site.description} path="/" ogImage="/og/home.png">
+  <Hero />
+  <Work projects={projects} />
+  <Arcade projects={projects} />
+  <Workshop />
+  <Contact slot="footer" />
+</Base>

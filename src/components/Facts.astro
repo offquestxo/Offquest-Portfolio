@@ -1,0 +1,39 @@
+---
+interface Props {
+  facts: { value: string; label: string }[];
+  tone?: 'light' | 'night';
+}
+const { facts, tone = 'light' } = Astro.props;
+---
+
+{facts.length > 0 && (
+  <dl class:list={['facts', tone]}>
+    {facts.map((f) => (
+      <div>
+        <dt>{f.label}</dt>
+        <dd>{f.value}</dd>
+      </div>
+    ))}
+  </dl>
+)}
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px 20px;
+    margin: 0;
+  }
+  .facts div { display: flex; flex-direction: column-reverse; gap: 2px; }
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  dt { font-size: 14px; color: var(--ink-2); line-height: 1.35; }
+  .night dt { color: var(--night-muted); }
+  .night dd { color: var(--ivory); }
+</style>
