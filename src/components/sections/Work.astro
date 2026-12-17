@@ -6,6 +6,8 @@
  * on phones to a swipe deck (scroll-snap, Previous/Next, "n / 6", needle as page indicator).
  */
 import WayfinderMark from '../WayfinderMark.astro';
+import Facts from '../Facts.astro';
+import { render } from 'astro:content';
 import { section } from '../../lib/content';
 import type { Project } from '../../lib/projects';
 
@@ -36,6 +38,9 @@ const numbers = ticks
 const projectBearings = new Set(projects.map((p) => Number(p.data.bearing)));
 const first = projects[0];
 const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
+/** The write-up for the deeper layer (each project's Markdown body). */
+const bodies = await Promise.all(projects.map(async (p) => (await render(p)).Content));
+const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
 ---
 
 <section
@@ -106,7 +111,7 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
     </div>
 
     <div class="panels" id="work-panels" data-dial-panels>
-      {projects.map((p) => (
+      {projects.map((p, i) => (
         <article class="panel" id={`work/${p.id}`} aria-labelledby={`t-${p.id}`} data-dial-panel={p.id}>
           <div class="panel-text">
             <p class="mono kicker"><span aria-hidden="true">{p.data.bearing}° · </span>{p.data.kicker}</p>
@@ -129,6 +134,29 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
           <div class="preview" aria-hidden="true">
             <span class="todo">[TODO: preview]</span>
           </div>
+          <details class="deeper" data-dial-details>
+            <summary>
+              <span>The hard part &amp; numbers</span>
+              <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+            </summary>
+            <div class="deeper-body">
+              <div class="hard">
+                <h4 class="mono hard-label">The hard part</h4>
+                {p.data.hardPart ? <p>{p.data.hardPart.text}</p> : <p><span class="todo">{HARD_PART_TODO}</span></p>}
+              </div>
+              <div class="deeper-cols">
+                <div class="story">
+                  <p class="summary">{p.data.summary}</p>
+                  {p.data.underTheHood && <p>{p.data.underTheHood}</p>}
+                  {(() => { const Body = bodies[i]!; return <Body />; })()}
+                </div>
+                <div class="numbers">
+                  <h4 class="mono hard-label">Numbers</h4>
+                  <Facts facts={p.data.facts} />
+                </div>
+              </div>
+            </div>
+          </details>
         </article>
       ))}
     </div>
@@ -147,6 +175,7 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
   }
   @media (min-width: 1280px) {
     .layout { grid-template-columns: minmax(0, 1.5fr) minmax(360px, 1fr); gap: 40px; }
+    .layout .preview { max-height: 240px; } /* dial + panel fit one 1440×900 screen */
   }
 
   /* ---- the dial: an instrument face, labels outside the bezel ---- */
@@ -259,6 +288,35 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
     border-radius: var(--radius-lg);
     background: var(--ivory-2);
   }
+
+  /* ---- one tap deeper ---- */
+  .deeper { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 4px; }
+  .deeper summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 16px;
+    margin-top: 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .deeper summary::-webkit-details-marker { display: none; }
+  .deeper summary:hover { background: var(--ivory); border-color: var(--ink-2); }
+  .chev { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: no-preference) { .chev { transition: transform var(--dur-ui) var(--ease-out); } }
+  .deeper[open] .chev { transform: rotate(180deg); }
+  .deeper-body { display: flex; flex-direction: column; gap: 20px; padding-top: 20px; }
+  .hard { border-radius: var(--radius); background: var(--ivory-2); padding: 14px 16px; }
+  .hard-label { display: block; margin: 0 0 6px; font-size: 12px; font-weight: 500; color: var(--orange-text); }
+  .deeper-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  @container (min-width: 640px) { .deeper-cols { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+  .story { display: flex; flex-direction: column; gap: 12px; color: var(--ink-2); }
+  .story :global(p) { margin: 0; }
+  .story .summary { color: var(--ink); font-weight: 500; }
 
   /* ---- phone swipe deck (added by the script below 760px) ---- */
   .deck-controls {

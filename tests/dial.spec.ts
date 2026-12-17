@@ -110,6 +110,27 @@ test.describe('wide screens: tabs', () => {
     }
   });
 
+  test('one tap deeper: the hard part and numbers open, and close when switching', async ({ page }) => {
+    await page.goto('/#work/thanh-viet');
+    const panel = page.locator('[id="work/thanh-viet"]');
+    const toggle = panel.locator('summary');
+    await expect(panel.getByText('The first scoring rule failed')).toBeHidden();
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(panel.locator('details')).toHaveAttribute('open', '');
+    await expect(panel.getByText('The first scoring rule failed')).toBeVisible();
+    await expect(panel.getByText('tone-engine tests in the public repo')).toBeVisible();
+    await page.locator('[data-dial-tab="wyrd"]').click();
+    await page.locator('[data-dial-tab="thanh-viet"]').click();
+    await expect(panel.locator('details')).not.toHaveAttribute('open', '');
+  });
+
+  test('axe: deeper layer open', async ({ page }) => {
+    await page.goto('/#work/thanh-viet');
+    await page.locator('[id="work/thanh-viet"] summary').click();
+    expect((await new AxeBuilder({ page }).include('#work').withTags(wcag).analyze()).violations).toEqual([]);
+  });
+
   test('axe: dial in tabs mode', async ({ page }) => {
     await page.goto('/#work/interphq');
     expect((await new AxeBuilder({ page }).include('#work').withTags(wcag).analyze()).violations).toEqual([]);

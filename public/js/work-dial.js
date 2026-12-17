@@ -42,7 +42,10 @@
   }
 
   function select(i, { focus = false, updateHash = true, scroll = true, animate = true } = {}) {
+    const prevIndex = current;
     current = (i + n) % n;
+    // Leaving a project closes its deeper layer, so the next one starts at the same height.
+    if (prevIndex !== current) panels[prevIndex].querySelector('[data-dial-details]')?.removeAttribute('open');
     aim(current);
     if (mode === 'tabs') {
       tabs.forEach((t, k) => {
