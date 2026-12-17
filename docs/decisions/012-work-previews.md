@@ -24,7 +24,10 @@ Each Work panel gets a small preview, chosen by a `preview` field (a zod union o
   - Households with broadband = `B28002_E004` ÷ `B28002_E001`, as a percentage rounded to 0.1.
   - The Census API (api.census.gov) now needs a key, so the keyless summary files were used instead. Same publisher, same estimates.
 - **Cross-check:** the values first copied from the local georgia-data-explorer repo matched the Census figures exactly for all 159 counties on both indicators. So the swap changed no number on the page, and citing "U.S. Census Bureau, ACS 2020–2024 5-year estimates" alone is accurate. No republisher is named or needed.
-- **County outlines** are still the explorer repo's `County.geojson` (read-only), projected and simplified (Douglas–Peucker, 1.1 px at 300 px wide). **[TODO: confirm the outlines' origin (likely Census TIGER/Line cartographic boundaries) or swap in the Bureau's cartographic boundary file the same way.]**
-- The file is 28.8 KB raw and 9.3 KB gzipped, inlined into the page as SVG. Nothing loads from demo.offquest-dev.app or any other host at runtime.
+- **County outlines** are also the Census Bureau's: TIGERweb `Generalized_ACS2024/State_County` layer 11 (Counties 500K), queried with `STATE='13'`, `outSR=4326`, `f=geojson`. They replaced the explorer repo's outlines on 2026-12-17; the 159 counties, names and values are unchanged.
+- The map is projected equirectangular, scaled at mid-latitude, and simplified (Douglas–Peucker, 1.1 px at 300 px wide). The file is 29.5 KB raw and 9.8 KB gzipped, inlined into the page as SVG. Nothing loads from demo.offquest-dev.app or any other host at runtime, and nothing in the file comes from the explorer repo any more.
 
-To rebuild the values: stream the two `.dat` files above, keep the header plus rows whose `GEO_ID` starts with `0500000US13`, and join on the last five digits (the county FIPS).
+To rebuild:
+1. Stream the two `.dat` files above, keeping the header plus rows whose `GEO_ID` starts with `0500000US13`, into `ga-b19013.dat` and `ga-b28002.dat`.
+2. Save the TIGERweb query result as `ga-counties.geojson`.
+3. Run `python3 -I scripts/build-georgia-preview.py <that folder> src/content/previews/georgia-counties.json` (standard library only).
