@@ -4,6 +4,13 @@
   "name": "offquest-portfolio",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-16",
+  // Wrangler runs this before deploy, preview and dev. Workers Builds preview branches
+  // ignore the dashboard build command (beta bug), so dist/ is built here as well.
+  // See docs/decisions/005.
+  "build": {
+    "command": "npm run build",
+    "watch_dir": "src"
+  },
   "assets": {
     "directory": "./dist/",
     "binding": "ASSETS",

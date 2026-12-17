@@ -21,7 +21,8 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   ...(remoteBaseURL ? {} : { webServer: {
-    command: `npm run build && npx wrangler dev --port ${PORT} --ip 127.0.0.1`,
+    // wrangler.jsonc's build.command builds dist/ before the dev server starts.
+    command: `npx wrangler dev --port ${PORT} --ip 127.0.0.1`,
     url: `http://127.0.0.1:${PORT}/api/health`,
     reuseExistingServer: !process.env['CI'],
     timeout: 120_000,
