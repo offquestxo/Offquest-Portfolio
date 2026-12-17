@@ -6,6 +6,7 @@ import AxeBuilder from '@axe-core/playwright';
 import workshop from '../src/content/workshop.json' with { type: 'json' };
 
 const YT = 'www.youtube-nocookie.com';
+const ANALYTICS_HOSTS = ['static.cloudflareinsights.com', 'cloudflareinsights.com'];
 
 function htmlFiles(dir = 'dist'): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -72,7 +73,9 @@ test('YouTube facade: nothing from YouTube before the click, only youtube-nocook
 
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  expect(hosts.filter((h) => h !== siteHost)).toEqual([]);
+  // On production the approved analytics beacon (decision 008) may load; nothing else may.
+  const allowed = (h: string) => h === siteHost || ANALYTICS_HOSTS.includes(h);
+  expect(hosts.filter((h) => !allowed(h))).toEqual([]);
   await expect(page.locator('iframe')).toHaveCount(0);
 
   const play = page.getByRole('button', { name: workshop.video.short.playLabel });
@@ -86,7 +89,7 @@ test('YouTube facade: nothing from YouTube before the click, only youtube-nocook
   await expect(frame).toHaveAttribute('title', /YouTube Short/);
   await expect(frame).toBeFocused();
   await page.waitForLoadState('networkidle');
-  expect([...new Set(hosts.filter((h) => h !== siteHost))]).toEqual([YT]);
+  expect([...new Set(hosts.filter((h) => !allowed(h)))]).toEqual([YT]);
 });
 
 test('YouTube facade is keyboard and screen-reader friendly', async ({ page }, info) => {

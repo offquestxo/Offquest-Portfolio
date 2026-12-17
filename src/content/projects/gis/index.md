@@ -5,6 +5,10 @@ group: work
 kicker: MAPS + AI SEARCH
 status: Independent prototype
 summary: 1,518 indicators on one map. $0/month.
+why: "To show my region's public data can be explored on one fast map, with no server behind it."
+result:
+  value: "1,518"
+  label: "indicators · 23 levels · $0/month"
 poster:
   value: "1,518"
   label: indicators on one map

@@ -5,6 +5,10 @@ group: arcade
 kicker: ONE BUTTON · LIVE
 status: Live
 summary: "A one-button browser game with server-checked scores. [TODO: store line, after Jason checks Stripe]"
+why: "It started as a college course project to learn game mechanics, UI and UX. Then I shipped it for real."
+result:
+  value: "1,000"
+  label: "players, p95 ~330 ms (free tier)"
 underTheHood: The server replays every run to check the score.
 poster:
   value: "1,000"

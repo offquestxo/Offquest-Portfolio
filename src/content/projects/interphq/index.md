@@ -5,6 +5,10 @@ group: work
 kicker: OFFLINE-FIRST STUDY
 status: Used daily · guest demo coming
 summary: A flashcard and drill app for a court-interpreter oral exam, used daily by one real learner.
+why: "Someone close to me is preparing for an interpreter certification exam. No free flashcard app used proven memory science, so I built one."
+result:
+  value: "2,118"
+  label: "cards · used daily"
 poster:
   value: "215"
   label: unit tests

@@ -24,6 +24,8 @@ const projects = defineCollection({
     kicker: z.string(),
     status: z.string(),
     summary: z.string(),
+    why: z.string(),
+    result: z.object({ value: z.string(), label: z.string() }),
     underTheHood: z.string().optional(),
     poster: z.object({ value: z.string(), label: z.string() }),
     facts: z.array(z.object({ value: z.string(), label: z.string() })),

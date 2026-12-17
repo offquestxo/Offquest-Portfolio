@@ -5,6 +5,10 @@ group: work
 kicker: MULTI-AGENT
 status: Public repo
 summary: Research agents that ask before they act. 41/41 claims verified.
+why: "I needed an agent that finds overlooked stories and pulls in the right sources to read."
+result:
+  value: "41/41"
+  label: "claims verified"
 poster:
   value: 41/41
   label: claims verified

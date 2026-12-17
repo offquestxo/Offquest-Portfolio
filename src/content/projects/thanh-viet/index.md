@@ -6,6 +6,10 @@ lead: true
 kicker: SPEECH AI
 status: Live · sign-up required
 summary: A Vietnamese tone trainer. A live pitch needle shows your voice and scores it against native speakers.
+why: "I'm learning Vietnamese, and no app could grade my tones, so I built one."
+result:
+  value: "33% → 94%"
+  label: "native pass rate on held-out speakers"
 poster:
   value: 33% → 94%
   label: native pass rate
