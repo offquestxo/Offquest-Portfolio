@@ -189,7 +189,8 @@ test.describe('previews', () => {
     await expect(back.locator('[lang="es"]')).toHaveText(['delito grave', 'felonía']);
     await expect(back).toContainText('FSRS spaced repetition');
     await expect(pv.locator('[data-flip]').getByText(/\[TODO/)).toHaveCount(0);
-    await expect(pv.getByRole('link', { name: /Try the guest demo/ })).toHaveAttribute('href', 'https://flashcards.offquest-dev.app/?guest=1');
+    // The guest demo link waits for M5 (its host isn't live yet).
+    await expect(pv.locator('a[href*="flashcards.offquest-dev.app"]')).toHaveCount(0);
   });
 
   test('axe: every panel with its preview', async ({ page }) => {

@@ -4,7 +4,7 @@ order: 4
 bearing: "180"
 group: work
 kicker: OFFLINE-FIRST STUDY
-status: Used daily · guest demo
+status: Used daily · guest demo coming
 summary: A flashcard and drill app for a court-interpreter oral exam, used daily by one real learner.
 why: "Someone close to me is preparing for an interpreter certification exam. No free flashcard app used proven memory science, so I built one."
 result:
@@ -39,13 +39,12 @@ facts:
     label: end-to-end tests
   - value: FSRS
     label: spaced repetition
-link:
-  href: https://flashcards.offquest-dev.app/?guest=1
-  label: Try the guest demo ↗
+# Guest demo link returns in M5 with the demos (flashcards.offquest-dev.app/?guest=1).
+linkNote: "Guest demo coming. [TODO: guest URL, M5]"
 ---
 
 Offline-first, with its own sync engine: cards and progress live in the browser (Dexie/IndexedDB) and sync to Supabase when there's a connection. Reviews are scheduled with FSRS spaced repetition.
 
 Built with Next.js 16 and Supabase (Postgres, Auth, Storage and one Edge Function).
 
-The guest demo uses an original sample deck of about 25 terms, the browser's own voice, and progress kept in your browser.
+The guest demo will use an original sample deck of about 25 terms, the browser's own voice, and progress kept in your browser.
