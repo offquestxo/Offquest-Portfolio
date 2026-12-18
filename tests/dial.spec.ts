@@ -3,7 +3,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
-import { slugs } from './helpers';
+import { slugs, settle } from './helpers';
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
@@ -128,11 +128,13 @@ test.describe('wide screens: tabs', () => {
   test('axe: deeper layer open', async ({ page }) => {
     await page.goto('/#work/thanh-viet');
     await page.locator('[id="work/thanh-viet"] summary').click();
+    await settle(page);
     expect((await new AxeBuilder({ page }).include('#work').withTags(wcag).analyze()).violations).toEqual([]);
   });
 
   test('axe: dial in tabs mode', async ({ page }) => {
     await page.goto('/#work/interphq');
+    await settle(page);
     expect((await new AxeBuilder({ page }).include('#work').withTags(wcag).analyze()).violations).toEqual([]);
   });
 });
@@ -182,6 +184,7 @@ test.describe('previews', () => {
     for (const { s: slug } of ordered) {
       // A query string forces a real load; a hash-only change would play the swap fade mid-scan.
       await page.goto(`/?axe=${slug}#work/${slug}`);
+      await settle(page);
       expect((await new AxeBuilder({ page }).include('#work').withTags(wcag).analyze()).violations, slug).toEqual([]);
     }
   });
@@ -219,6 +222,7 @@ test.describe('phones: swipe deck', () => {
 
   test('axe: dial in deck mode', async ({ page }) => {
     await page.goto('/');
+    await settle(page);
     expect((await new AxeBuilder({ page }).include('#work').withTags(wcag).analyze()).violations).toEqual([]);
   });
 });

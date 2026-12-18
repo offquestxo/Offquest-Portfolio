@@ -2,6 +2,7 @@
 // only, no network), the two unlocks, reduced motion, no-JS, axe.
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { settle } from './helpers';
 import arcade from '../src/content/arcade.json' with { type: 'json' };
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -135,5 +136,6 @@ test('axe: Arcade with both eggs open and INSERT COIN pressed', async ({ page, i
   await page.getByRole('button', { name: /Re8#/ }).click();
   await page.getByRole('button', { name: /Coffee card/ }).click();
   await page.locator('[id="arcade/goodcompany"] [data-insert-coin]').click();
+  await settle(page);
   expect((await new AxeBuilder({ page }).include('#arcade').withTags(wcag).analyze()).violations).toEqual([]);
 });
