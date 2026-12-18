@@ -21,3 +21,15 @@ SPEC 11 M2: Wayfinder states, finds north, cursor tracking, bearing odometer, in
 
 ## Dark theme tokens (built)
 Page tokens (`--ivory`, `--ink`, `--line`, `--orange-text`…) flip under `[data-theme='dark']`. Surfaces that are dark in both themes (the Arcade, the Verify and evidence cards, dark buttons, the video Play button, the skip link) now use semantic tokens, `--surface-dark` / `--surface-line` / `--on-dark`, so they don't turn light. Orange fills behind white text use `--orange-fill-hover` / `--orange-fill-press`, which stay dark enough for AA in both themes. Without JavaScript the page is light and the switch is hidden. axe runs on every route in both themes.
+
+## Also in M2 (2026-12-18)
+- **Video & animation moves up**, between Work and Arcade, as its own `h2` section (`#video`), so visitors see Jason on camera early (Jason's call). It isn't a compass stop: the header nav and the odometer keep their five sections. The Short's poster (from the content PR) comes along.
+- **CLS 0 on every load.** About 1 load in 4 on desktop shifted ~0.05 (on production too): when the browser painted before the deferred scripts ran, the Work dial jumped up as `work-dial.js` stacked the panels into one cell, and again as `previews.js` stacked the flip card's faces. Both layouts now apply from first paint under `html.js`, which `theme.js` sets in `<head>`. Without JS, every panel and both faces are listed, as before.
+
+## Acceptance (local build, 2026-12-18)
+- 209 Playwright tests passed: motion, reduced-motion end states, touch tap equivalents, keyboard walkthrough, no-JS, axe in both themes on every route.
+- Pointer tracking: p95 frame 16.7 ms, no long tasks.
+- CLS exactly 0: 72 fresh loads (4 pages × desktop, phone, dark × 6).
+- Lighthouse mobile: Performance 99–100, Accessibility, Best Practices and SEO 100; LCP 1.1 s; TBT 0–100 ms.
+- Homepage JS: 16.1 KB gzip (budget 60 KB).
+- 360 px: no horizontal overflow, no console errors, on all 8 routes in both themes.
