@@ -180,6 +180,18 @@ test.describe('previews', () => {
     await expect(pv.locator('[data-face="front"]')).toHaveAttribute('aria-hidden', 'true');
   });
 
+  test('InterpHQ: the sample term from the signed-off deck, Spanish marked lang="es"', async ({ page }) => {
+    await page.goto('/#work/interphq');
+    const pv = page.locator('[id="work/interphq"]');
+    await expect(pv.locator('[data-face="front"]')).toContainText('felony');
+    const back = pv.locator('[data-face="back"]');
+    await expect(back).toContainText('delito grave — not felonía (treachery)');
+    await expect(back.locator('[lang="es"]')).toHaveText(['delito grave', 'felonía']);
+    await expect(back).toContainText('FSRS spaced repetition');
+    await expect(pv.locator('[data-flip]').getByText(/\[TODO/)).toHaveCount(0);
+    await expect(pv.getByRole('link', { name: /Try the guest demo/ })).toHaveAttribute('href', 'https://flashcards.offquest-dev.app/?guest=1');
+  });
+
   test('axe: every panel with its preview', async ({ page }) => {
     for (const { s: slug } of ordered) {
       // A query string forces a real load; a hash-only change would play the swap fade mid-scan.
