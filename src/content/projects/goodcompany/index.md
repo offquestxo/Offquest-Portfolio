@@ -17,6 +17,10 @@ underTheHood: The TV opens a room with a 4-letter code and QR; phones join it. E
 poster:
   value: 2–8
   label: players
+clip:
+  mp4: /clips/goodcompany-ette.mp4
+  poster: /clips/goodcompany-ette-poster.jpg
+  alt: "The TV lobby shows a join code and QR next to the game picker, then a Family Trivia round with answers on screen, then four karts launching under the PartyKart arch."
 # Automated test counts; the Workshop total is their sum (checked against workshop.json).
 tests:
   - count: 209

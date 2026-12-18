@@ -100,15 +100,35 @@ test('the coffee card unlocks at its cost and shows how Jason brews', async ({ p
   await expect(page.locator('#egg-coffee a')).toHaveCount(0); // no tip or payment link
 });
 
-test('INSERT COIN: touch grass links out; GoodCompany shows its launch', async ({ page }) => {
+test('INSERT COIN: touch grass links out; GoodCompany plays its clip', async ({ page }) => {
+  // Record play/pause calls (headless Chromium can't decode H.264, so watch the calls, not frames).
+  await page.addInitScript(() => {
+    const w = window as unknown as { __media: string[] };
+    w.__media = [];
+    HTMLMediaElement.prototype.play = function () { w.__media.push('play'); return Promise.resolve(); };
+    HTMLMediaElement.prototype.pause = function () { w.__media.push('pause'); };
+  });
   await page.goto('/');
   await expect(page.locator('[id="arcade/touch-grass"] a.coin')).toHaveAttribute('href', 'https://offquest.dev');
   const coin = page.locator('[id="arcade/goodcompany"] [data-insert-coin]');
+  const screen = page.locator('[id="arcade/goodcompany"] [data-now-playing]');
+  await expect(page.locator('[id="arcade/goodcompany"] video')).toHaveCount(1);
   await coin.click();
   await expect(coin).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[id="arcade/goodcompany"] [data-now-playing]')).toContainText('Launches spring 2027');
+  expect(await page.evaluate(() => (window as unknown as { __media: string[] }).__media)).toEqual(['play']);
+  await expect(screen).toBeHidden(); // the clip plays instead of the launch card
   await coin.click();
-  await expect(page.locator('[id="arcade/goodcompany"] [data-now-playing]')).toBeHidden();
+  await expect(coin).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.evaluate(() => (window as unknown as { __media: string[] }).__media)).toEqual(['play', 'pause']);
+});
+
+test('INSERT COIN: if the browser cannot play the clip, the launch card shows instead', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('unsupported', 'NotSupportedError'));
+  });
+  await page.goto('/');
+  await page.locator('[id="arcade/goodcompany"] [data-insert-coin]').click();
+  await expect(page.locator('[id="arcade/goodcompany"] [data-now-playing]')).toContainText('Launches spring 2027');
 });
 
 test('attract mode has a Pause control; reduced motion stops it and hides the control', async ({ page }) => {

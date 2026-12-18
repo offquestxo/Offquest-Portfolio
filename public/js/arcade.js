@@ -22,7 +22,8 @@
     });
   }
 
-  // ---- INSERT COIN on cabinets without a live game: show what's coming (and its clip, once there is one) ----
+  // ---- INSERT COIN on cabinets without a live game: play its clip; with no clip (or a browser
+  // that can't play it), show what's coming instead ----
   root.querySelectorAll('[data-no-js]').forEach((el) => (el.hidden = true));
   root.querySelectorAll('[data-insert-coin]').forEach((btn) => {
     const cab = btn.closest('[data-cabinet]');
@@ -36,8 +37,8 @@
       if (text) text.textContent = on ? btn.dataset.labelOn : btn.dataset.labelOff;
       cab.classList.toggle('playing', on);
       if (video) {
-        if (on) video.play().catch(() => {});
-        else video.pause();
+        if (on) video.play().catch(() => { if (screen) screen.hidden = false; });
+        else { video.pause(); if (screen) screen.hidden = true; }
       } else if (screen) {
         screen.hidden = !on;
       }
