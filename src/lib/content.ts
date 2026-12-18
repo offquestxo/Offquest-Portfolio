@@ -71,6 +71,8 @@ const workshopSchema = z.object({
     }),
     channel: z.object({ href: z.url(), label: z.string() }),
     posterTodo: z.string(),
+    /** Alt text for the Short's poster (src/content/workshop/video/poster.*). */
+    posterAlt: z.string().min(1),
     entries: z.array(
       z.object({ title: z.string(), summary: z.string(), notes: z.array(z.string()).default([]), status: z.string() }),
     ),

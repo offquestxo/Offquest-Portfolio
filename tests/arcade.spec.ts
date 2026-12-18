@@ -38,7 +38,8 @@ test('nothing leaves the site before INSERT COIN, and coin events make no reques
   const all: string[] = [];
   page.on('request', (r) => {
     const host = new URL(r.url()).hostname;
-    all.push(r.url());
+    // Same-site lazy images (the Short's poster) load when the phone deck scrolls; not a coin event.
+    if (!(host === ownHost && r.resourceType() === 'image')) all.push(r.url());
     if (host !== ownHost && !ANALYTICS_HOSTS.includes(host) && !r.url().startsWith('data:'))
       thirdParty.push(r.url());
   });

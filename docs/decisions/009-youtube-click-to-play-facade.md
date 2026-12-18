@@ -10,6 +10,7 @@ The Workshop's Video & animation card shows Jason's YouTube Short. A normal YouT
 - `public/js/video-facade.js` reveals the button, and on click replaces the frame's contents with an iframe from `https://www.youtube-nocookie.com/embed/<id>?autoplay=1&playsinline=1&rel=0`, with a `title` and `allow` list, then moves focus into it. Nothing from YouTube is requested before the click.
 - Without JS the button stays hidden (no dead controls, decision A in 008) and the plain "Watch on YouTube" link does the job.
 - Poster: put `src/content/workshop/video/poster.{jpg,png,webp}` in place and `import.meta.glob` picks it up at build time and runs it through `astro:assets` (resized, self-hosted). Until then a neutral placeholder shows `[TODO: poster image]`.
+- Poster added 2026-12-18: `poster.png`, a 259×389 crop of the Short's thumbnail (the 9:16 frame trims the sides slightly; the full 1080×1920 replaces it later). Its alt text lives in `workshop.json` (`posterAlt`) because the thumbnail carries words ("$0 GAME", the platform comparison). The requested widths are clamped to the source width so nothing is upscaled.
 - The embed id is validated (11 chars, `[\w-]`) by the zod schema and again in the script.
 
 ## Tests
