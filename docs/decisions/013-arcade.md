@@ -7,8 +7,8 @@ Date: 2026-12-17 · Milestone: M1.5
 - **Attract mode.** A blinking "INSERT COIN" (0.5 Hz, well under any flash threshold) and a slow scan sweep. They are pure CSS animations, so one **Pause attract mode** button pauses both. Under reduced motion nothing moves and the button is hidden.
 - **INSERT COIN**
   - touch grass: the existing link to offquest.dev (new tab). That is the only way the Arcade leaves the site.
-  - GoodCompany&Ette: a toggle button. It shows "Launches spring 2027" on the screen and will play the clip once `clip` exists in content (the Media slot already supports it). Without JavaScript the status pill shows instead.
-- **No sound.** Nothing in the Arcade plays audio, which keeps "sound off by default" trivially true. A future clip uses a muted `<video>` with controls.
+  - GoodCompany&Ette: a toggle button that plays its clip (`goodcompany-ette.mp4`, added 2026-12-18; before that it showed "Launches spring 2027" on the screen). Pressing it again pauses the clip. If the browser can't play the video, the screen shows "Launches spring 2027" instead. That stays the game's status text everywhere, and without JavaScript the status pill shows it.
+- **No sound.** Nothing in the Arcade plays audio, which keeps "sound off by default" trivially true. The clips are muted `<video>` loops with controls and no audio track.
 
 ## Coins (Bonus round)
 - Coins are earned by exploring, once each:
