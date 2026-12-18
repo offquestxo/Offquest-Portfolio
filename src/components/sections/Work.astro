@@ -1,140 +1,350 @@
 ---
-import Media from '../Media.astro';
+/**
+ * Work as a compass dial (M1.5, decision 011).
+ * Server output works on its own: a list of links around the dial and every panel stacked.
+ * /js/work-dial.js upgrades it: on wide screens to tabs (arrow keys, Home/End, needle swing),
+ * on phones to a swipe deck (scroll-snap, Previous/Next, "n / 6", needle as page indicator).
+ */
+import WayfinderMark from '../WayfinderMark.astro';
 import Facts from '../Facts.astro';
+import Preview from '../previews/Preview.astro';
+import { render } from 'astro:content';
 import { section } from '../../lib/content';
 import type { Project } from '../../lib/projects';
 
 interface Props { projects: Project[] }
 const { projects } = Astro.props;
 const s = section('work');
-const lead = projects.find((p) => p.data.lead);
-const rest = projects.filter((p) => !p.data.lead);
+
+/** Needle rotation for a compass bearing: screen angle (bearing − 90) minus the 45° rest. */
+const needleRot = (bearing: string) => Number(bearing) - 135;
+const GAP = 10; // px between the bezel and a project label
+/** A project label sits just outside the bezel, aligned away from the centre. */
+const place = (bearing: string) => {
+  const rad = (Number(bearing) * Math.PI) / 180;
+  const sin = Math.sin(rad);
+  const cos = Math.cos(rad);
+  const side = Math.abs(sin) < 0.3 ? (cos > 0 ? 'top' : 'bottom') : sin > 0 ? 'right' : 'left';
+  const r = `(50% + ${GAP}px)`;
+  return { style: `left: calc(50% + ${sin.toFixed(4)} * ${r}); top: calc(50% - ${cos.toFixed(4)} * ${r})`, side };
+};
+/** Bezel: a tick every 10°, a longer one every 30°, with a degree number. */
+const ticks = Array.from({ length: 36 }, (_, i) => i * 10);
+const numbers = ticks
+  .filter((d) => d % 30 === 0)
+  .map((d) => {
+    const rad = (d * Math.PI) / 180;
+    return { d: String(d).padStart(3, '0'), left: 50 + 40 * Math.sin(rad), top: 50 - 40 * Math.cos(rad) };
+  });
+const projectBearings = new Set(projects.map((p) => Number(p.data.bearing)));
+const first = projects[0];
+const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
+/** The write-up for the deeper layer (each project's Markdown body). */
+const bodies = await Promise.all(projects.map(async (p) => (await render(p)).Content));
+const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
 ---
 
-<section id="work" class="wrap work" aria-labelledby="work-title">
+<section
+  id="work"
+  class="wrap work"
+  aria-labelledby="work-title"
+  data-work-dial
+  style={first ? `--needle-rot: ${needleRot(first.data.bearing)}deg` : undefined}
+>
   <div class="section-head">
     <h2 id="work-title">{s.title}</h2>
     <span class="mono bearing">{s.bearing} {s.compass}</span>
   </div>
 
-  {lead && (
-    <article class="lead" id={`work/${lead.id}`} aria-labelledby={`t-${lead.id}`}>
-      <div class="lead-head">
-        <h3 id={`t-${lead.id}`} lang="vi">{lead.data.title}</h3>
-        <span class="mono meta">{lead.data.kicker} · {lead.data.status}</span>
-      </div>
-      <div class="lead-body">
-        <Media ratio="16 / 10" poster={lead.data.poster} clip={lead.data.clip} />
-        <div class="lead-copy">
-          <p class="summary">{lead.data.summary}</p>
-          <Facts facts={lead.data.facts} />
-          {lead.data.hardPart && (
-            <div class="hard">
-              <span class="mono hard-label">The hard part</span>
-              <p>{lead.data.hardPart.text}</p>
-            </div>
-          )}
-          <div class="actions">
-            {lead.data.link && <a class="btn btn-primary" href={lead.data.link.href} target="_blank" rel="noopener">{lead.data.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>}
-            <a class="btn btn-ghost" href={`/work/${lead.id}`}>Read more<span class="visually-hidden"> about {lead.data.title}</span></a>
-          </div>
-          {lead.data.link?.note && <p class="note">{lead.data.link.note}</p>}
+  <div class="layout">
+    <div class="dial-side">
+      <div class="dial">
+        <svg class="dial-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <circle class="bezel" cx="50" cy="50" r="49.5" />
+          <circle class="inner" cx="50" cy="50" r="36" />
+          {ticks.map((d) => (
+            <line
+              class:list={['tick', { major: d % 30 === 0, project: projectBearings.has(d) }]}
+              x1="50"
+              y1="0.8"
+              x2="50"
+              y2={projectBearings.has(d) ? 7 : d % 30 === 0 ? 5 : 3}
+              transform={`rotate(${d} 50 50)`}
+            />
+          ))}
+        </svg>
+        <div class="dial-numbers" aria-hidden="true">
+          {numbers.map((n) => (
+            <span data-deg={n.d} style={`left: ${n.left.toFixed(2)}%; top: ${n.top.toFixed(2)}%`}></span>
+          ))}
         </div>
+        <div class="dial-mark"><WayfinderMark size={200} /></div>
+        <nav class="dial-labels" aria-label="Projects">
+          <ul data-dial-list>
+            {projects.map((p) => {
+              const pos = place(p.data.bearing);
+              return (
+                <li class={`side-${pos.side}`} style={pos.style}>
+                  <a
+                    href={`#work/${p.id}`}
+                    id={`tab-${p.id}`}
+                    data-dial-tab={p.id}
+                    data-bearing={p.data.bearing}
+                  >
+                    <span class="tab-name" lang={lang(p.id)}>{p.data.title}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </div>
-    </article>
-  )}
 
-  <div class="cards">
-    {rest.filter((p) => p.data.group === 'work').map((p) => (
-      <article class="card" id={`work/${p.id}`} aria-labelledby={`t-${p.id}`}>
-        <Media ratio="4 / 3" poster={p.data.poster} badge={p.data.kicker} clip={p.data.clip} />
-        <div class="card-body">
-          <h3 id={`t-${p.id}`}>{p.data.title}</h3>
-          <p class="mono meta">{p.data.status}</p>
-          <p class="summary">{p.data.summary}</p>
-          <div class="actions">
-            {p.data.link ? (
-              <a class="btn btn-dark" href={p.data.link.href} target="_blank" rel="noopener">{p.data.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
-            ) : (
-              <p class="note">{p.data.linkNote}</p>
-            )}
-            <a class="btn btn-ghost" href={`/work/${p.id}`}>Read more<span class="visually-hidden"> about {p.data.title}</span></a>
+      <div class="deck-controls" data-deck-controls hidden>
+        <button type="button" class="btn btn-ghost deck-btn" data-deck-prev aria-controls="work-panels">
+          <span aria-hidden="true">←</span> Previous
+        </button>
+        <p class="mono deck-count" data-deck-count aria-live="polite"></p>
+        <button type="button" class="btn btn-ghost deck-btn" data-deck-next aria-controls="work-panels">
+          Next <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panels" id="work-panels" data-dial-panels>
+      {projects.map((p, i) => (
+        <article class="panel" id={`work/${p.id}`} aria-labelledby={`t-${p.id}`} data-dial-panel={p.id}>
+          <div class="panel-text">
+            <p class="mono kicker"><span aria-hidden="true">{p.data.bearing}° · </span>{p.data.kicker}</p>
+            <h3 id={`t-${p.id}`} lang={lang(p.id)}>{p.data.title}</h3>
+            <p class="why">{p.data.why}</p>
+            <p class="result">
+              <span class="result-value">{p.data.result.value}</span>
+              <span class="result-label">{p.data.result.label}</span>
+            </p>
+            <div class="actions">
+              {p.data.link ? (
+                <a class="btn btn-primary" href={p.data.link.href} target="_blank" rel="noopener">
+                  {p.data.link.label}<span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                <p class="note">{p.data.linkNote}</p>
+              )}
+            </div>
           </div>
-        </div>
-      </article>
-    ))}
+          <div class="preview">
+            <Preview project={p} />
+          </div>
+          <details class="deeper" data-dial-details>
+            <summary>
+              <span>The hard part &amp; numbers</span>
+              <svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+            </summary>
+            <div class="deeper-body">
+              <div class="hard">
+                <h4 class="mono hard-label">The hard part</h4>
+                {p.data.hardPart ? <p>{p.data.hardPart.text}</p> : <p><span class="todo">{HARD_PART_TODO}</span></p>}
+              </div>
+              <div class="deeper-cols">
+                <div class="story">
+                  <p class="summary">{p.data.summary}</p>
+                  {p.data.underTheHood && <p>{p.data.underTheHood}</p>}
+                  {(() => { const Body = bodies[i]!; return <Body />; })()}
+                </div>
+                <div class="numbers">
+                  <h4 class="mono hard-label">Numbers</h4>
+                  <Facts facts={p.data.facts} />
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+      ))}
+    </div>
   </div>
+  <script is:inline src="/js/work-dial.js" defer></script>
+  <script is:inline src="/js/previews.js" defer></script>
 </section>
 
 <style>
-  .work { padding-bottom: 96px; }
-  .lead {
+  .work { padding-block: 40px 56px; }
+  .work .section-head { margin-bottom: 8px; }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+  @media (min-width: 1280px) {
+    .layout { grid-template-columns: minmax(0, 1.5fr) minmax(360px, 1fr); gap: 40px; }
+  }
+
+  /* ---- the dial: an instrument face, labels outside the bezel ---- */
+  .dial-side { padding-block: 52px; } /* room for the top and bottom labels */
+  .dial {
+    --d: clamp(340px, 29vw, 430px);
+    position: relative;
+    width: var(--d);
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+  .dial-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dial-ring .bezel { fill: var(--card); stroke: var(--line-2); stroke-width: 0.5; }
+  .dial-ring .inner { fill: none; stroke: var(--line); stroke-width: 0.35; }
+  .tick { stroke: var(--line-2); stroke-width: 0.35; stroke-linecap: round; }
+  .tick.major { stroke: var(--muted); stroke-width: 0.5; }
+  .tick.project { stroke: var(--orange); stroke-width: 0.9; }
+  .dial-numbers span {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    line-height: 1;
+  }
+  /* Decorative markings: drawn by CSS so they are neither read aloud nor counted as facts. */
+  .dial-numbers span::before { content: attr(data-deg); }
+  .dial-mark {
+    position: absolute;
+    /* The mark's hub sits at 92/200 of its box; put the hub on the dial's centre. */
+    width: 54%;
+    left: calc(50% - 54% * 0.46);
+    top: calc(50% - 54% * 0.46);
+  }
+  .dial-mark :global(.wayfinder) { --wf-bg: var(--card); width: 100%; height: auto; }
+  .dial-mark :global(.needle) {
+    transform: rotate(calc(var(--needle-rot, -135deg) + var(--needle-lean, 0deg)));
+    transition: transform var(--dur-needle) var(--ease-spring);
+  }
+  .dial-labels ul { margin: 0; padding: 0; list-style: none; }
+  .dial-labels li { position: absolute; width: max-content; max-width: 10.5em; }
+  .side-top { transform: translate(-50%, -100%); text-align: center; }
+  .side-bottom { transform: translate(-50%, 0); text-align: center; }
+  .side-right { transform: translate(0, -50%); text-align: left; }
+  .side-left { transform: translate(-100%, -50%); text-align: right; }
+  .dial-labels a {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 14px;
+    border-radius: 22px; /* a pill, also when a long name wraps to two lines */
+    border: 1px solid transparent;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.2;
+    transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+  }
+  .tab-name { font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+  .dial-labels a:hover { background: var(--card); border-color: var(--line-2); }
+  .dial-labels a[aria-selected='true'] { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .dial-labels a[aria-selected='true']:hover { background: var(--orange-hover); border-color: var(--orange-hover); }
+
+/* ---- panels ---- */
+  .panels { position: relative; /* panels' offsetLeft is measured from the deck track */ display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px 24px;
     border-radius: var(--radius-xl);
     background: var(--card);
     border: 1px solid var(--line);
-    overflow: hidden;
   }
-  .lead-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 14px;
-    padding: 20px 28px;
+  .panel[hidden] { display: none; }
+  /* Tabs mode: stack every panel in one grid cell so the tallest sets the height and a swap
+     never shifts the layout. Unselected panels are invisible and out of the a11y tree
+     (a class, not [hidden]: global.css forces [hidden] to display: none). */
+  :global(.is-tabs) .panels { display: grid; }
+  :global(.is-tabs) .panel { grid-area: 1 / 1; }
+  :global(.is-tabs) .panel.panel-off { visibility: hidden; }
+  /* Text and preview side by side only when the panel itself is wide. */
+  .panels { container-type: inline-size; }
+  @container (min-width: 640px) {
+    .panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
   }
-  .lead-head h3 { font-size: clamp(26px, 3vw, 30px); letter-spacing: -0.02em; }
-  .meta { font-size: 12px; color: var(--muted); }
-  .lead-body {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    padding: 0 14px 14px;
+  .panel-text { display: flex; flex-direction: column; gap: 12px; min-width: 0; container-type: inline-size; }
+  .kicker { font-size: 12px; color: var(--muted); }
+  .panel h3 { font-size: clamp(26px, 3vw, 30px); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .why { font-size: 18px; color: var(--ink); }
+  .result { display: flex; flex-direction: column; gap: 2px; margin: 4px 0; }
+  .result-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    /* One line always ("33% → 94%"): shrink with the panel's width instead of wrapping. */
+    font-size: min(56px, 13cqi);
+    white-space: nowrap;
+    line-height: 1;
+    letter-spacing: -0.03em;
   }
-  .lead-body > :global(.media) { flex: 1 1 420px; min-width: 0; align-self: flex-start; }
-  .lead-copy {
-    flex: 1 1 340px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 8px 14px 14px;
-  }
-  .summary { color: var(--ink-2); }
-  .lead .summary { font-size: 18px; color: var(--ink); }
-  .hard {
-    border-radius: var(--radius);
-    background: var(--ivory-2);
-    padding: 14px 16px;
-  }
-  .hard-label { display: block; font-size: 12px; color: var(--orange-text); margin-bottom: 4px; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; }
+  .result-label { color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .note { font-size: 14px; color: var(--muted); }
+  .preview { min-width: 0; container-type: inline-size; }
 
-  .cards {
-    margin-top: 24px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
+  /* ---- one tap deeper ---- */
+  .deeper { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 4px; }
+  .deeper summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 16px;
+    margin-top: 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
   }
-  .card {
-    flex: 1 1 300px;
-    min-width: 0;
+  .deeper summary::-webkit-details-marker { display: none; }
+  .deeper summary:hover { background: var(--ivory); border-color: var(--ink-2); }
+  .chev { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: no-preference) { .chev { transition: transform var(--dur-ui) var(--ease-out); } }
+  .deeper[open] .chev { transform: rotate(180deg); }
+  .deeper-body { display: flex; flex-direction: column; gap: 20px; padding-top: 20px; }
+  .hard { border-radius: var(--radius); background: var(--ivory-2); padding: 14px 16px; }
+  .hard-label { display: block; margin: 0 0 6px; font-size: 12px; font-weight: 500; color: var(--orange-text); }
+  .deeper-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  @container (min-width: 640px) { .deeper-cols { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+  .story { display: flex; flex-direction: column; gap: 12px; color: var(--ink-2); }
+  .story :global(p) { margin: 0; }
+  .story .summary { color: var(--ink); font-weight: 500; }
+
+  /* ---- phone swipe deck (added by the script below 760px) ---- */
+  .deck-controls {
     display: flex;
-    flex-direction: column;
-    border-radius: var(--radius-lg);
-    background: var(--card);
-    border: 1px solid var(--line);
-    overflow: hidden;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
   }
-  .card :global(.media) { border-radius: 0; }
-  .card-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 18px 20px 20px;
+  .deck-controls[hidden] { display: none; }
+  .deck-count { margin: 0; font-size: 13px; color: var(--muted); }
+  @media (max-width: 759px) {
+    .dial-side { padding-block: 0; }
+    .dial { --d: 120px; }
+    .dial-labels, .dial-numbers { display: none; }
+    .tick { stroke-width: 1; }
+    .tick.major { stroke-width: 1.4; }
+    .tick.project { stroke-width: 2.2; }
+    .dial-ring .bezel { stroke-width: 1.2; }
   }
-  .card h3 { font-size: 22px; letter-spacing: -0.01em; }
-  .card .summary { font-size: 15px; }
-  .card .actions { padding-top: 12px; }
-  .card .note { flex-basis: 100%; }
+  :global(.is-deck) .panels {
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  :global(.is-deck) .panels::-webkit-scrollbar { display: none; }
+  :global(.is-deck) .panel { flex: 0 0 100%; scroll-snap-align: start; align-content: start; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dial-mark :global(.needle) { transition: none; }
+    :global(.is-deck) .panels { scroll-behavior: auto; }
+  }
 </style>

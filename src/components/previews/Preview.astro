@@ -1,0 +1,243 @@
+---
+/**
+ * The moving preview on a Work panel (M1.5, decision 012). One component per kind, all
+ * server-rendered so they read without JavaScript; /js/previews.js adds the motion.
+ * Motion runs only while the panel is selected and on screen, has a Pause control when it
+ * loops, and is replaced by its end state under prefers-reduced-motion.
+ */
+import Media from '../Media.astro';
+import georgia from '../../content/previews/georgia-counties.json';
+import type { Project } from '../../lib/projects';
+
+interface Props { project: Project }
+const { project } = Astro.props;
+const pv = project.data.preview;
+const id = `pv-${project.id}`;
+
+// --- pitch (illustrative contour; not real data) ---
+const PITCH_D = 'M 24 92 C 70 70, 104 66, 140 84 S 196 150, 236 136 S 284 82, 300 70';
+
+// --- map ---
+const span = (k: 'income' | 'broadband', v: number) => {
+  const { min, max } = georgia.indicators[k];
+  return ((v - min) / (max - min)).toFixed(3);
+};
+const isTodo = (s: string) => s.startsWith('[TODO');
+---
+
+<figure class:list={['pv', `pv-${pv.kind}`]} id={id} data-preview={pv.kind}>
+  {pv.kind === 'pitch' && (
+    <div class="pitch-stage">
+      <svg class="pitch" viewBox="0 0 320 180" role="img" aria-label="Illustration: a pitch needle following a tone curve" focusable="false">
+        <g class="grid" aria-hidden="true">
+          {[40, 80, 120, 160].map((y) => <line x1="12" x2="308" y1={y} y2={y} />)}
+        </g>
+        <path class="contour" d={PITCH_D} data-pitch-path />
+        <g class="rider" data-pitch-rider transform="translate(300 70)">
+          <polygon points="-4,-4 6,0 -4,4" />
+          <circle r="4.5" />
+        </g>
+      </svg>
+      <button type="button" class="pv-pause" data-pv-pause aria-controls={id} hidden>Pause</button>
+    </div>
+  )}
+
+  {pv.kind === 'ticker' && (
+    <div class="term" data-ticker>
+      <ol class="term-lines">
+        {pv.lines.map((l) => <li data-tick><span class="prompt" aria-hidden="true">›</span> {l}</li>)}
+        <li data-tick class="done"><span class="prompt" aria-hidden="true">✓</span> {pv.done}</li>
+      </ol>
+    </div>
+  )}
+
+  {pv.kind === 'map' && (
+    <div class="map" data-map data-indicator="income">
+      <svg viewBox={georgia.viewBox} role="img" aria-labelledby={`${id}-legend`} focusable="false">
+        {georgia.counties.map((c) => (
+          <path d={c.d} style={`--ti:${span('income', c.income)};--tb:${span('broadband', c.broadband)}`} />
+        ))}
+      </svg>
+      <div class="map-side">
+        <div class="seg" role="group" aria-label="Color the map by">
+          <button type="button" data-map-show="income" aria-pressed="true">Income</button>
+          <button type="button" data-map-show="broadband" aria-pressed="false">Broadband</button>
+        </div>
+        <p class="legend" id={`${id}-legend`} aria-live="polite">
+          {(['income', 'broadband'] as const).map((k) => (
+            <span data-legend={k} hidden={k !== 'income'}>
+              <span class="legend-title">{georgia.indicators[k].label}, {georgia.count} Georgia counties</span>
+              <span class="ramp" aria-hidden="true"></span>
+              <span class="legend-ends"><span>{georgia.indicators[k].minText}</span><span>{georgia.indicators[k].maxText}</span></span>
+            </span>
+          ))}
+        </p>
+      </div>
+    </div>
+  )}
+
+  {pv.kind === 'flipcard' && (
+    <div class="flip" data-flip>
+      <div class="flip-card">
+        <div class="face front" data-face="front">
+          <span class="mono face-label">Front</span>
+          <p>{isTodo(pv.front) ? <span class="todo">{pv.front}</span> : pv.front}</p>
+        </div>
+        <div class="face back" data-face="back">
+          <span class="mono face-label">Back</span>
+          <p>{pv.back}</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost flip-btn" data-flip-btn aria-pressed="false" hidden>Flip the card</button>
+    </div>
+  )}
+
+  {pv.kind === 'clip' && (
+    <Media ratio="16 / 10" poster={project.data.poster} clip={project.data.clip}>
+      {!project.data.clip && <span class="clip-todo todo">{pv.label}</span>}
+    </Media>
+  )}
+
+  {pv.kind !== 'clip' && (
+    <figcaption class="mono pv-label">
+      {isTodo(pv.label) ? <span class="todo">{pv.label}</span> : pv.label}
+      {pv.kind === 'map' && <span class="pv-source">Source: U.S. Census Bureau, ACS 2020–2024 5-year estimates</span>}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .pv { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .pv-label { font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 2px; }
+  .pv-source { text-transform: none; letter-spacing: 0; }
+
+  /* pitch */
+  .pitch-stage { position: relative; border-radius: var(--radius-lg); background: var(--ivory-2); }
+  .pitch { display: block; width: 100%; height: auto; }
+  .grid line { stroke: var(--line-2); stroke-width: 0.6; stroke-dasharray: 2 4; }
+  .contour { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  .rider polygon { fill: var(--orange); }
+  .rider circle { fill: var(--orange-deep); stroke: var(--ivory-2); stroke-width: 2; }
+  .pv-pause {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pv-pause[hidden] { display: none; }
+
+  /* ticker */
+  .term {
+    border-radius: var(--radius-lg);
+    background: var(--night);
+    color: var(--night-text);
+    padding: 18px 18px 20px;
+    min-height: 200px;
+  }
+  .term-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .prompt { color: var(--orange-night-text); }
+  .done { color: var(--pass-green); font-weight: 500; }
+  .done .prompt { color: var(--pass-green); }
+  /* Lines stay readable at every moment (AA on --night); "running" brightens them in turn. */
+  :global(.js-ticker) [data-tick]:not(.on) { color: var(--night-muted); }
+  :global(.js-ticker) [data-tick]:not(.on) .prompt { color: var(--night-muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js-ticker) [data-tick] { transition: color 180ms var(--ease-out); }
+  }
+
+  /* map */
+  .map { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: center; }
+  @container (min-width: 340px) { .map { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); } }
+  .map svg { display: block; width: 100%; max-height: 210px; height: auto; }
+  .map path {
+    --t: var(--ti);
+    fill: color-mix(in oklab, var(--orange-deep) calc(var(--t) * 100%), var(--ivory-2));
+    stroke: var(--card);
+    stroke-width: 0.5;
+  }
+  .map[data-indicator='broadband'] path { --t: var(--tb); }
+  @media (prefers-reduced-motion: no-preference) {
+    .map path { transition: fill var(--dur-ui) var(--ease-out); }
+  }
+  .map-side { display: flex; flex-direction: column; gap: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; align-self: start; }
+  .seg button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed='true'] { background: var(--ink); color: var(--ivory); }
+  .seg button:hover:not([aria-pressed='true']) { background: var(--ivory-2); color: var(--ink); }
+  .legend { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .legend > span { display: flex; flex-direction: column; gap: 6px; }
+  .legend > span[hidden] { display: none; }
+  .ramp {
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--ivory-2), var(--orange-deep));
+    border: 1px solid var(--line-2);
+  }
+  .legend-ends { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 12px; }
+
+  /* flip card */
+  .flip { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .flip-card { position: relative; width: 100%; perspective: 900px; }
+  .face {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line-2);
+    background: var(--ivory);
+    padding: 18px 20px;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .face p { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+  .face-label { font-size: 11px; color: var(--muted); }
+  .back { margin-top: 10px; background: var(--ivory-2); }
+  :global(.js-flip) .flip-card { display: grid; }
+  :global(.js-flip) .face { grid-area: 1 / 1; backface-visibility: hidden; margin: 0; }
+  :global(.js-flip) .back { transform: rotateY(180deg); }
+  :global(.js-flip) .flip-card { transform-style: preserve-3d; }
+  :global(.js-flip.flipped) .flip-card { transform: rotateY(180deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js-flip) .flip-card { transition: transform 450ms var(--ease-spring); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* No 3D turn: swap faces instantly. */
+    :global(.js-flip) .flip-card { transform: none !important; }
+    :global(.js-flip) .back { transform: none; visibility: hidden; }
+    :global(.js-flip.flipped) .back { visibility: visible; }
+    :global(.js-flip.flipped) .front { visibility: hidden; }
+  }
+  .flip-btn[hidden] { display: none; }
+
+  /* clip */
+  .clip-todo { position: absolute; right: 12px; bottom: 12px; }
+</style>

@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { checkActions } from './actions';
-import { site } from './content';
+import { site, workshop } from './content';
 
 export type Project = CollectionEntry<'projects'>;
 
@@ -39,4 +39,15 @@ export async function assertContent(): Promise<void> {
   );
   if (problems.length) throw new Error(`Invalid Wayfinder actions:\n  ${problems.join('\n  ')}`);
   checked = true;
+}
+
+/** Every project's automated tests, summed. Fails the build if it drifts from the approved total. */
+export async function testTotal(): Promise<{ total: number; byProject: { id: string; title: string; counts: number[] }[] }> {
+  const projects = await getProjects();
+  const byProject = projects.map((p) => ({ id: p.id, title: p.data.title, counts: p.data.tests.map((t) => t.count) }));
+  const total = byProject.reduce((sum, p) => sum + p.counts.reduce((a, b) => a + b, 0), 0);
+  const expected = workshop.howIBuild.total.expected;
+  if (total !== expected)
+    throw new Error(`Project test counts add up to ${total}, but workshop.json says ${expected}. Update one of them.`);
+  return { total, byProject };
 }

@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 import siteJson from '../content/site.json';
 import workshopJson from '../content/workshop.json';
 import guardrailsJson from '../content/wayfinder/guardrails.json';
+import arcadeJson from '../content/arcade.json';
 
 const sectionSchema = z.object({
   id: z.enum(['top', 'work', 'arcade', 'workshop', 'contact']),
@@ -40,8 +41,15 @@ const siteSchema = z.object({
 });
 
 const workshopSchema = z.object({
-  intro: z.string(),
-  method: z.string(),
+  howIBuild: z.object({
+    title: z.string(),
+    line: z.string(),
+    steps: z
+      .array(z.object({ id: z.string(), name: z.string(), text: z.string(), badges: z.array(z.string()) }))
+      .length(4),
+    /** The approved total; the page shows the sum of every project's `tests`, and the build fails if they differ. */
+    total: z.object({ expected: z.number().int(), label: z.string() }),
+  }),
   evidence: z.array(
     z.object({ id: z.string(), file: z.string(), value: z.string(), label: z.string(), dark: z.boolean() }),
   ),
@@ -73,9 +81,46 @@ const guardrailsSchema = z.object({
   scopeNote: z.string(),
 });
 
+const square = z.string().regex(/^[a-h][1-8]$/);
+const arcadeSchema = z.object({
+  attract: z.string(),
+  insertCoin: z.string(),
+  eject: z.string(),
+  nowPlaying: z.string(),
+  pause: z.object({ pause: z.string(), play: z.string() }),
+  bonus: z.object({
+    title: z.string(),
+    intro: z.string(),
+    privacy: z.string(),
+    forget: z.string(),
+    coinsLabel: z.string(),
+    sources: z.array(z.object({ id: z.string(), label: z.string() })).min(1),
+  }),
+  chess: z.object({
+    cost: z.number().int().positive(),
+    title: z.string(),
+    prompt: z.string(),
+    description: z.string(),
+    pieces: z.array(z.object({ square, piece: z.enum(['k', 'q', 'r', 'b', 'n', 'p']), side: z.enum(['w', 'b']) })),
+    options: z
+      .array(z.object({ san: z.string(), says: z.string(), mate: z.boolean() }))
+      .refine((o) => o.filter((x) => x.mate).length === 1, 'exactly one mating move'),
+    right: z.string(),
+    wrong: z.string(),
+  }),
+  coffee: z.object({
+    cost: z.number().int().positive(),
+    title: z.string(),
+    heading: z.string(),
+    methods: z.array(z.string()).min(1),
+    beans: z.string(),
+  }),
+});
+
 export const site = siteSchema.parse(siteJson);
 export const workshop = workshopSchema.parse(workshopJson);
 export const guardrails = guardrailsSchema.parse(guardrailsJson);
+export const arcade = arcadeSchema.parse(arcadeJson);
 
 export type Site = typeof site;
 export type SectionId = Site['sections'][number]['id'];

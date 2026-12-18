@@ -19,3 +19,14 @@ export function contentCorpus(dir = CONTENT_DIR): string {
 
 /** Hosts the site may contact: itself, plus Cloudflare Web Analytics (production only). */
 export const ALLOWED_THIRD_PARTY = ['static.cloudflareinsights.com', 'cloudflareinsights.com'];
+
+/**
+ * Wait until every finite CSS transition/animation has finished, so axe never
+ * measures contrast halfway through a colour crossfade (e.g. the selected tab
+ * fading in on a deep link). Looping attract/illustration animations are ignored.
+ */
+export async function settle(page: import('@playwright/test').Page): Promise<void> {
+  await page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity),
+  );
+}

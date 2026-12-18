@@ -1,0 +1,121 @@
+---
+/**
+ * How I build (M1.5): Study → Design → Direct → Verify. The Verify total is the sum of
+ * every project's `tests` in content, guarded against the approved figure (lib/projects).
+ */
+import { workshop } from '../lib/content';
+import { testTotal } from '../lib/projects';
+
+const h = workshop.howIBuild;
+const { total, byProject } = await testTotal();
+const fmt = (n: number) => n.toLocaleString('en-US');
+---
+
+<section class="hib" aria-labelledby="hib-title">
+  <h3 id="hib-title" class="hib-title">{h.title}</h3>
+  <p class="line">{h.line}</p>
+  <ol class="steps">
+    {h.steps.map((s, i) => (
+      <li class:list={['step', { verify: s.id === 'verify' }]} id={`how-${s.id}`}>
+        <span class="mono idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h4 class="name">{s.name}</h4>
+        <p class="text">{s.text}</p>
+        {s.badges.length > 0 && (
+          <ul class="badges" aria-label="Certificates">
+            {s.badges.map((b) => <li>{b}</li>)}
+          </ul>
+        )}
+        {s.id === 'verify' && (
+          <div class="total">
+            <p class="total-num"><span class="n" data-test-total>{fmt(total)}</span> <span class="total-label">{h.total.label}</span></p>
+            <ul class="split">
+              {byProject.map((p) => (
+                <li><span class="p" lang={p.id === 'thanh-viet' ? 'vi' : undefined}>{p.title}</span> <span class="c">{p.counts.join(' + ')}</span></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .hib { margin-bottom: 56px; }
+  .hib-title { margin: 0 0 12px; font-size: 22px; }
+  .line { max-width: 52ch; margin: 0 0 28px; font-size: 20px; line-height: 1.45; font-weight: 500; }
+  .steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; } }
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  /* Arrows between steps on the one-row layout (decorative; empty alt text for screen readers). */
+  @media (min-width: 1100px) {
+    .step:not(:last-child)::after {
+      content: '→' / '';
+      position: absolute;
+      right: -22px;
+      top: 22px;
+      color: var(--orange-text);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+    }
+  }
+  .idx { font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
+  .name { margin: 0; font-size: 22px; }
+  .text { margin: 0; color: var(--ink-2); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .badges li {
+    padding: 4px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .verify { background: var(--ink); border-color: var(--ink); color: var(--ivory); }
+  .verify .idx, .verify .text { color: var(--night-muted); }
+  .verify .name { color: var(--ivory); }
+  .total { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .total-num { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+  .n {
+    font-family: var(--font-mono);
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--pass-green);
+    font-variant-numeric: tabular-nums;
+  }
+  .total-label { font-size: 15px; color: var(--night-text); }
+  .split {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--night-line-2);
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .split li { display: flex; justify-content: space-between; gap: 12px; color: var(--night-muted); }
+  .split .c { color: var(--night-text); white-space: nowrap; }
+</style>

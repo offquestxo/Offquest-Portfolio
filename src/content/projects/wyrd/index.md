@@ -1,13 +1,32 @@
 ---
 title: Wyrd Engine
 order: 3
+bearing: "120"
 group: work
 kicker: MULTI-AGENT
 status: Public repo
 summary: Research agents that ask before they act. 41/41 claims verified.
+why: "I needed an agent that finds overlooked stories and pulls in the right sources to read."
+result:
+  value: "41/41"
+  label: "claims verified"
+preview:
+  kind: ticker
+  label: Illustration of the flow · result from a real run
+  lines:
+    - chat message → plan card
+    - owner approves the plan
+    - job runner → model router + source tools
+    - dossier → excerpt check per claim
+    - second opinion
+  done: 41/41 verified
 poster:
   value: 41/41
   label: claims verified
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 212
+    label: tests in the public repo
 facts:
   - value: 41/41
     label: claims verified in a full dossier run

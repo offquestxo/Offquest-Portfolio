@@ -1,13 +1,31 @@
 ---
 title: InterpHQ
 order: 4
+bearing: "180"
 group: work
 kicker: OFFLINE-FIRST STUDY
 status: Used daily · guest demo coming
 summary: A flashcard and drill app for a court-interpreter oral exam, used daily by one real learner.
+why: "Someone close to me is preparing for an interpreter certification exam. No free flashcard app used proven memory science, so I built one."
+result:
+  value: "2,118"
+  label: "cards · used daily"
+preview:
+  kind: flipcard
+  label: Sample card
+  front: "[TODO: sample term, after the learner signs off]"
+  back: FSRS spaced repetition decides when this card comes back.
 poster:
   value: "215"
   label: unit tests
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 215
+    label: unit
+  - count: 33
+    label: database
+  - count: 51
+    label: end-to-end
 facts:
   - value: "215"
     label: unit tests

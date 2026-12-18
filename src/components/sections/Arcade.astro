@@ -1,7 +1,13 @@
 ---
+/**
+ * Arcade (M1.5): CRT cabinets with an attract mode and INSERT COIN, plus the Bonus round
+ * (coins earned by exploring unlock two easter eggs). Behavior: /js/arcade.js. No sound,
+ * no network: coins live in localStorage only. See docs/decisions/013-arcade.md.
+ */
 import Media from '../Media.astro';
 import Facts from '../Facts.astro';
-import { section } from '../../lib/content';
+import Bonus from '../Bonus.astro';
+import { arcade, section } from '../../lib/content';
 import type { Project } from '../../lib/projects';
 
 interface Props { projects: Project[] }
@@ -10,39 +16,72 @@ const s = section('arcade');
 const games = projects.filter((p) => p.data.group === 'arcade');
 ---
 
-<section id="arcade" class="arcade" aria-labelledby="arcade-title">
+<section id="arcade" class="arcade" aria-labelledby="arcade-title" data-arcade>
   <div class="wrap inner">
     <div class="section-head">
       <p class="mono eyebrow">{s.eyebrow}</p>
       <span class="mono bearing">{s.bearing} {s.compass}</span>
     </div>
-    <h2 id="arcade-title">{s.title}</h2>
+    <div class="title-row">
+      <h2 id="arcade-title">{s.title}</h2>
+      <button type="button" class="pause" data-arcade-pause aria-pressed="false" hidden
+        data-label-pause={arcade.pause.pause} data-label-play={arcade.pause.play}>{arcade.pause.pause}</button>
+    </div>
     <div class="games">
       {games.map((g) => (
-        <article class="game" id={`work/${g.id}`} aria-labelledby={`t-${g.id}`}>
-          <Media ratio="16 / 10" poster={g.data.poster} tone="night" clip={g.data.clip}>
-            {g.data.link ? (
-              <a class="btn btn-primary play" href={g.data.link.href} target="_blank" rel="noopener">{g.data.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
-            ) : (
-              <span class="play pill">{g.data.status}</span>
-            )}
-          </Media>
-          <div class="game-copy">
-          <div class="game-head">
-            <h3 id={`t-${g.id}`}>{g.data.title}</h3>
-            <span class="mono meta">{g.data.kicker}</span>
+        <article class="game" id={`arcade/${g.id}`} aria-labelledby={`t-${g.id}`}>
+          <div class="cabinet" data-cabinet={g.id}>
+            <p class="marquee" aria-hidden="true">{g.data.title}</p>
+            <div class="screen">
+              <Media ratio="16 / 10" poster={g.data.poster} tone="night" clip={g.data.clip}>
+                <span class="attract mono" aria-hidden="true">{arcade.attract}</span>
+                {!g.data.link && (
+                  <div class="now-playing" data-now-playing hidden>
+                    <span class="mono np-label">{arcade.nowPlaying}</span>
+                    <span class="np-status">{g.data.status}</span>
+                    {!g.data.clip && <span class="todo">{g.data.preview.label}</span>}
+                  </div>
+                )}
+                <span class="scan" aria-hidden="true"></span>
+              </Media>
+            </div>
+            <div class="deck">
+              <span class="slot" aria-hidden="true"></span>
+              {g.data.link ? (
+                <a class="coin" href={g.data.link.href} target="_blank" rel="noopener">
+                  <span class="coin-dot" aria-hidden="true"></span>
+                  {arcade.insertCoin} · {g.data.link.label}<span class="visually-hidden"> {g.data.title} (opens in a new tab)</span>
+                </a>
+              ) : (
+                <>
+                  <span class="pill" data-no-js>{g.data.status}</span>
+                  <button type="button" class="coin" data-insert-coin aria-pressed="false" hidden
+                    data-label-on={arcade.eject} data-label-off={arcade.insertCoin}>
+                    <span class="coin-dot" aria-hidden="true"></span>
+                    <span data-coin-text>{arcade.insertCoin}</span><span class="visually-hidden"> · {g.data.title}</span>
+                  </button>
+                </>
+              )}
+            </div>
           </div>
-          <p class="summary">{g.data.summary}</p>
-          {g.data.underTheHood && (
-            <p class="hood"><span class="mono hood-label">Under the hood · </span>{g.data.underTheHood}</p>
-          )}
-          <Facts facts={g.data.facts} tone="night" />
-          <a class="more" href={`/work/${g.id}`}>Read more<span class="visually-hidden"> about {g.data.title}</span></a>
+          <div class="game-copy">
+            <div class="game-head">
+              <h3 id={`t-${g.id}`}>{g.data.title}</h3>
+              <span class="mono meta">{g.data.kicker}</span>
+            </div>
+            <p class="summary">{g.data.summary}</p>
+            {g.data.underTheHood && (
+              <p class="hood"><span class="mono hood-label">Under the hood · </span>{g.data.underTheHood}</p>
+            )}
+            <Facts facts={g.data.facts} tone="night" />
+            <a class="more" href={`/work/${g.id}`}>Read more<span class="visually-hidden"> about {g.data.title}</span></a>
           </div>
         </article>
       ))}
     </div>
+    <Bonus />
   </div>
+  <script is:inline src="/js/arcade.js" defer></script>
 </section>
 
 <style>
@@ -60,26 +99,160 @@ const games = projects.filter((p) => p.data.group === 'arcade');
   .section-head { margin-bottom: 12px; }
   .eyebrow { color: var(--orange-night-text); }
   .bearing { color: var(--night-muted); }
-  h2 {
-    margin-bottom: 40px;
-    font-size: clamp(36px, 5vw, 64px);
-    letter-spacing: -0.03em;
-    line-height: 1;
+  .title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 40px; }
+  h2 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -0.03em; line-height: 1; }
+  .pause {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--night-line-2);
+    background: transparent;
+    color: var(--night-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
   }
+  .pause:hover { border-color: var(--night-muted); color: var(--ivory); }
+  .pause[hidden] { display: none; }
   .games { display: flex; flex-wrap: wrap; gap: 28px; }
   .game {
     flex: 1 1 420px;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     border-radius: 22px;
     background: var(--night-2);
     border: 1px solid var(--night-line);
     padding: 14px 14px 22px;
   }
-  .game-copy { display: flex; flex-direction: column; gap: 12px; padding-inline: 8px; }
-  .play { position: absolute; left: 16px; bottom: 16px; }
+
+  /* ---- the cabinet ---- */
+  .cabinet {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 10px 12px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #221f1c, var(--night));
+    border: 1px solid var(--night-line-2);
+  }
+  .marquee {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--night);
+    border: 1px solid var(--night-line);
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    color: var(--orange-night-text);
+    text-shadow: 0 0 12px rgb(224 116 58 / 0.55);
+  }
+  .screen {
+    position: relative;
+    border-radius: var(--radius-lg);
+    padding: 6px;
+    background: #0d0c0b;
+    box-shadow: inset 0 0 0 1px var(--night-line), inset 0 0 30px rgb(0 0 0 / 0.8);
+  }
+  .screen :global(.media) { border-radius: 14px; }
+  /* Scanlines and glass glow over the picture. */
+  .screen :global(.media)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(0 0 0 / 0.45));
+  }
+  .attract {
+    position: absolute;
+    left: 50%;
+    top: 14px;
+    transform: translateX(-50%);
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgb(23 21 19 / 0.75);
+    color: var(--orange-night-text);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    z-index: 1;
+  }
+  .scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgb(240 167 126 / 0.07) 50%, transparent);
+    background-size: 100% 30%;
+    background-repeat: no-repeat;
+    background-position: 0 -40%;
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .attract { animation: blink 2s steps(1, end) infinite; }
+    .scan { animation: sweep 6s linear infinite; }
+    .arcade.paused .attract, .arcade.paused .scan { animation-play-state: paused; }
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes sweep { to { background-position: 0 140%; } }
+  .cabinet.playing .attract { display: none; }
+  .now-playing {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    text-align: center;
+    background: var(--night);
+  }
+  .now-playing[hidden] { display: none; }
+  .np-label { font-size: 12px; letter-spacing: 0.16em; color: var(--orange-night-text); }
+  .np-status { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 4cqi, 32px); color: var(--ivory); }
+
+  .deck { display: flex; align-items: center; gap: 12px; padding: 2px 4px 0; }
+  .slot {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 30px;
+    border-radius: 3px;
+    background: #0d0c0b;
+    box-shadow: inset 0 0 0 1px var(--night-line-2), 0 0 10px rgb(224 116 58 / 0.35);
+  }
+  .coin {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--orange);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--orange-deep);
+  }
+  .coin:hover { background: var(--orange-hover); }
+  .coin:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--orange-deep); }
+  .coin[hidden] { display: none; }
+  .coin-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffe2a8, #e0a23a 60%, #9a6a16);
+  }
   .pill {
     padding: 8px 14px;
     border-radius: 999px;
@@ -88,6 +261,9 @@ const games = projects.filter((p) => p.data.group === 'arcade');
     font-weight: 600;
     font-size: 14px;
   }
+  .pill[hidden] { display: none; }
+
+  .game-copy { display: flex; flex-direction: column; gap: 12px; padding-inline: 8px; }
   .game-head {
     display: flex;
     flex-wrap: wrap;

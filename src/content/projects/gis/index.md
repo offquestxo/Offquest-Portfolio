@@ -1,13 +1,27 @@
 ---
 title: Georgia Data Explorer
 order: 2
+bearing: "060"
 group: work
 kicker: MAPS + AI SEARCH
 status: Independent prototype
 summary: 1,518 indicators on one map. $0/month.
+why: "To show my region's public data can be explored on one fast map, with no server behind it."
+result:
+  value: "1,518"
+  label: "indicators · 23 levels · $0/month"
+preview:
+  kind: map
+  label: Real county data · 159 counties
 poster:
   value: "1,518"
   label: indicators on one map
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 7
+    label: pytest
+  - count: 18
+    label: Vitest
 facts:
   - value: "1,518"
     label: indicators

@@ -14,19 +14,35 @@ const clip = z.object({
   alt: z.string(),
 });
 
+/** The moving preview on each Work panel (M1.5, decision 012). */
+const preview = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('pitch'), label: z.string() }),
+  z.object({ kind: z.literal('ticker'), label: z.string(), lines: z.array(z.string()).min(1), done: z.string() }),
+  z.object({ kind: z.literal('map'), label: z.string() }),
+  z.object({ kind: z.literal('flipcard'), label: z.string(), front: z.string(), back: z.string() }),
+  z.object({ kind: z.literal('clip'), label: z.string() }),
+]);
+
 const projects = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/projects', generateId: folderId }),
   schema: z.object({
     title: z.string(),
     order: z.number().int(),
+    /** Compass bearing on the Work dial, three digits ("060"). */
+    bearing: z.string().regex(/^[0-3]\d{2}$/),
     group: z.enum(['work', 'arcade']),
     lead: z.boolean().default(false),
     kicker: z.string(),
     status: z.string(),
     summary: z.string(),
+    why: z.string(),
+    result: z.object({ value: z.string(), label: z.string() }),
+    preview,
     underTheHood: z.string().optional(),
     poster: z.object({ value: z.string(), label: z.string() }),
     facts: z.array(z.object({ value: z.string(), label: z.string() })),
+    /** Automated test counts; summed for the Workshop's How I build total. */
+    tests: z.array(z.object({ count: z.number().int().nonnegative(), label: z.string() })).min(1),
     hardPart: z.object({ text: z.string(), value: z.string() }).optional(),
     link: z.object({ href: z.url(), label: z.string(), note: z.string().optional() }).optional(),
     linkNote: z.string().optional(),

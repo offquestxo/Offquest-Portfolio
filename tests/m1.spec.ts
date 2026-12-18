@@ -8,9 +8,9 @@ import { contentCorpus, slugs } from './helpers';
 const axe = (page: import('@playwright/test').Page) =>
   new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
 
-test('every project has a card on the homepage', async ({ page }) => {
+test('every project has exactly one panel on the homepage', async ({ page }) => {
   await page.goto('/');
-  for (const slug of slugs) await expect(page.locator(`[id="work/${slug}"]`)).toBeVisible();
+  for (const slug of slugs) await expect(page.locator(`[id="work/${slug}"]`)).toHaveCount(1);
 });
 
 test('every number on every page appears in src/content', async ({ browser }) => {
@@ -110,7 +110,9 @@ test('keyboard walkthrough reaches every control with a visible focus ring', asy
   test.skip(info.project.name === 'mobile', 'keyboard walkthrough runs on desktop');
   await page.goto('/', { waitUntil: 'networkidle' });
   const expected = await page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>('a[href], button')].filter((el) => !el.closest('[hidden]') && !el.hidden).length,
+    // Roving tabindex (the Work dial) leaves only the selected tab in the Tab order.
+    [...document.querySelectorAll<HTMLElement>('a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), summary, [tabindex="0"]')]
+      .filter((el) => !el.closest('[hidden]') && !el.closest('details:not([open]) > :not(summary)') && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden').length,
   );
   const seen: string[] = [];
   for (let i = 0; i < expected + 2; i++) {

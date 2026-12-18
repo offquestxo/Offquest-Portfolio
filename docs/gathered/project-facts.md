@@ -6,6 +6,7 @@ Private details (local paths, learner info, env names, RFP context) are delibera
 
 ## Layout
 Keep the approved layout (Work, Arcade, Workshop). The only change: InterpHQ takes the Knowledge Assistant's Work slot.
+M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; touch grass and GoodCompany&Ette also get Arcade cabinets.
 
 ## Facts Jason confirmed earlier (from the 50 answers; still valid)
 - Thanh Việt: native pass rate 33% → 94% on held-out speakers, ~0.9 s warm, ~$24/mo for 20 users, built in 2–3 months.
@@ -17,6 +18,7 @@ Keep the approved layout (Work, Arcade, Workshop). The only change: InterpHQ tak
 ---
 
 ## Wyrd Engine
+- Why I built it: "I needed an agent that finds overlooked stories and pulls in the right sources to read."
 - Repo: https://github.com/offquestxo/Wyrd-Engine (public)
 - Stack: Python 3.11+, FastAPI, SQLModel, SQLite (WAL + FTS5), pytest · Next.js App Router, TypeScript strict, Tailwind, shadcn/ui · SSE live updates · Claude Code CLI + FastMCP server · Pydantic for all LLM JSON.
 - Tests: 212 in the public repo. (Local has 251 offline + 20 live; use only after Jason says the replayed commits are public.)
@@ -26,6 +28,7 @@ Keep the approved layout (Work, Arcade, Workshop). The only change: InterpHQ tak
 - Replay demo: `[TODO: fresh AI-story run, export pending]`
 
 ## Thanh Việt
+- Why I built it: "I'm learning Vietnamese, and no app could grade my tones, so I built one."
 - Repo: https://github.com/offquestxo/ThanhViet (public)
 - Stack: Next.js, Supabase (Postgres, Auth, RLS) on Vercel · tone engine in Python on Modal: Parselmouth/Praat pitch, PhoWhisper (T4 GPU), NVIDIA Parakeet (hosted).
 - Tests: 63 (Python, tone engine) in the public repo.
@@ -33,6 +36,7 @@ Keep the approved layout (Work, Arcade, Workshop). The only change: InterpHQ tak
 - Guest demo: pitch needle only, running in the browser. No GPU scoring for guests. `[TODO: guest URL]`
 
 ## GoodCompany&Ette
+- Why I built it: "A real game my family can play together, and a fun way to learn along the way."
 - Party game for one TV plus phones as controllers. 13 modes.
 - Stack: TypeScript monorepo, Cloudflare Workers + one Durable Object per room, Vite, React 19 shells with vanilla JS game screens, Three.js for PartyKart, Vitest, Playwright.
 - Tests: 209 engine + 34 kart.
@@ -43,15 +47,17 @@ Keep the approved layout (Work, Arcade, Workshop). The only change: InterpHQ tak
 - Status: launches spring 2027. The running game stays untouched by this repo. `[TODO: repo visibility, from Jason]`
 
 ## InterpHQ
+- Why I built it: "Someone close to me is preparing for an interpreter certification exam. No free flashcard app used proven memory science, so I built one."
 - Flashcard and drill app for a court-interpreter oral exam, used daily by one real learner.
 - Stack: Next.js 16, Supabase (Postgres, Auth, Storage, one Edge Function), Dexie/IndexedDB.
 - Offline-first, with a sync engine. FSRS spaced repetition.
-- Full deck: 706 terms / 2,118 cards (private; never shown).
+- Full deck: 2,118 cards. The card count may be shown ("2,118 cards · used daily", Jason, 2026-12-17); the deck's content never is. The term count stays private.
 - Tests: 215 unit, 33 database, 51 end-to-end.
 - Guest demo: original ~25-term sample deck, browser voice only, progress kept in the browser. `[TODO: https://flashcards.offquest-dev.app/?guest=1 once the learner signs off]`
 - Never name the learner. Never link the private repo.
 
 ## touch grass
+- Why I built it: "It started as a college course project to learn game mechanics, UI and UX. Then I shipped it for real."
 - Live: https://offquest.dev (never touched by this repo)
 - Deterministic sim with server replay: the server re-simulates each run's inputs with the same code to validate scores. Boards come from one cached CDN snapshot, so clients make no database reads.
 - Tests: 36 unit, 26 acceptance + 17 hardening, 49 store checks.
@@ -61,6 +67,7 @@ Keep the approved layout (Work, Arcade, Workshop). The only change: InterpHQ tak
 - No total run count claimed.
 
 ## Georgia Data Explorer
+- Why I built it: "To show my region's public data can be explored on one fast map, with no server behind it."
 - Live: https://demo.offquest-dev.app (never touched by this repo). Wording: "independent prototype" only.
 - 1,518 indicators. Linked map, table, scatterplot and histograms. Custom SVG charts.
 - Data served from Cloudflare Pages as PMTiles + Parquet loaded on demand.
@@ -82,3 +89,23 @@ Keep the approved layout (Work, Arcade, Workshop). The only change: InterpHQ tak
 - Gobby & Senti (Blender cartoon shorts, tie-in to touch grass; private repo, no link): Blender runs headless from code. Procedural voxel sets with a fixed seed, flat "card" characters with pose, blink and mouth swaps, camera moves stored as data, Rhubarb lip sync, EEVEE review renders and Cycles finals.
   - Who did what: character and background art made with image AI (ChatGPT / Nano Banana) plus Jason's touch-up; scripts by Jason with Claude; Blender code, sets, camera, lip sync and renders written and run by Claude Code, directed by Jason; voices recorded by Jason; no AI video service.
   - Showable: ep02 scene 1 animatic (6.5 s, 1.0 MB, approved); ep01 test shot (10 s, 1080×1920, 3.8 MB, re-encode under 1.5 MB). Do not use the 44.6 s ep01 "flat" clip (origin unknown).
+
+---
+
+## M1.5 additions (Jason, 2026-12-17)
+- Card results: Thanh Việt 33% → 94%; touch grass 1,000 players, p95 ~330 ms (free tier); Wyrd 41/41 claims verified; Georgia 1,518 indicators · 23 levels · $0/month; GoodCompany&Ette 13 game modes; InterpHQ 2,118 cards · used daily; Video & animation 3.5M+ views.
+- Automated tests, combined: 970 across six projects = Thanh Việt 63 + Georgia 25 (7 pytest + 18 Vitest) + Wyrd 212 (public repo) + InterpHQ 299 (215 + 33 + 51) + touch grass 128 (36 + 26 + 17 + 49 store checks) + GoodCompany&Ette 243 (209 + 34). Computed from the per-project counts at build time.
+- How I build: Study → Design → Direct → Verify.
+  - Study: "College and technical coding courses since 2020, still ongoing." Certificates: NVIDIA DLI (RAG) and AWS Cloud Practitioner Essentials. No course names.
+  - Line: "I learned the fundamentals, studied how good systems are built, and now I design them and direct AI agents, which write most of the code. The specs, decisions and tests are mine."
+  - Step copy (drafted 2026-12-17 from the approved Wayfinder answers on how he uses AI; awaiting Jason's OK):
+    - Design: "Spec first: a product doc and a CLAUDE.md with acceptance checks. The architecture calls are mine."
+    - Direct: "AI coding agents write most of the code, in tagged milestones. I review each one against its checks."
+    - Verify: "Tests, evals and load tests." plus the 970 total and the per-project split.
+  - The total is the sum of each project's `tests` counts in src/content/projects; workshop.json holds the approved 970 and the build fails if they differ.
+- Previews: Thanh Việt pitch curve is illustrative, labelled "Illustration". Georgia mini map uses real county values from the U.S. Census Bureau (details below). InterpHQ flip card waits for the learner's sign-off.
+  - Georgia preview data (built 2026-12-17): 159 counties; median household income $28,380–$143,784; households with broadband 63.2%–97.7%; U.S. Census Bureau ACS 2020–2024 5-year estimates (tables B19013 and B28002, pulled from the Census Bureau's 2024 summary files, 2026-12-17; identical to the explorer repo's values); county outlines from Census TIGERweb Generalized_ACS2024 (500K). Built by scripts/build-georgia-preview.py. File: src/content/previews/georgia-counties.json.
+  - Wyrd ticker lines describe the flow (chat → plan card → owner approves → job runner → dossier with an excerpt check per claim → second opinion) and end on the real "41/41 verified".
+- Arcade: INSERT COIN on GoodCompany&Ette plays its clip with "Launches spring 2027" until the M5 demo.
+- Coffee easter egg: how Jason brews (lattes, French press, cold brew, AeroPress, stovetop espresso, grinding and roasting his own beans). No tip or payment link.
+  - Built 2026-12-17 (decision 013): coins come from exploring the page (9 at most), kept in localStorage only. The chess puzzle unlocks at 3 coins, the coffee card at 6. The chess puzzle is a generic mate in one, not a fact about Jason.

@@ -1,14 +1,26 @@
 ---
 title: Thanh Việt
 order: 1
+bearing: "000"
 group: work
 lead: true
 kicker: SPEECH AI
 status: Live · sign-up required
 summary: A Vietnamese tone trainer. A live pitch needle shows your voice and scores it against native speakers.
+why: "I'm learning Vietnamese, and no app could grade my tones, so I built one."
+result:
+  value: "33% → 94%"
+  label: "native pass rate on held-out speakers"
+preview:
+  kind: pitch
+  label: Illustration
 poster:
   value: 33% → 94%
   label: native pass rate
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 63
+    label: tone-engine tests in the public repo
 facts:
   - value: 33% → 94%
     label: native pass rate on held-out speakers

@@ -94,7 +94,7 @@ Three levels of depth: (1) card on the homepage → (2) card expands in place wi
 | Thanh Việt | **Mini demo:** in-browser pitch needle (mic), pitch only. Label: "pitch only; full scoring in the app." No GPU scoring for guests. Lesson audio is synthesized (TTS) placeholders: never claim native-speaker recordings ship. | thanhviet.offquest-dev.app (sign-up required; say so) |
 | Georgia Data Explorer | Overview: clip + X-Ray | demo.offquest-dev.app. Say "independent prototype" only — **no mention of RFP828 or ARC** until Jason says so (award expected late Dec 2026). Code on request (no public repo) |
 | Wyrd Engine | **Mini demo:** replay of a real recorded run (plan card → agents → fact-check 41/41), clearly labeled "Replay of a real run" | Public repo: github.com/offquestxo/Wyrd-Engine. Use the public repo's numbers (212 tests) until Jason says the replayed commits are public |
-| InterpHQ | Expanded card at the same depth as the other featured projects: offline-first flashcard and drill app for a court-interpreter oral exam, used daily by one real learner. Never name the learner, never link the private repo, never show the full deck | Guest demo (original ~25-term sample deck) once the learner signs off: [TODO: guest URL] |
+| InterpHQ | Expanded card at the same depth as the other featured projects: offline-first flashcard and drill app for a court-interpreter oral exam, used daily by one real learner. Never name the learner, never link the private repo, never show the deck's content (the count "2,118 cards" may be shown) | Guest demo (original ~25-term sample deck) once the learner signs off: [TODO: guest URL] |
 | touch grass | Overview in the Arcade: clip, store line `[TODO: after Jason checks Stripe]`. No total run count. Load-test breaking point is a floor measured on a free tier, not a ceiling | offquest.dev (new tab). No live leaderboard |
 | GoodCompany&Ette | **Mini demo:** single-visitor versions of three modes (Family Trivia, Guesstimate, PartyKart vs CPU), phone controller and TV board shown side by side. Start with one trivia round; add modes after M5 | "Launches spring 2027" |
 
@@ -199,6 +199,13 @@ Each milestone ends with: all acceptance checks passing, CI green, a git tag (`m
 - All sections from section 5, responsive to 360 px, real content from `src/content/`, light theme, no motion beyond CSS hovers. Picture slots show tasteful placeholders until clips arrive.
 - `/work/<slug>` preview routes + Open Graph images; 404 page; analytics.
 - ✅ Checks: every fact traces to a content file; axe zero violations; Lighthouse targets; works with JavaScript disabled (except demos); keyboard-only walkthrough passes.
+
+**M1.5 — Layout** (plan approved 2026-12-17)
+- Work becomes a compass dial: one screen, all six projects at bearings; the Wayfinder needle swings to the chosen project (click or arrow keys) and the panel swaps. Tabs semantics, `#work/<slug>` deep links, no-JS stacked fallback. Phones: a swipe deck with the needle as page indicator plus "n / 6" and Previous/Next buttons.
+- Panel: name, "why I built it", one result number, a moving preview (pause control; still under reduced motion), Try it. "The hard part" and test counts sit one tap deeper (the M3 X-Ray later fills the same layer).
+- Workshop: How I build (Study → Design → Direct → Verify) with the 970 total computed from content.
+- Arcade: CRT cabinets with attract-mode clips and INSERT COIN; coins earned by exploring unlock the chess puzzle and coffee card; localStorage only, no tracking, sound off by default.
+- ✅ Checks: section 10 budgets; axe zero; keyboard walkthrough of the dial; no-JS fallback; 360 px; reduced-motion snapshot; pause controls; no third-party requests before INSERT COIN; coin events make no network requests; deep links select the right project.
 
 **M2 — Motion and micro-interactions**
 - Wayfinder component (states), finds north, cursor tracking, bearing odometer, interactions 1–6, 10, 12–14, textures, count-ups, signature, greeting cycle, dark theme toggle.

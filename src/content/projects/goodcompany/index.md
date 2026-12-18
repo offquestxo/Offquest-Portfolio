@@ -1,14 +1,28 @@
 ---
 title: GoodCompany&Ette
 order: 6
+bearing: "300"
 group: arcade
 kicker: TV + PHONES · 2–8 PLAYERS
 status: Launches spring 2027
 summary: A Bible and family party game. The TV is the game board and everyone's phone is the controller.
+why: "A real game my family can play together, and a fun way to learn along the way."
+result:
+  value: "13"
+  label: "game modes"
+preview:
+  kind: clip
+  label: "[TODO: clip]"
 underTheHood: The TV opens a room with a 4-letter code and QR; phones join it. Every game runs on one deterministic engine, so it can be tested and replayed without a server.
 poster:
   value: 2–8
   label: players
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 209
+    label: engine
+  - count: 34
+    label: kart
 facts:
   - value: 2–8
     label: players

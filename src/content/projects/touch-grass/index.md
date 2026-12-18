@@ -1,14 +1,32 @@
 ---
 title: touch grass (almost)
 order: 5
+bearing: "240"
 group: arcade
 kicker: ONE BUTTON · LIVE
 status: Live
 summary: "A one-button browser game with server-checked scores. [TODO: store line, after Jason checks Stripe]"
+why: "It started as a college course project to learn game mechanics, UI and UX. Then I shipped it for real."
+result:
+  value: "1,000"
+  label: "players, p95 ~330 ms (free tier)"
+preview:
+  kind: clip
+  label: "[TODO: clip]"
 underTheHood: The server replays every run to check the score.
 poster:
   value: "1,000"
   label: concurrent players, steady
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 36
+    label: unit
+  - count: 26
+    label: acceptance
+  - count: 17
+    label: hardening
+  - count: 49
+    label: store checks
 facts:
   - value: "1,000"
     label: concurrent, steady · p95 ~330 ms, 0% errors (free tier)

@@ -1,6 +1,41 @@
 {
-  "intro": "AI coding agents write most of the code. Jason writes the specs, makes the architecture calls, reviews every milestone, tests and ships.",
-  "method": "Spec first: a product doc and a CLAUDE.md with acceptance checks. Agents build in tagged milestones, and he reviews each one against the checks. Then tests, evals and load tests.",
+  "howIBuild": {
+    "title": "How I build",
+    "line": "I learned the fundamentals, studied how good systems are built, and now I design them and direct AI agents, which write most of the code. The specs, decisions and tests are mine.",
+    "steps": [
+      {
+        "id": "study",
+        "name": "Study",
+        "text": "College and technical coding courses since 2020, still ongoing.",
+        "badges": [
+          "NVIDIA DLI · RAG",
+          "AWS Cloud Practitioner Essentials"
+        ]
+      },
+      {
+        "id": "design",
+        "name": "Design",
+        "text": "Spec first: a product doc and a CLAUDE.md with acceptance checks. The architecture calls are mine.",
+        "badges": []
+      },
+      {
+        "id": "direct",
+        "name": "Direct",
+        "text": "AI coding agents write most of the code, in tagged milestones. I review each one against its checks.",
+        "badges": []
+      },
+      {
+        "id": "verify",
+        "name": "Verify",
+        "text": "Tests, evals and load tests.",
+        "badges": []
+      }
+    ],
+    "total": {
+      "expected": 970,
+      "label": "automated tests across six projects"
+    }
+  },
   "evidence": [
     {
       "id": "spec",

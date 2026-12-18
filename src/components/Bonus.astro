@@ -1,0 +1,179 @@
+---
+/**
+ * Arcade Bonus round (M1.5): coins earned by exploring unlock two easter eggs. It only works
+ * with JavaScript, so it ships hidden and /js/arcade.js reveals it. localStorage only.
+ */
+import { arcade } from '../lib/content';
+
+const b = arcade.bonus;
+const c = arcade.chess;
+const glyph: Record<string, string> = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+const SQ = 30;
+const files = 'abcdefgh';
+const at = (sq: string) => ({ x: files.indexOf(sq[0]!) * SQ, y: (8 - Number(sq[1])) * SQ });
+const squares = Array.from({ length: 64 }, (_, i) => ({ f: i % 8, r: Math.floor(i / 8) }));
+---
+
+<section class="bonus" aria-labelledby="bonus-title" data-bonus hidden
+  data-sources={JSON.stringify(b.sources)}>
+  <div class="meter">
+    <h3 id="bonus-title" class="bonus-title">{b.title}</h3>
+    <p class="coins">
+      <span class="mono coins-label">{b.coinsLabel}</span>
+      <span class="coins-n" data-coin-count>0</span><span class="coins-of"> / <span data-coin-max>{b.sources.length}</span></span>
+    </p>
+    <ol class="pips" aria-hidden="true">
+      {b.sources.map((s) => <li data-pip={s.id}></li>)}
+    </ol>
+    <p class="intro">{b.intro}</p>
+    <p class="mono privacy">{b.privacy}</p>
+    <p class="status" role="status" data-coin-status></p>
+    <button type="button" class="ghost" data-coin-forget>{b.forget}</button>
+  </div>
+
+  <div class="eggs">
+    <div class="egg" data-egg="chess" data-cost={c.cost}>
+      <button type="button" class="egg-btn" data-egg-btn aria-expanded="false" aria-controls="egg-chess"
+        data-title={c.title}>
+        <span class="egg-name">{c.title}</span>
+        <span class="mono egg-lock" data-egg-lock>{c.cost} coins</span>
+      </button>
+      <div class="egg-body" id="egg-chess" hidden>
+        <p class="prompt">{c.prompt}</p>
+        <svg class="board" viewBox={`0 0 ${SQ * 8} ${SQ * 8}`} role="img" aria-label={c.description}>
+          {squares.map(({ f, r }) => (
+            <rect x={f * SQ} y={r * SQ} width={SQ} height={SQ} class={(f + r) % 2 ? 'dark' : 'light'} />
+          ))}
+          {c.pieces.map((p) => {
+            const { x, y } = at(p.square);
+            return (
+              <text x={x + SQ / 2} y={y + SQ * 0.78} class={`piece ${p.side}`} text-anchor="middle">
+                {glyph[p.piece]}{'\uFE0E'}
+              </text>
+            );
+          })}
+        </svg>
+        <div class="moves" role="group" aria-label="Pick White's move">
+          {c.options.map((o) => (
+            <button type="button" class="move" data-move data-mate={String(o.mate)} aria-pressed="false">
+              <span class="san">{o.san}</span>
+              <span class="says">{o.says}</span>
+            </button>
+          ))}
+        </div>
+        <p class="verdict" role="status" data-verdict data-right={c.right} data-wrong={c.wrong}></p>
+      </div>
+    </div>
+
+    <div class="egg" data-egg="coffee" data-cost={arcade.coffee.cost}>
+      <button type="button" class="egg-btn" data-egg-btn aria-expanded="false" aria-controls="egg-coffee"
+        data-title={arcade.coffee.title}>
+        <span class="egg-name">{arcade.coffee.title}</span>
+        <span class="mono egg-lock" data-egg-lock>{arcade.coffee.cost} coins</span>
+      </button>
+      <div class="egg-body coffee" id="egg-coffee" hidden>
+        <h4 class="coffee-head">{arcade.coffee.heading}</h4>
+        <ul class="methods">
+          {arcade.coffee.methods.map((m) => <li>{m}</li>)}
+        </ul>
+        <p class="beans">{arcade.coffee.beans}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bonus {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+    padding: 24px;
+    border-radius: 22px;
+    border: 1px dashed var(--night-line-2);
+  }
+  .bonus[hidden] { display: none; }
+  @media (min-width: 900px) { .bonus { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+  .meter { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .bonus-title { font-size: 22px; color: var(--ivory); }
+  .coins { margin: 0; display: flex; align-items: baseline; gap: 8px; }
+  .coins-label { font-size: 12px; color: var(--night-muted); }
+  .coins-n { font-family: var(--font-mono); font-size: 36px; line-height: 1; color: #f2c46b; font-variant-numeric: tabular-nums; }
+  .coins-of { font-family: var(--font-mono); color: var(--night-muted); }
+  .pips { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .pips li { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--night-line-2); }
+  .pips li.got { border-color: #9a6a16; background: radial-gradient(circle at 35% 35%, #ffe2a8, #e0a23a 60%, #9a6a16); }
+  .intro { margin: 0; color: var(--night-text); font-size: 15px; }
+  .privacy { margin: 0; font-size: 12px; color: var(--night-muted); }
+  .status { margin: 0; min-height: 1.5em; color: #f2c46b; font-size: 14px; }
+  .ghost {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--night-line-2);
+    background: transparent;
+    color: var(--night-text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .ghost:hover { color: var(--ivory); border-color: var(--night-muted); }
+
+  .eggs { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .egg { border-radius: 16px; background: var(--night-2); border: 1px solid var(--night-line); }
+  .egg-btn {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    color: var(--ivory);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .egg-btn[aria-disabled='true'] { cursor: not-allowed; color: var(--night-muted); }
+  .egg-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; white-space: nowrap; }
+  .egg-lock { font-size: 12px; color: var(--night-muted); white-space: nowrap; }
+  .egg-btn:not([aria-disabled='true']) .egg-lock { color: #f2c46b; }
+  .egg-body { padding: 4px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .egg-body[hidden] { display: none; }
+  .prompt { margin: 0; color: var(--night-text); }
+  .board { width: min(100%, 240px); height: auto; border-radius: 6px; }
+  .board .light { fill: #ede7da; }
+  .board .dark { fill: #b9a68c; }
+  .piece { font-size: 24px; font-family: 'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', 'Noto Sans Symbols 2', serif; }
+  .piece.w { fill: #fff; stroke: var(--ink); stroke-width: 0.8px; paint-order: stroke; }
+  .piece.b { fill: var(--ink); }
+  .moves { display: flex; flex-wrap: wrap; gap: 8px; }
+  .move {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--night-line-2);
+    background: transparent;
+    color: var(--ivory);
+    font: inherit;
+    cursor: pointer;
+  }
+  .move:hover { border-color: var(--night-muted); }
+  .move[aria-pressed='true'][data-mate='true'] { border-color: var(--pass-green); }
+  .move[aria-pressed='true'][data-mate='false'] { border-color: var(--orange-night); }
+  .san { font-family: var(--font-mono); font-size: 16px; }
+  .says { font-size: 12px; color: var(--night-muted); }
+  .verdict { margin: 0; min-height: 1.5em; color: var(--night-text); }
+  .verdict.right { color: var(--pass-green); }
+  .coffee-head { margin: 0; font-size: 18px; color: var(--ivory); }
+  .methods { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .methods li { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--night-line-2); color: var(--night-text); font-size: 14px; }
+  .beans { margin: 0; color: var(--night-text); }
+</style>
