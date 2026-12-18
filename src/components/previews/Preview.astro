@@ -23,6 +23,20 @@ const span = (k: 'income' | 'broadband', v: number) => {
   return ((v - min) / (max - min)).toFixed(3);
 };
 const isTodo = (s: string) => s.startsWith('[TODO');
+/** Split `text` so each listed Spanish phrase can carry lang="es" (WCAG 3.1.2). */
+function spanish(text: string, phrases: string[]): { text: string; es: boolean }[] {
+  const parts: { text: string; es: boolean }[] = [];
+  let rest = text;
+  while (rest) {
+    const hits = phrases.map((ph) => ({ ph, at: rest.indexOf(ph) })).filter((h) => h.at >= 0).sort((x, y) => x.at - y.at);
+    const hit = hits[0];
+    if (!hit) { parts.push({ text: rest, es: false }); break; }
+    if (hit.at > 0) parts.push({ text: rest.slice(0, hit.at), es: false });
+    parts.push({ text: hit.ph, es: true });
+    rest = rest.slice(hit.at + hit.ph.length);
+  }
+  return parts;
+}
 ---
 
 <figure class:list={['pv', `pv-${pv.kind}`]} id={id} data-preview={pv.kind}>
@@ -85,7 +99,8 @@ const isTodo = (s: string) => s.startsWith('[TODO');
         </div>
         <div class="face back" data-face="back">
           <span class="mono face-label">Back</span>
-          <p>{pv.back}</p>
+          {pv.answer && <p>{spanish(pv.answer.text, pv.answer.es).map((part) => (part.es ? <span lang="es">{part.text}</span> : part.text))}</p>}
+          <p class:list={[pv.answer && 'meta']}>{pv.back}</p>
         </div>
       </div>
       <button type="button" class="btn btn-ghost flip-btn" data-flip-btn aria-pressed="false" hidden>Flip the card</button>
@@ -220,6 +235,7 @@ const isTodo = (s: string) => s.startsWith('[TODO');
   }
   .face p { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
   .face-label { font-size: 11px; color: var(--muted); }
+  .face p.meta { font-family: var(--font-body); font-size: 14px; font-weight: 400; color: var(--ink-2); }
   .back { margin-top: 10px; background: var(--ivory-2); }
   :global(.js-flip) .flip-card { display: grid; }
   :global(.js-flip) .face { grid-area: 1 / 1; backface-visibility: hidden; margin: 0; }

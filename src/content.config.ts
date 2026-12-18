@@ -19,7 +19,14 @@ const preview = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('pitch'), label: z.string() }),
   z.object({ kind: z.literal('ticker'), label: z.string(), lines: z.array(z.string()).min(1), done: z.string() }),
   z.object({ kind: z.literal('map'), label: z.string() }),
-  z.object({ kind: z.literal('flipcard'), label: z.string(), front: z.string(), back: z.string() }),
+  z.object({
+    kind: z.literal('flipcard'),
+    label: z.string(),
+    front: z.string(),
+    /** The answer, shown above `back`. `es` lists the Spanish words in it, marked lang="es". */
+    answer: z.object({ text: z.string(), es: z.array(z.string()) }).optional(),
+    back: z.string(),
+  }),
   z.object({ kind: z.literal('clip'), label: z.string() }),
 ]);
 
