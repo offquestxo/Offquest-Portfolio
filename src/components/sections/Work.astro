@@ -116,7 +116,7 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
 
     <div class="panels" id="work-panels" data-dial-panels>
       {projects.map((p, i) => (
-        <article class:list={['panel', { 'panel-off': p.id !== first?.id }]} id={`work/${p.id}`} aria-labelledby={`t-${p.id}`} data-dial-panel={p.id}>
+        <article class:list={['panel', { 'panel-off': p.id !== start.id }]} id={`work/${p.id}`} aria-labelledby={`t-${p.id}`} data-dial-panel={p.id}>
           <div class="panel-text">
             <p class="mono kicker"><span aria-hidden="true">{p.data.bearing}° · </span>{p.data.kicker}</p>
             <h3 id={`t-${p.id}`} lang={lang(p.id)}>{p.data.title}</h3>
