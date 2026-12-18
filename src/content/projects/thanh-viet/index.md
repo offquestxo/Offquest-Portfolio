@@ -1,6 +1,6 @@
 ---
 title: Thanh Việt
-order: 1
+order: 2
 bearing: "000"
 group: work
 lead: true

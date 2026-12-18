@@ -55,7 +55,8 @@
       "bearing": "045°",
       "compass": "NE",
       "name": "Work",
-      "title": "Work"
+      "title": "Work",
+      "defaultProject": "gis"
     },
     {
       "id": "arcade",

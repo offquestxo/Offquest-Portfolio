@@ -13,6 +13,8 @@ const sectionSchema = z.object({
   name: z.string(),
   title: z.string().optional(),
   eyebrow: z.string().optional(),
+  /** Work only: the project the dial starts on, and falls back to for #work. Checked against real ids in Work.astro. */
+  defaultProject: z.string().optional(),
 });
 
 const siteSchema = z.object({

@@ -21,3 +21,6 @@ M1 shipped the approved section layout. Jason asked for a redesign milestone bet
 - Arcade cards now use `id="arcade/<slug>"`; `work/<slug>` belongs to the dial panels, so `/work/<slug>` and `#work/<slug>` land on the dial.
 - Until the details layer lands, the homepage panels don't show summary, facts or the hard part; `/work/<slug>` pages still do.
 - The facade test now allows the two Cloudflare Web Analytics hosts, which load on production by design (decision 008); any other third-party host still fails it.
+
+## Default project (2026-12-18)
+The dial opens on Georgia Data Explorer, not Thanh Việt. `site.json` → Work section → `defaultProject: "gis"`, checked against real project ids at build time (a wrong id fails the build). It sets the server-rendered needle and the dial's starting selection, and it's the fallback for `#work` and for an unknown `#work/<slug>`. Georgia is also first in `order` (Jason's call, 2026-12-18), so it is 1 / 6 on the phone deck and first in the Tab and arrow-key order, followed by Thanh Việt. Bearings are unchanged (Thanh Việt keeps 000°), so arrow keys start at 060° and no longer follow the compass strictly clockwise: 060 → 000 → 120 → 180 → 240 → 300. Without JavaScript nothing is selected, as before (every panel is listed).

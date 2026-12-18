@@ -15,18 +15,22 @@ async function nextProject(page: Page, isMobile: boolean, slug: string) {
 }
 
 async function earn(page: Page, isMobile: boolean, n: number) {
-  const order = ['gis', 'wyrd', 'interphq', 'touch-grass', 'goodcompany'];
-  for (const [i, slug] of order.slice(0, n).entries()) {
+  // The dial opens on Georgia (slide 1), which isn't a visit yet; step forward one slide at a
+  // time, so a deck swipe never passes an unvisited slide.
+  const dial = ['gis', 'thanh-viet', 'wyrd', 'interphq', 'touch-grass', 'goodcompany'];
+  const order = dial.slice(1);
+  for (const slug of order.slice(0, n)) {
     await nextProject(page, isMobile, slug);
     // On the phone deck, wait for the slide to land, as a visitor would, before the next tap.
     // The counter changes on tap; the smooth scroll takes longer, so wait for the scroll itself.
     if (isMobile) {
-      await expect(page.locator('[data-deck-count]')).toHaveText(`${i + 2} / 6`);
+      const k = dial.indexOf(slug);
+      await expect(page.locator('[data-deck-count]')).toHaveText(`${k + 1} / 6`);
       await page.waitForFunction((k) => {
         const track = document.querySelector<HTMLElement>('[data-dial-panels]');
         const panel = document.querySelectorAll<HTMLElement>('[data-dial-panel]')[k];
         return !!track && !!panel && Math.abs(track.scrollLeft - panel.offsetLeft) < 2;
-      }, i + 1);
+      }, k);
     }
   }
   await expect(page.locator('[data-coin-count]')).toHaveText(String(n));
