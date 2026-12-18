@@ -330,17 +330,30 @@ test.describe('M2 acceptance: no layout shift while scripts take over', () => {
         const ctx = await browser.newContext(info.project.use as BrowserContextOptions);
         const page = await ctx.newPage();
         await page.addInitScript(() => {
-          const w = window as unknown as { __cls: number };
+          type Shift = { value: number; hadRecentInput: boolean; startTime: number; sources: { node?: Node | null; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }[] };
+          const w = window as unknown as { __cls: number; __src: string[] };
           w.__cls = 0;
+          w.__src = [];
           new PerformanceObserver((list) => {
-            for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
-              if (!e.hadRecentInput) w.__cls += e.value;
+            for (const e of list.getEntries() as unknown as Shift[]) {
+              if (e.hadRecentInput) continue;
+              w.__cls += e.value;
+              // Say what moved, so a failure on another machine (CI) explains itself.
+              for (const s of e.sources) {
+                const n = s.node as HTMLElement | null | undefined;
+                const r = (q: DOMRectReadOnly) => [q.x, q.y, q.width, q.height].map(Math.round).join(',');
+                w.__src.push(`${Math.round(e.startTime)}ms ${n?.nodeName ?? '?'}.${n?.className ?? ''} "${(n?.textContent ?? '').trim().slice(0, 24)}" ${r(s.previousRect)} -> ${r(s.currentRect)}`);
+              }
             }
           }).observe({ type: 'layout-shift', buffered: true });
         });
         await page.goto(path);
         await page.waitForTimeout(1200);
-        expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls), `load ${i + 1}`).toBe(0);
+        const got = await page.evaluate(() => {
+          const w = window as unknown as { __cls: number; __src: string[] };
+          return { cls: w.__cls, src: w.__src };
+        });
+        expect(got.cls, `load ${i + 1}: ${got.src.join(' | ')}`).toBe(0);
         await ctx.close();
       }
     });
