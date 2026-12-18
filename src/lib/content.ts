@@ -40,8 +40,15 @@ const siteSchema = z.object({
 });
 
 const workshopSchema = z.object({
-  intro: z.string(),
-  method: z.string(),
+  howIBuild: z.object({
+    title: z.string(),
+    line: z.string(),
+    steps: z
+      .array(z.object({ id: z.string(), name: z.string(), text: z.string(), badges: z.array(z.string()) }))
+      .length(4),
+    /** The approved total; the page shows the sum of every project's `tests`, and the build fails if they differ. */
+    total: z.object({ expected: z.number().int(), label: z.string() }),
+  }),
   evidence: z.array(
     z.object({ id: z.string(), file: z.string(), value: z.string(), label: z.string(), dark: z.boolean() }),
   ),

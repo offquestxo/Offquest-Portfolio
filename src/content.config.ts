@@ -41,6 +41,8 @@ const projects = defineCollection({
     underTheHood: z.string().optional(),
     poster: z.object({ value: z.string(), label: z.string() }),
     facts: z.array(z.object({ value: z.string(), label: z.string() })),
+    /** Automated test counts; summed for the Workshop's How I build total. */
+    tests: z.array(z.object({ count: z.number().int().nonnegative(), label: z.string() })).min(1),
     hardPart: z.object({ text: z.string(), value: z.string() }).optional(),
     link: z.object({ href: z.url(), label: z.string(), note: z.string().optional() }).optional(),
     linkNote: z.string().optional(),

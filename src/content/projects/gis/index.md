@@ -16,6 +16,12 @@ preview:
 poster:
   value: "1,518"
   label: indicators on one map
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 7
+    label: pytest
+  - count: 18
+    label: Vitest
 facts:
   - value: "1,518"
     label: indicators

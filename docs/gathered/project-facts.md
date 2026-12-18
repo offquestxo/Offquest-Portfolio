@@ -98,7 +98,12 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - How I build: Study → Design → Direct → Verify.
   - Study: "College and technical coding courses since 2020, still ongoing." Certificates: NVIDIA DLI (RAG) and AWS Cloud Practitioner Essentials. No course names.
   - Line: "I learned the fundamentals, studied how good systems are built, and now I design them and direct AI agents, which write most of the code. The specs, decisions and tests are mine."
-- Previews: Thanh Việt pitch curve is illustrative, labelled "Illustration". Georgia mini map uses a few real county values read from the georgia-data-explorer repo (read-only). InterpHQ flip card waits for the learner's sign-off.
+  - Step copy (drafted 2026-12-17 from the approved Wayfinder answers on how he uses AI; awaiting Jason's OK):
+    - Design: "Spec first: a product doc and a CLAUDE.md with acceptance checks. The architecture calls are mine."
+    - Direct: "AI coding agents write most of the code, in tagged milestones. I review each one against its checks."
+    - Verify: "Tests, evals and load tests." plus the 970 total and the per-project split.
+  - The total is the sum of each project's `tests` counts in src/content/projects; workshop.json holds the approved 970 and the build fails if they differ.
+- Previews: Thanh Việt pitch curve is illustrative, labelled "Illustration". Georgia mini map uses real county values from the U.S. Census Bureau (details below). InterpHQ flip card waits for the learner's sign-off.
   - Georgia preview data (built 2026-12-17): 159 counties; median household income $28,380–$143,784; households with broadband 63.2%–97.7%; U.S. Census Bureau ACS 2020–2024 5-year estimates (tables B19013 and B28002, pulled from the Census Bureau's 2024 summary files, 2026-12-17; identical to the explorer repo's values); county outlines from Census TIGERweb Generalized_ACS2024 (500K). Built by scripts/build-georgia-preview.py. File: src/content/previews/georgia-counties.json.
   - Wyrd ticker lines describe the flow (chat → plan card → owner approves → job runner → dossier with an excerpt check per claim → second opinion) and end on the real "41/41 verified".
 - Arcade: INSERT COIN on GoodCompany&Ette plays its clip with "Launches spring 2027" until the M5 demo.

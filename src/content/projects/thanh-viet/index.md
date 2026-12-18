@@ -17,6 +17,10 @@ preview:
 poster:
   value: 33% → 94%
   label: native pass rate
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 63
+    label: tone-engine tests in the public repo
 facts:
   - value: 33% → 94%
     label: native pass rate on held-out speakers

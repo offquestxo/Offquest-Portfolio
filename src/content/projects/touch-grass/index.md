@@ -17,6 +17,16 @@ underTheHood: The server replays every run to check the score.
 poster:
   value: "1,000"
   label: concurrent players, steady
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 36
+    label: unit
+  - count: 26
+    label: acceptance
+  - count: 17
+    label: hardening
+  - count: 49
+    label: store checks
 facts:
   - value: "1,000"
     label: concurrent, steady · p95 ~330 ms, 0% errors (free tier)

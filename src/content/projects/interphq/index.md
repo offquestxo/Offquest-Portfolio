@@ -18,6 +18,14 @@ preview:
 poster:
   value: "215"
   label: unit tests
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 215
+    label: unit
+  - count: 33
+    label: database
+  - count: 51
+    label: end-to-end
 facts:
   - value: "215"
     label: unit tests

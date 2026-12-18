@@ -23,6 +23,10 @@ preview:
 poster:
   value: 41/41
   label: claims verified
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 212
+    label: tests in the public repo
 facts:
   - value: 41/41
     label: claims verified in a full dossier run

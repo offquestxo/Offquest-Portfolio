@@ -17,6 +17,12 @@ underTheHood: The TV opens a room with a 4-letter code and QR; phones join it. E
 poster:
   value: 2–8
   label: players
+# Automated test counts; the Workshop total is their sum (checked against workshop.json).
+tests:
+  - count: 209
+    label: engine
+  - count: 34
+    label: kart
 facts:
   - value: 2–8
     label: players
