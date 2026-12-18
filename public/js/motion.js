@@ -66,4 +66,70 @@
     }, { passive: true });
     document.addEventListener('pointerleave', () => { near.forEach(reset); near.clear(); }, { passive: true });
   }
+
+  // ---- entrance effects: 14. CRT warm-up, count-ups, the signature ----
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    const onEnter = new Map();
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue;
+        io.unobserve(en.target);
+        const fn = onEnter.get(en.target);
+        if (fn) requestAnimationFrame(fn);
+      }
+    }, { threshold: 0.2 });
+    const when = (el, fn) => { onEnter.set(el, fn); io.observe(el); };
+
+    const arcade = document.querySelector('[data-arcade]');
+    if (arcade) { arcade.classList.add('crt-off'); when(arcade, () => arcade.classList.remove('crt-off')); }
+
+    const sig = document.querySelector('[data-signature]');
+    if (sig) { sig.classList.add('sig-off'); when(sig, () => sig.classList.remove('sig-off')); }
+
+    // Count-ups: every whole number in [data-count] runs up from 0. The final text stays for
+    // screen readers; the running figure is aria-hidden and keeps the final width (no shift).
+    const NUM = /\d[\d,]*/g;
+    const counters = [...document.querySelectorAll('[data-count]')];
+    for (const el of counters) {
+      const final = el.textContent || '';
+      const targets = [...final.matchAll(NUM)].map((m) => Number(m[0].replace(/,/g, '')));
+      if (!targets.length) continue;
+      const width = el.getBoundingClientRect().width;
+      const fmt = (n) => n.toLocaleString('en-US');
+      const shown = document.createElement('span');
+      shown.setAttribute('aria-hidden', 'true');
+      shown.className = 'count-run';
+      shown.style.minWidth = `${width}px`;
+      const said = document.createElement('span');
+      said.className = 'visually-hidden';
+      said.textContent = final;
+      const frameText = (t) => { let i = 0; return final.replace(NUM, () => fmt(Math.round(targets[i++] * t))); };
+      shown.textContent = frameText(0);
+      el.replaceChildren(shown, said);
+      when(el, () => {
+        const t0 = performance.now(), dur = 1200;
+        const tick = (now) => {
+          const p = Math.min(1, (now - t0) / dur);
+          shown.textContent = frameText(1 - Math.pow(1 - p, 3));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+  }
+
+  // ---- 404: the needle spins, then points at the way home ----
+  const lost = document.querySelector('[data-wf-lost]');
+  const homeLink = document.querySelector('[data-wf-home]');
+  const wf = window.oqWayfinder;
+  if (lost && homeLink && wf) {
+    const anim = lost.querySelector('.wf-anim');
+    const point = () => { wf.set(lost, 'idle'); wf.lookAt(lost, homeLink); };
+    if (reduced.matches || !anim) point();
+    else {
+      wf.set(lost, 'exploring'); // a state without the idle drift, so the spin can play
+      anim.classList.add('lost-spin');
+      anim.addEventListener('animationend', () => { anim.classList.remove('lost-spin'); point(); }, { once: true });
+    }
+  }
 })();

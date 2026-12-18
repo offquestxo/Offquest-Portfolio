@@ -31,7 +31,7 @@ const iframeTitle = hasTodo(v.short.title) ? 'YouTube Short' : `YouTube Short: $
     {workshop.evidence.map((e) => (
       <li class:list={['proof', { dark: e.dark }]}>
         <span class="file">{e.file}</span>
-        <span class="value">{e.value}</span>
+        <span class="value" data-count>{e.value}</span>
         <span class="label">{e.label}</span>
       </li>
     ))}

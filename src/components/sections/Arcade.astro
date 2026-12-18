@@ -89,13 +89,35 @@ const games = projects.filter((p) => p.data.group === 'arcade');
 <style>
   .arcade {
     position: relative;
+    isolation: isolate;
     background-color: var(--ink);
-    background-image:
-      radial-gradient(ellipse at 50% 40%, rgb(224 116 58 / 0.10), transparent 60%),
-      linear-gradient(rgb(245 241 232 / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(245 241 232 / 0.05) 1px, transparent 1px);
-    background-size: auto, 32px 32px, 32px 32px;
     color: var(--ivory);
+  }
+  /* Textures: the grid (which warms up from the centre, interaction 14), then CRT glow and
+     scanlines on top. */
+  .arcade::before,
+  .arcade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .arcade::before {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--ivory) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--ivory) 5%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+    clip-path: circle(80% at 50% 45%);
+  }
+  .arcade::after {
+    background-image:
+      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--orange-night) 10%, transparent), transparent 60%),
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--card) 2.5%, transparent) 0 1px, transparent 1px 3px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.crt-off).arcade::before { clip-path: circle(0% at 50% 45%); }
+    .arcade::before { transition: clip-path 1.4s var(--ease-out); }
   }
   .inner { padding-block: 96px; }
   .section-head { margin-bottom: 12px; }

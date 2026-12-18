@@ -170,3 +170,5 @@ a:hover { color: var(--orange-hover); }
   }
 }
 .chip .mini-needle { color: var(--orange); margin-left: -4px; margin-right: 6px; }
+/* count-ups (/js/motion.js): the running figure keeps the final width */
+.count-run { display: inline-block; font-variant-numeric: tabular-nums; }

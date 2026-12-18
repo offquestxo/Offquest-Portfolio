@@ -27,10 +27,10 @@ const fmt = (n: number) => n.toLocaleString('en-US');
         )}
         {s.id === 'verify' && (
           <div class="total">
-            <p class="total-num"><span class="n" data-test-total>{fmt(total)}</span> <span class="total-label">{h.total.label}</span></p>
+            <p class="total-num"><span class="n" data-test-total data-count>{fmt(total)}</span> <span class="total-label">{h.total.label}</span></p>
             <ul class="split">
               {byProject.map((p) => (
-                <li><span class="p" lang={p.id === 'thanh-viet' ? 'vi' : undefined}>{p.title}</span> <span class="c">{p.counts.join(' + ')}</span></li>
+                <li><span class="p" lang={p.id === 'thanh-viet' ? 'vi' : undefined}>{p.title}</span> <span class="c" data-count>{p.counts.join(' + ')}</span></li>
               ))}
             </ul>
           </div>

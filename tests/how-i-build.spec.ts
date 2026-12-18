@@ -24,7 +24,11 @@ test('the four steps render in order, with the total summed from content', async
   await expect(hib.getByRole('heading', { level: 4 })).toHaveText(workshop.howIBuild.steps.map((s) => s.name));
   const total = contentTotal();
   expect(total).toBe(workshop.howIBuild.total.expected);
-  await expect(hib.locator('[data-test-total]')).toHaveText(total.toLocaleString('en-US'));
+  // Screen readers get the final figure at once; the visible one counts up when scrolled into view.
+  const shown = total.toLocaleString('en-US');
+  await expect(hib.locator('[data-test-total] .visually-hidden')).toHaveText(shown);
+  await hib.locator('[data-test-total]').scrollIntoViewIfNeeded();
+  await expect(hib.locator('[data-test-total] .count-run')).toHaveText(shown);
   await expect(hib.locator('.split li')).toHaveCount(slugs.length);
 });
 

@@ -219,3 +219,52 @@ test.describe('buttons', () => {
     await page.close();
   });
 });
+
+test.describe('section entrances', () => {
+  test('Workshop numbers count up to the real figures without moving anything', async ({ page }) => {
+    await page.goto('/');
+    const total = page.locator('[data-test-total]');
+    const before = await total.evaluate((e) => e.getBoundingClientRect().width);
+    await expect(total.locator('.count-run')).toHaveText('0');
+    await total.scrollIntoViewIfNeeded();
+    await expect(total.locator('.count-run')).toHaveText('970');
+    expect(await total.evaluate((e) => e.getBoundingClientRect().width)).toBe(before);
+    const values = page.locator('.evidence [data-count]');
+    for (const v of await values.all()) {
+      await v.scrollIntoViewIfNeeded();
+      await expect(v.locator('.count-run')).toHaveText((await v.locator('.visually-hidden').textContent()) ?? '');
+    }
+  });
+
+  test('the Arcade grid warms up from the centre and the signature writes itself', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-arcade]')).toHaveClass(/crt-off/);
+    await page.locator('#arcade').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-arcade]')).not.toHaveClass(/crt-off/);
+    await expect(page.locator('[data-signature]')).toHaveClass(/sig-off/);
+    await page.locator('[data-signature]').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-signature]')).not.toHaveClass(/sig-off/);
+  });
+
+  test('404: the needle spins, then points home', async ({ page }) => {
+    await page.goto('/nowhere-at-all');
+    const m = page.locator('#lost-wayfinder');
+    await expect(m.locator('.lost-spin')).toHaveCount(1);
+    await expect(m.locator('.lost-spin')).toHaveCount(0, { timeout: 5000 });
+    const aimed = await m.evaluate((e) => (e as HTMLElement).style.getPropertyValue('--wf-aim'));
+    expect(aimed).not.toBe('155deg'); // moved off its lost bearing (200° → aim 155)
+  });
+
+  test('reduced motion: final numbers, full signature, full grid, no spin', async ({ browser }) => {
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    const base = test.info().project.use.baseURL;
+    await page.goto(new URL('/', base).href);
+    await expect(page.locator('.count-run')).toHaveCount(0);
+    await expect(page.locator('[data-test-total]')).toHaveText('970');
+    await expect(page.locator('[data-arcade]')).not.toHaveClass(/crt-off/);
+    await expect(page.locator('[data-signature]')).not.toHaveClass(/sig-off/);
+    await page.goto(new URL('/nowhere-at-all', base).href);
+    await expect(page.locator('#lost-wayfinder .lost-spin')).toHaveCount(0);
+    await page.close();
+  });
+});

@@ -6,10 +6,10 @@ import { site } from '../lib/content';
 
 <Base title={`${site.notFound.title} · ${site.name}`} description={site.notFound.body} path="/404" ogImage="/og/home.png" noindex>
   <section class="wrap lost" aria-labelledby="lost-title">
-    <WayfinderMark size={200} angle={200} />
+    <WayfinderMark size={200} angle={200} live id="lost-wayfinder" data-wf-lost />
     <h1 id="lost-title">{site.notFound.title}</h1>
     <p>{site.notFound.body}</p>
-    <a class="btn btn-dark" href="/">{site.notFound.back}</a>
+    <a class="btn btn-dark" href="/" data-wf-home>{site.notFound.back}</a>
   </section>
 </Base>
 
@@ -26,4 +26,14 @@ import { site } from '../lib/content';
   }
   h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.03em; }
   p { color: var(--ink-2); }
+  /* "The Wayfinder wandered off": the needle spins for 3 s, then finds the way home. */
+  @media (prefers-reduced-motion: no-preference) {
+    .lost :global(.lost-spin) { animation: wf-lost 3s cubic-bezier(.4, 0, .3, 1) both; }
+  }
+  @keyframes wf-lost {
+    0% { transform: rotate(0); }
+    40% { transform: rotate(-500deg); }
+    70% { transform: rotate(-290deg); }
+    100% { transform: rotate(-360deg); }
+  }
 </style>
