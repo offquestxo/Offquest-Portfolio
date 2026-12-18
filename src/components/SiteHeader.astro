@@ -1,9 +1,9 @@
 ---
 import WayfinderMark from './WayfinderMark.astro';
-import { site } from '../lib/content';
+import { site, section } from '../lib/content';
 
 const nav = site.sections.filter((s) => s.id !== 'top');
-const first = site.sections[0];
+const first = section('top');
 // Bearing odometer (interaction 13): /js/motion.js rolls the digits to the section in view.
 const odo = site.sections.map((s) => ({ id: s.id, bearing: s.bearing.replace('°', ''), compass: s.compass, name: s.name }));
 ---
