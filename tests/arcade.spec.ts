@@ -19,7 +19,15 @@ async function earn(page: Page, isMobile: boolean, n: number) {
   for (const [i, slug] of order.slice(0, n).entries()) {
     await nextProject(page, isMobile, slug);
     // On the phone deck, wait for the slide to land, as a visitor would, before the next tap.
-    if (isMobile) await expect(page.locator('[data-deck-count]')).toHaveText(`${i + 2} / 6`);
+    // The counter changes on tap; the smooth scroll takes longer, so wait for the scroll itself.
+    if (isMobile) {
+      await expect(page.locator('[data-deck-count]')).toHaveText(`${i + 2} / 6`);
+      await page.waitForFunction((k) => {
+        const track = document.querySelector<HTMLElement>('[data-dial-panels]');
+        const panel = document.querySelectorAll<HTMLElement>('[data-dial-panel]')[k];
+        return !!track && !!panel && Math.abs(track.scrollLeft - panel.offsetLeft) < 2;
+      }, i + 1);
+    }
   }
   await expect(page.locator('[data-coin-count]')).toHaveText(String(n));
 }

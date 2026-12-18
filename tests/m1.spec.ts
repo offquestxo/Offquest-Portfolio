@@ -150,3 +150,19 @@ test('analytics beacon is configured for the production host only', async ({ pag
   expect(html).toContain(site.analytics.token);
   expect(html).toContain(`"${site.analytics.host}"`);
 });
+
+test('on the production host the beacon loads with SPA tracking off, so dial moves send nothing', async ({ page, baseURL }) => {
+  // Serve this build under the production hostname so analytics.js takes its production path,
+  // and stub the beacon itself: nothing leaves the machine.
+  const local = baseURL ?? 'http://127.0.0.1:8787';
+  await page.route(`https://${site.analytics.host}/**`, async (route) => {
+    const u = new URL(route.request().url());
+    route.fulfill({ response: await route.fetch({ url: new URL(u.pathname + u.search, local).href }) });
+  });
+  await page.route('https://static.cloudflareinsights.com/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }),
+  );
+  await page.goto(`https://${site.analytics.host}/`);
+  const cfg = await page.locator('script[data-cf-beacon]').getAttribute('data-cf-beacon');
+  expect(JSON.parse(cfg ?? '{}')).toEqual({ token: site.analytics.token, spa: false });
+});
