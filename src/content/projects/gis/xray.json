@@ -1,0 +1,39 @@
+{
+  "heading": "QUERY PATH · QUESTION → MAP · CLICK A PART",
+  "flow": "search → catalog check → map",
+  "defaultPart": "search",
+  "parts": [
+    {
+      "id": "map",
+      "tech": "BROWSER · CUSTOM SVG",
+      "title": "Map & charts",
+      "metric": "1,518 indicators · 23 levels",
+      "desc": "Linked map, table, scatterplot and histograms, drawn with custom SVG charts.",
+      "why": "[TODO: why, from Jason]"
+    },
+    {
+      "id": "data",
+      "tech": "CLOUDFLARE PAGES · PMTILES + PARQUET",
+      "title": "Data files",
+      "metric": "$0/month",
+      "desc": "Data is served as PMTiles and Parquet files, loaded on demand.",
+      "why": "No server behind it: static files on Cloudflare Pages."
+    },
+    {
+      "id": "search",
+      "tech": "WORKERS AI · LLAMA 3.3 70B",
+      "title": "AI search",
+      "metric": "3.1 8B fallback",
+      "desc": "Plain-language search on Workers AI, Llama 3.3 70B with a Llama 3.1 8B fallback.",
+      "why": "Model tool calls are validated against the catalog before the UI runs them, so a made-up indicator never reaches the map."
+    },
+    {
+      "id": "checks",
+      "tech": "PYTEST · VITEST · AXE",
+      "title": "Checks",
+      "metric": "0 axe violations on 18 screens",
+      "desc": "7 pytest and 18 Vitest tests on main; axe on 18 screens.",
+      "why": "[TODO: why, from Jason]"
+    }
+  ]
+}

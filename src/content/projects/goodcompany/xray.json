@@ -1,0 +1,39 @@
+{
+  "heading": "ROOM PATH · PHONES → TV · CLICK A PART",
+  "flow": "phones → room → TV",
+  "defaultPart": "engine",
+  "parts": [
+    {
+      "id": "screens",
+      "tech": "REACT 19 · VANILLA JS · VITE",
+      "title": "TV & phone screens",
+      "metric": "2–8 players",
+      "desc": "One TV shows the game; phones join as controllers with a 4-letter code or QR.",
+      "why": "[TODO: why, from Jason]"
+    },
+    {
+      "id": "rooms",
+      "tech": "CLOUDFLARE WORKERS · DURABLE OBJECTS",
+      "title": "Rooms",
+      "metric": "one Durable Object per room",
+      "desc": "Each room is one Durable Object. When it closes it deletes itself and all its storage.",
+      "why": "Privacy by design."
+    },
+    {
+      "id": "engine",
+      "tech": "TYPESCRIPT · PURE REDUCE()",
+      "title": "Game engine",
+      "metric": "209 engine tests",
+      "desc": "Every game runs through one pure, deterministic reduce().",
+      "why": "So every game is unit-testable and replayable without a server."
+    },
+    {
+      "id": "kart",
+      "tech": "THREE.JS",
+      "title": "PartyKart",
+      "metric": "34 kart tests",
+      "desc": "PartyKart, one of 13 game modes, built with Three.js.",
+      "why": "[TODO: why, from Jason]"
+    }
+  ]
+}

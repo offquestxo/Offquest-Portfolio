@@ -25,7 +25,8 @@
   const slugAt = (i) => tabs[i].dataset.dialTab;
   const indexOf = (slug) => tabs.findIndex((t) => t.dataset.dialTab === slug);
   const hashSlug = () => {
-    const m = /^#work\/([\w-]+)$/.exec(decodeURIComponent(location.hash));
+    // #work/<slug>, plus the X-Ray's #work/<slug>/xray[/<part>] (M3, public/js/xray.js)
+    const m = /^#work\/([\w-]+)(?:\/xray(?:\/[\w-]+)?)?$/.exec(decodeURIComponent(location.hash));
     return m ? m[1] : null;
   };
   // Start on the default project (site.json); #work, or #work/<unknown>, falls back to it too.
@@ -40,15 +41,16 @@
   }
 
   function setHash(i) {
-    const h = `#work/${slugAt(i)}`;
-    if (location.hash !== h) history.replaceState(null, '', h);
+    // Already on this project (perhaps with its X-Ray open): leave the address alone.
+    if (hashSlug() === slugAt(i)) return;
+    history.replaceState(null, '', `#work/${slugAt(i)}`);
   }
 
   function select(i, { focus = false, updateHash = true, scroll = true, animate = true } = {}) {
     const prevIndex = current;
     current = (i + n) % n;
-    // Leaving a project closes its deeper layer, so the next one starts at the same height.
-    if (prevIndex !== current) panels[prevIndex].querySelector('[data-dial-details]')?.removeAttribute('open');
+    // Leaving a project closes its X-Ray (public/js/xray.js listens), so the next starts at the same height.
+    if (prevIndex !== current) panels[prevIndex].dispatchEvent(new CustomEvent('oq:panel-leave'));
     aim(current);
     if (mode === 'tabs') {
       tabs.forEach((t, k) => {

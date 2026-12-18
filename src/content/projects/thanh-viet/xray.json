@@ -3,13 +3,37 @@
   "flow": "audio → pitch contour → score",
   "defaultPart": "score",
   "parts": [
-    { "id": "tracker", "tech": "BROWSER · WEB AUDIO", "title": "Pitch tracker", "metric": "~40 reads/sec", "desc": "Reads the microphone about 40 times a second and draws the needle as you speak.", "why": "It runs in the browser, so the needle never waits on the network." },
-    { "id": "app", "tech": "NEXT.JS · VERCEL", "title": "Lessons & app", "metric": "installable PWA", "desc": "Listen, shadow, tune, write: lessons with mastery gates, streaks and a calm, non-competitive garden.", "why": "An installable web app: no app store, works on any phone." },
-    { "id": "score", "tech": "FASTAPI · MODAL GPU", "title": "Scoring service", "metric": "~0.9 s warm", "desc": "Compares your recording with native pitch contours and checks it with the PhoWhisper speech model.", "why": "Python, because Praat and the speech models live there. The page wakes the GPU early to hide a ~40 s cold start." },
-    { "id": "data", "tech": "SUPABASE · POSTGRES", "title": "Data & auth", "metric": "row-level security", "desc": "Accounts and learner progress, in Postgres with Supabase Auth.", "why": "Each learner can only ever read their own rows; a trigger protects the role column." }
-  ],
-  "hardPart": {
-    "text": "The first scoring rule failed native speakers on two-thirds of words. I rebuilt it around PhoWhisper plus native pitch contours.",
-    "value": "33% → 94%"
-  }
+    {
+      "id": "tracker",
+      "tech": "BROWSER · WEB AUDIO",
+      "title": "Pitch tracker",
+      "metric": "~40 reads/sec",
+      "desc": "Reads the microphone about 40 times a second and draws the needle as you speak.",
+      "why": "It runs in the browser, so the needle never waits on the network."
+    },
+    {
+      "id": "app",
+      "tech": "NEXT.JS · VERCEL",
+      "title": "Lessons & app",
+      "metric": "installable PWA",
+      "desc": "Listen, shadow, tune, write: lessons with mastery gates, streaks and a calm, non-competitive garden.",
+      "why": "An installable web app: no app store, works on any phone."
+    },
+    {
+      "id": "score",
+      "tech": "FASTAPI · MODAL GPU",
+      "title": "Scoring service",
+      "metric": "~0.9 s warm",
+      "desc": "Compares your recording with native pitch contours and checks it with the PhoWhisper speech model.",
+      "why": "Python, because Praat and the speech models live there. The page wakes the GPU early to hide a ~40 s cold start."
+    },
+    {
+      "id": "data",
+      "tech": "SUPABASE · POSTGRES",
+      "title": "Data & auth",
+      "metric": "row-level security",
+      "desc": "Accounts and learner progress, in Postgres with Supabase Auth.",
+      "why": "Each learner can only ever read their own rows; a trigger protects the role column."
+    }
+  ]
 }

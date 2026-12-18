@@ -326,7 +326,8 @@ test.describe('M2 acceptance: no layout shift while scripts take over', () => {
   // The Work dial and the flip card are laid out for JS from first paint (html.js), so the
   // moment their scripts run can't move anything. Fresh contexts each time: the shift only
   // showed when the browser painted before the deferred scripts ran.
-  for (const path of ['/', '/#work/interphq', '/#work/goodcompany']) {
+  // The last one is an X-Ray deep link: the blueprint arrives after load (M3).
+  for (const path of ['/', '/#work/interphq', '/#work/goodcompany', '/#work/wyrd/xray/runner']) {
     test(`${path}: CLS 0 over three fresh loads`, async ({ browser }, info) => {
       for (let i = 0; i < 3; i++) {
         // The project's own device settings (viewport, touch, UA) for each fresh context.

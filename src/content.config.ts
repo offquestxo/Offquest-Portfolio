@@ -73,7 +73,7 @@ const xray = defineCollection({
         why: z.string(),
       }),
     ),
-    hardPart: z.object({ text: z.string(), value: z.string() }),
+    // The hard part lives once, in the project's index.md (hardPart).
   }),
 });
 

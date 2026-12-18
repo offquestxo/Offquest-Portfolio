@@ -1,0 +1,231 @@
+/* X-Ray (M3, decision 015). Global on purpose: the blueprint arrives as a lazy HTML fragment
+   (/xray/<slug>/) with no styles of its own. The blueprint is a night surface in both themes. */
+
+.xray { display: flex; flex-direction: column; gap: 24px; }
+
+.xr-blueprint {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 3vw, 28px);
+  color: var(--on-dark);
+  background-color: var(--night);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--orange-night) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--orange-night) 8%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.xr-blueprint p { margin: 0; }
+
+.xr-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.xr-heading {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--orange-night-text);
+}
+.xr-heading:focus { outline: none; }
+.xr-heading:focus-visible { outline: 2px solid var(--orange-night-text); outline-offset: 4px; border-radius: 4px; }
+.xr-flow { font-size: 12px; color: var(--night-muted); }
+
+/* parts: a wire with a travelling packet behind a row of buttons */
+.xr-parts { position: relative; }
+/* the wire only makes sense with the parts in a row */
+@container (max-width: 719px) { .xr-wire { display: none; } }
+.xr-wire {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 50%;
+  height: 2px;
+  background: var(--night-line-2);
+}
+/* the packet: a wire-wide layer moved by transform (no layout shift), with the dot on its left edge */
+.xr-packet {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.xr-packet::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--orange-night);
+  box-shadow: 0 0 12px var(--orange-night);
+}
+.xr-grid {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+.xr-part {
+  width: 100%;
+  height: 100%;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  text-align: left;
+  font: inherit;
+  color: var(--on-dark);
+  cursor: pointer;
+  border-radius: 14px;
+  border: 1px solid var(--night-line-2);
+  background: var(--night-2);
+}
+.xr-part:hover { border-color: var(--night-muted); }
+.xr-part[aria-pressed='true'] {
+  border-color: var(--orange-night);
+  background: color-mix(in srgb, var(--orange-night) 14%, var(--night-2));
+}
+.xr-part:focus-visible { outline: 2px solid var(--orange-night-text); outline-offset: 2px; }
+.xr-tech { font-size: 11px; letter-spacing: 0.05em; color: var(--night-muted); }
+.xr-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.15; }
+.xr-metric { margin-top: auto; font-size: 12px; color: var(--orange-night-text); }
+
+/* the chosen part */
+.xr-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 24px;
+  border-top: 1px solid var(--night-line);
+  padding-top: 20px;
+}
+.xr-detail[hidden] { display: none; }
+@container (min-width: 640px) {
+  .xr-detail { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+.xr-what { display: flex; flex-direction: column; gap: 6px; color: var(--night-text); }
+.xr-what .xr-tech { color: var(--orange-night-text); font-size: 12px; }
+.xr-detail-title { font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--on-dark); line-height: 1.15; }
+.xr-why {
+  border-radius: var(--radius);
+  border: 1px solid var(--night-line);
+  background: color-mix(in srgb, var(--night-2) 70%, var(--night));
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+.xr-label { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--night-muted); }
+.xray .todo { color: var(--orange-night-text); }
+
+.xr-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+
+.xr-hard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--night-2) 70%, var(--night));
+  padding: 14px 16px;
+}
+.xr-hard .xr-label { color: var(--orange-night-text); }
+.xr-hard-text { flex: 1 1 280px; color: var(--night-text); font-size: 15px; }
+.xr-hard-value { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--on-dark); }
+
+/* story + numbers under the blueprint (page colours) */
+.xr-story { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@container (min-width: 640px) { .xr-story { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+.xr-story-text { display: flex; flex-direction: column; gap: 12px; color: var(--ink-2); }
+.xr-story-text p { margin: 0; }
+.xr-summary { color: var(--ink); font-weight: 500; }
+.xr-numbers .xr-label { color: var(--orange-text); margin: 0 0 10px; }
+.xr-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 20px; margin: 0; }
+.xr-facts div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.xr-facts dd { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+.xr-facts dt { font-size: 14px; color: var(--ink-2); }
+
+/* scan line: sweeps down once as the blueprint is revealed (SPEC 9) */
+.xr-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+.xr-scan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--orange-night-text);
+  box-shadow: 0 0 18px 4px color-mix(in srgb, var(--orange-night) 70%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xray.is-scanning .xr-scan { animation: xr-scan var(--dur-scan) ease-in forwards; }
+  .xray.is-scanning .xr-blueprint > :not(.xr-scan) { animation: xr-reveal var(--dur-scan) ease-in; }
+  /* two trips, 4 s in all: under WCAG 2.2.2's 5 s, so no pause control is needed */
+  .xray-live .xr-packet { animation: xr-packet 2s linear 2; }
+  .xr-part { transition: border-color 0.2s, background-color 0.2s; }
+}
+@keyframes xr-scan {
+  0% { transform: translateY(0); opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+@keyframes xr-reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes xr-packet {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(calc(100% - 10px)); opacity: 0; }
+}
+
+/* deep-link load: hidden (not removed) until the blueprint is in, so nothing visibly moves */
+html.xr-pending #main > #work ~ *,
+html.xr-pending body > main ~ * { visibility: hidden; }
+
+/* ---- the switch and its no-JS link, in the Work panel ---- */
+.xray-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.xray-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+html.js .xray-link { display: none; }
+.xray-switch { display: none; }
+html.js .xray-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.xray-switch:hover { background: var(--ivory); border-color: var(--ink-2); }
+.xray-slot { container-type: inline-size; }
+.xray-slot[hidden] { display: none; }
+.xray-slot[aria-busy='true'] { min-height: 120px; }
+.xray-slot[aria-busy='true']:empty::before {
+  content: 'Scanning…';
+  display: block;
+  padding: 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

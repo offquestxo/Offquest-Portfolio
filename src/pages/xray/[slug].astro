@@ -1,0 +1,19 @@
+---
+// Lazy X-Ray fragments (M3, decision 015): /xray/<slug>/ is the blueprint's markup alone, fetched by
+// public/js/xray.js the first time a visitor opens that project's X-Ray. No layout, no styles, no head:
+// it is never a page of its own (not in the sitemap; the Worker sends it with noindex).
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import XRay from '../../components/XRay.astro';
+import { assertContent, getProjects, type Project } from '../../lib/projects';
+
+export const getStaticPaths = (async () => {
+  await assertContent();
+  const [projects, xrays] = await Promise.all([getProjects(), getCollection('xray')]);
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p, xray: xrays.find((x) => x.id === p.id)! } }));
+}) satisfies GetStaticPaths;
+
+interface Props { project: Project; xray: Awaited<ReturnType<typeof getCollection<'xray'>>>[number] }
+const { project, xray } = Astro.props;
+---
+<XRay project={project} xray={xray} mode="live" />

@@ -110,3 +110,10 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - Arcade: INSERT COIN on GoodCompany&Ette plays its clip with "Launches spring 2027" until the M5 demo.
 - Coffee easter egg: how Jason brews (lattes, French press, cold brew, AeroPress, stovetop espresso, grinding and roasting his own beans). No tip or payment link.
   - Built 2026-12-17 (decision 013): coins come from exploring the page (9 at most), kept in localStorage only. The chess puzzle unlocks at 3 coins, the coffee card at 6. The chess puzzle is a generic mate in one, not a fact about Jason.
+
+---
+
+## M3 additions (Jason, 2026-12-18)
+- X-Ray content for Georgia, Wyrd, GoodCompany&Ette, InterpHQ and touch grass: approved as drafted in `docs/drafts/m3-xray-plan.md`, including the lines marked "inferred" there. It lives in each project's `xray.json`.
+- Still `[TODO]`: the "why" lines marked TODO in those files, and five hard parts (all but Thanh Việt).
+- touch grass gets no store part until the Stripe line is settled.
