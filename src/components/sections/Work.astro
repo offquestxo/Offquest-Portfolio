@@ -37,7 +37,7 @@ const numbers = ticks
     return { d: String(d).padStart(3, '0'), left: 50 + 40 * Math.sin(rad), top: 50 - 40 * Math.cos(rad) };
   });
 const projectBearings = new Set(projects.map((p) => Number(p.data.bearing)));
-// The dial starts on (and falls back to) site.json's defaultProject; dial order is unchanged.
+// The dial starts on (and falls back to) site.json's defaultProject (Georgia, also first in order).
 const start = s.defaultProject ? projects.find((p) => p.id === s.defaultProject) : projects[0];
 if (!start) throw new Error(`site.json work.defaultProject "${s.defaultProject}" is not a project id`);
 const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);

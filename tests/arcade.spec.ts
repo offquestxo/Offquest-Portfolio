@@ -9,18 +9,18 @@ const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const ANALYTICS_HOSTS = ['static.cloudflareinsights.com', 'cloudflareinsights.com'];
 
 /** Move to the next project the way a visitor would on this device. */
-async function nextProject(page: Page, isMobile: boolean, slug: string, back = false) {
-  if (isMobile) await page.getByRole('button', { name: back ? 'Previous' : 'Next', exact: true }).click();
+async function nextProject(page: Page, isMobile: boolean, slug: string) {
+  if (isMobile) await page.getByRole('button', { name: 'Next', exact: true }).click();
   else await page.locator(`[data-dial-tab="${slug}"]`).click();
 }
 
 async function earn(page: Page, isMobile: boolean, n: number) {
-  // The dial opens on Georgia (slide 2), which isn't a visit yet. Step only to neighbouring
-  // slides (back to Thanh Việt, then forward), so a deck swipe never passes an unvisited slide.
-  const dial = ['thanh-viet', 'gis', 'wyrd', 'interphq', 'touch-grass', 'goodcompany'];
-  const order = ['thanh-viet', 'gis', 'wyrd', 'interphq', 'touch-grass'];
-  for (const [i, slug] of order.slice(0, n).entries()) {
-    await nextProject(page, isMobile, slug, i === 0);
+  // The dial opens on Georgia (slide 1), which isn't a visit yet; step forward one slide at a
+  // time, so a deck swipe never passes an unvisited slide.
+  const dial = ['gis', 'thanh-viet', 'wyrd', 'interphq', 'touch-grass', 'goodcompany'];
+  const order = dial.slice(1);
+  for (const slug of order.slice(0, n)) {
+    await nextProject(page, isMobile, slug);
     // On the phone deck, wait for the slide to land, as a visitor would, before the next tap.
     // The counter changes on tap; the smooth scroll takes longer, so wait for the scroll itself.
     if (isMobile) {

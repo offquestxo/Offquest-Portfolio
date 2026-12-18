@@ -1,6 +1,6 @@
 ---
 title: Georgia Data Explorer
-order: 2
+order: 1
 bearing: "060"
 group: work
 kicker: MAPS + AI SEARCH

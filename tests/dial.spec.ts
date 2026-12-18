@@ -28,6 +28,7 @@ test.describe('wide screens: tabs', () => {
 
   test('six tabs, the default project selected, one panel visible', async ({ page }) => {
     expect(home).toBe('gis'); // Georgia leads; Thanh Việt stays on the dial
+    expect(ordered[0]!.s).toBe('gis'); // and is 1 / 6 in the tab and deck order
     await page.goto('/');
     const tabs = page.getByRole('tablist', { name: 'Projects' }).getByRole('tab');
     await expect(tabs).toHaveCount(ordered.length);
