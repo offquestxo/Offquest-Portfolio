@@ -95,7 +95,7 @@ const squares = Array.from({ length: 64 }, (_, i) => ({ f: i % 8, r: Math.floor(
   .bonus[hidden] { display: none; }
   @media (min-width: 900px) { .bonus { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
   .meter { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-  .bonus-title { font-size: 22px; color: var(--ivory); }
+  .bonus-title { font-size: 22px; color: var(--on-dark); }
   .coins { margin: 0; display: flex; align-items: baseline; gap: 8px; }
   .coins-label { font-size: 12px; color: var(--night-muted); }
   .coins-n { font-family: var(--font-mono); font-size: 36px; line-height: 1; color: #f2c46b; font-variant-numeric: tabular-nums; }
@@ -117,7 +117,7 @@ const squares = Array.from({ length: 64 }, (_, i) => ({ f: i % 8, r: Math.floor(
     font-size: 14px;
     cursor: pointer;
   }
-  .ghost:hover { color: var(--ivory); border-color: var(--night-muted); }
+  .ghost:hover { color: var(--on-dark); border-color: var(--night-muted); }
 
   .eggs { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .egg { border-radius: 16px; background: var(--night-2); border: 1px solid var(--night-line); }
@@ -133,7 +133,7 @@ const squares = Array.from({ length: 64 }, (_, i) => ({ f: i % 8, r: Math.floor(
     border: 0;
     border-radius: 16px;
     background: transparent;
-    color: var(--ivory);
+    color: var(--on-dark);
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -149,8 +149,8 @@ const squares = Array.from({ length: 64 }, (_, i) => ({ f: i % 8, r: Math.floor(
   .board .light { fill: #ede7da; }
   .board .dark { fill: #b9a68c; }
   .piece { font-size: 24px; font-family: 'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', 'Noto Sans Symbols 2', serif; }
-  .piece.w { fill: #fff; stroke: var(--ink); stroke-width: 0.8px; paint-order: stroke; }
-  .piece.b { fill: var(--ink); }
+  .piece.w { fill: #fff; stroke: var(--night); stroke-width: 0.8px; paint-order: stroke; }
+  .piece.b { fill: var(--night); }
   .moves { display: flex; flex-wrap: wrap; gap: 8px; }
   .move {
     display: inline-flex;
@@ -161,7 +161,7 @@ const squares = Array.from({ length: 64 }, (_, i) => ({ f: i % 8, r: Math.floor(
     border-radius: 12px;
     border: 1px solid var(--night-line-2);
     background: transparent;
-    color: var(--ivory);
+    color: var(--on-dark);
     font: inherit;
     cursor: pointer;
   }
@@ -172,7 +172,7 @@ const squares = Array.from({ length: 64 }, (_, i) => ({ f: i % 8, r: Math.floor(
   .says { font-size: 12px; color: var(--night-muted); }
   .verdict { margin: 0; min-height: 1.5em; color: var(--night-text); }
   .verdict.right { color: var(--pass-green); }
-  .coffee-head { margin: 0; font-size: 18px; color: var(--ivory); }
+  .coffee-head { margin: 0; font-size: 18px; color: var(--on-dark); }
   .methods { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .methods li { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--night-line-2); color: var(--night-text); font-size: 14px; }
   .beans { margin: 0; color: var(--night-text); }

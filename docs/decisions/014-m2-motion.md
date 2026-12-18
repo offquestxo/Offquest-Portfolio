@@ -18,3 +18,6 @@ SPEC 11 M2: Wayfinder states, finds north, cursor tracking, bearing odometer, in
 - Continuous motion (hero float, rings) has a Pause control, like the pitch illustration and the Arcade attract mode (WCAG 2.2.2). Short one-off motions (under 5 s) need none.
 - Pointer effects use one `requestAnimationFrame` loop and passive listeners, and only write CSS custom properties.
 - No layout shift: everything animates `transform`, `opacity` or `clip-path`.
+
+## Dark theme tokens (built)
+Page tokens (`--ivory`, `--ink`, `--line`, `--orange-text`…) flip under `[data-theme='dark']`. Surfaces that are dark in both themes (the Arcade, the Verify and evidence cards, dark buttons, the video Play button, the skip link) now use semantic tokens, `--surface-dark` / `--surface-line` / `--on-dark`, so they don't turn light. Orange fills behind white text use `--orange-fill-hover` / `--orange-fill-press`, which stay dark enough for AA in both themes. Without JavaScript the page is light and the switch is hidden. axe runs on every route in both themes.

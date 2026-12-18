@@ -37,4 +37,32 @@
 
   /* paper grain dot (ink at 4.5%), from the v4 mockup background */
   --grain: rgb(30 28 26 / 0.045);
+
+  /* Semantic (M2, decision 014): surfaces that stay dark in both themes (Arcade, Verify and
+     evidence cards, dark buttons) and the text on them; orange fills behind white text. */
+  --surface-dark: #1E1C1A;
+  --surface-line: #1E1C1A;
+  --on-dark: #F5F1E8;
+  --orange-fill-hover: #A9441A;
+  --orange-fill-press: #7E3212;
+}
+
+/* Dark theme (M2): page tokens flip; night, accent fills and the semantic dark surfaces don't.
+   Set by /js/theme.js before first paint. Every text/background pair is checked for AA in
+   tests/theme.spec.ts. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ivory: #171513;
+  --ivory-2: #221F1C;
+  --card: #2A2623;
+  --ink: #EDE6D8;
+  --ink-2: #CFC5B4;
+  --muted: #B3A792;
+  --line: #3A342F;
+  --line-2: #4F4840;
+  --orange-text: #F0A77E;
+  --orange-hover: #F7C3A2;
+  --grain: rgb(245 241 232 / 0.03);
+  --surface-dark: #0E0D0C;
+  --surface-line: #3A342F;
 }

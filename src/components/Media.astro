@@ -53,14 +53,14 @@ const { ratio, poster, tone = 'light', badge, clip } = Astro.props;
   }
   .light .poster {
     background-color: var(--ivory-2);
-    background-image: linear-gradient(rgb(30 28 26 / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(30 28 26 / 0.05) 1px, transparent 1px);
+    background-image: linear-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
     color: var(--ink);
   }
   .night .poster {
     background-color: #3a342e;
-    background-image: linear-gradient(rgb(245 241 232 / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(245 241 232 / 0.05) 1px, transparent 1px);
+    background-image: linear-gradient(color-mix(in srgb, var(--on-dark) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--on-dark) 5%, transparent) 1px, transparent 1px);
     color: var(--night-text);
   }
   .value {

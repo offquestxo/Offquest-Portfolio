@@ -78,11 +78,11 @@ a:hover { color: var(--orange-hover); }
   z-index: 100;
   padding: 10px 16px;
   border-radius: var(--radius-sm);
-  background: var(--ink);
-  color: var(--ivory);
+  background: var(--surface-dark);
+  color: var(--on-dark);
   font-weight: 600;
 }
-.skip-link:focus { top: 12px; color: var(--ivory); }
+.skip-link:focus { top: 12px; color: var(--on-dark); }
 
 /* Buttons and button-like links. Touch targets ≥ 44px. */
 .btn {
@@ -102,9 +102,9 @@ a:hover { color: var(--orange-hover); }
     border-color var(--dur-ui) var(--ease-out);
 }
 .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 3px 0 var(--orange-hover); }
-.btn-primary:hover { background: var(--orange-text); color: #fff; }
-.btn-dark { background: var(--ink); color: var(--ivory); }
-.btn-dark:hover { background: var(--ink-2); color: var(--ivory); }
+.btn-primary:hover { background: var(--orange-fill-hover); color: #fff; }
+.btn-dark { background: var(--surface-dark); color: var(--on-dark); border-color: var(--surface-line); }
+.btn-dark:hover { background: var(--night-2); color: var(--on-dark); }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
 .btn-ghost:hover { background: var(--card); color: var(--ink); border-color: var(--ink-2); }
 .btn-light { background: var(--ivory); color: var(--ink); }

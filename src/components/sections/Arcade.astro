@@ -90,8 +90,8 @@ const games = projects.filter((p) => p.data.group === 'arcade');
   .arcade {
     position: relative;
     isolation: isolate;
-    background-color: var(--ink);
-    color: var(--ivory);
+    background-color: var(--surface-dark);
+    color: var(--on-dark);
   }
   /* Textures: the grid (which warms up from the centre, interaction 14), then CRT glow and
      scanlines on top. */
@@ -105,8 +105,8 @@ const games = projects.filter((p) => p.data.group === 'arcade');
   }
   .arcade::before {
     background-image:
-      linear-gradient(color-mix(in srgb, var(--ivory) 5%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--ivory) 5%, transparent) 1px, transparent 1px);
+      linear-gradient(color-mix(in srgb, var(--on-dark) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--on-dark) 5%, transparent) 1px, transparent 1px);
     background-size: 32px 32px;
     clip-path: circle(80% at 50% 45%);
   }
@@ -137,7 +137,7 @@ const games = projects.filter((p) => p.data.group === 'arcade');
     font-weight: 600;
     cursor: pointer;
   }
-  .pause:hover { border-color: var(--night-muted); color: var(--ivory); }
+  .pause:hover { border-color: var(--night-muted); color: var(--on-dark); }
   .pause[hidden] { display: none; }
   .games { display: flex; flex-wrap: wrap; gap: 28px; }
   .game {
@@ -240,7 +240,7 @@ const games = projects.filter((p) => p.data.group === 'arcade');
   }
   .now-playing[hidden] { display: none; }
   .np-label { font-size: 12px; letter-spacing: 0.16em; color: var(--orange-night-text); }
-  .np-status { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 4cqi, 32px); color: var(--ivory); }
+  .np-status { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 4cqi, 32px); color: var(--on-dark); }
 
   .deck { display: flex; align-items: center; gap: 12px; padding: 2px 4px 0; }
   .slot {
@@ -268,7 +268,7 @@ const games = projects.filter((p) => p.data.group === 'arcade');
     cursor: pointer;
     box-shadow: 0 3px 0 var(--orange-deep);
   }
-  .coin:hover { background: var(--orange-hover); }
+  .coin:hover { background: var(--orange-fill-press); }
   .coin:active { box-shadow: 0 1px 0 var(--orange-deep); } /* the 2 px sink is global (M2) */
   .coin[hidden] { display: none; }
   /* 6. Coin-slot shine: a glint crosses the coin button on hover or keyboard focus. */
@@ -296,8 +296,8 @@ const games = projects.filter((p) => p.data.group === 'arcade');
   .pill {
     padding: 8px 14px;
     border-radius: 999px;
-    background: var(--ivory);
-    color: var(--ink);
+    background: var(--on-dark);
+    color: var(--night);
     font-weight: 600;
     font-size: 14px;
   }
@@ -318,5 +318,5 @@ const games = projects.filter((p) => p.data.group === 'arcade');
   .hood { color: var(--night-text); font-size: 15px; }
   .hood-label { font-size: 12px; color: var(--orange-night-text); }
   .more { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: var(--orange-night-text); font-weight: 600; }
-  .more:hover { color: var(--ivory); }
+  .more:hover { color: var(--on-dark); }
 </style>

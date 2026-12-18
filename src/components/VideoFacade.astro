@@ -75,8 +75,8 @@ const poster = Object.values(posters)[0]?.default;
     padding: 20px;
     text-align: center;
     background-color: var(--ivory-2);
-    background-image: linear-gradient(rgb(30 28 26 / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(30 28 26 / 0.05) 1px, transparent 1px);
+    background-image: linear-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
     background-size: 24px 24px;
   }
   .yt-play {
@@ -91,13 +91,13 @@ const poster = Object.values(posters)[0]?.default;
     padding: 0 20px;
     border: 0;
     border-radius: 999px;
-    background: var(--ink);
-    color: var(--ivory);
+    background: var(--surface-dark);
+    color: var(--on-dark);
     font: 600 15px/1 var(--font-body);
     white-space: nowrap;
     cursor: pointer;
   }
   .yt-play svg { flex: none; }
-  .yt-play:hover { background: var(--orange-hover); }
+  .yt-play:hover { background: var(--orange-fill-press); }
   .yt-play:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 </style>
