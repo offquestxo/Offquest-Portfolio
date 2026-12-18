@@ -53,7 +53,8 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - Offline-first, with a sync engine. FSRS spaced repetition.
 - Full deck: 2,118 cards. The card count may be shown ("2,118 cards · used daily", Jason, 2026-12-17); the deck's content never is. The term count stays private.
 - Tests: 215 unit, 33 database, 51 end-to-end.
-- Guest demo: original ~25-term sample deck, browser voice only, progress kept in the browser. `[TODO: https://flashcards.offquest-dev.app/?guest=1 once the learner signs off]`
+- Guest demo: original ~25-term sample deck, browser voice only, progress kept in the browser. https://flashcards.offquest-dev.app/?guest=1 (learner signed off 2026-12-18).
+- Flip-card sample term (from that deck, signed off): front "felony"; back "delito grave — not felonía (treachery)".
 - Never name the learner. Never link the private repo.
 
 ## touch grass
@@ -103,7 +104,7 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
     - Direct: "AI coding agents write most of the code, in tagged milestones. I review each one against its checks."
     - Verify: "Tests, evals and load tests." plus the 970 total and the per-project split.
   - The total is the sum of each project's `tests` counts in src/content/projects; workshop.json holds the approved 970 and the build fails if they differ.
-- Previews: Thanh Việt pitch curve is illustrative, labelled "Illustration". Georgia mini map uses real county values from the U.S. Census Bureau (details below). InterpHQ flip card waits for the learner's sign-off.
+- Previews: Thanh Việt pitch curve is illustrative, labelled "Illustration". Georgia mini map uses real county values from the U.S. Census Bureau (details below). InterpHQ flip card shows "felony" from the signed-off sample deck.
   - Georgia preview data (built 2026-12-17): 159 counties; median household income $28,380–$143,784; households with broadband 63.2%–97.7%; U.S. Census Bureau ACS 2020–2024 5-year estimates (tables B19013 and B28002, pulled from the Census Bureau's 2024 summary files, 2026-12-17; identical to the explorer repo's values); county outlines from Census TIGERweb Generalized_ACS2024 (500K). Built by scripts/build-georgia-preview.py. File: src/content/previews/georgia-counties.json.
   - Wyrd ticker lines describe the flow (chat → plan card → owner approves → job runner → dossier with an excerpt check per claim → second opinion) and end on the real "41/41 verified".
 - Arcade: INSERT COIN on GoodCompany&Ette plays its clip with "Launches spring 2027" until the M5 demo.
