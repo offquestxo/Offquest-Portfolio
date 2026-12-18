@@ -1,0 +1,59 @@
+{
+  "attract": "INSERT COIN",
+  "insertCoin": "Insert coin",
+  "eject": "Back to attract mode",
+  "nowPlaying": "NOW LOADING",
+  "pause": { "pause": "Pause attract mode", "play": "Play attract mode" },
+  "bonus": {
+    "title": "Bonus round",
+    "intro": "Earn coins by exploring the site: open projects on the Work dial, look one tap deeper, flip the InterpHQ card, recolor the Georgia map.",
+    "privacy": "Coins live only in this browser (localStorage). Nothing is sent anywhere.",
+    "forget": "Forget my coins",
+    "coinsLabel": "Coins",
+    "sources": [
+      { "id": "project:thanh-viet", "label": "Thanh Việt" },
+      { "id": "project:gis", "label": "Georgia Data Explorer" },
+      { "id": "project:wyrd", "label": "Wyrd Engine" },
+      { "id": "project:interphq", "label": "InterpHQ" },
+      { "id": "project:touch-grass", "label": "touch grass" },
+      { "id": "project:goodcompany", "label": "GoodCompany&Ette" },
+      { "id": "deeper", "label": "a deeper layer" },
+      { "id": "flip", "label": "the InterpHQ card" },
+      { "id": "map", "label": "the Georgia map" }
+    ]
+  },
+  "chess": {
+    "cost": 3,
+    "title": "Chess puzzle",
+    "prompt": "White to move. Mate in one.",
+    "description": "Chess board. White: king g1, rook e1, bishop b2, pawns f2, g2, h2. Black: king g8, rook a7, pawns f7, g7, h7. White to move.",
+    "pieces": [
+      { "square": "g1", "piece": "k", "side": "w" },
+      { "square": "e1", "piece": "r", "side": "w" },
+      { "square": "b2", "piece": "b", "side": "w" },
+      { "square": "f2", "piece": "p", "side": "w" },
+      { "square": "g2", "piece": "p", "side": "w" },
+      { "square": "h2", "piece": "p", "side": "w" },
+      { "square": "g8", "piece": "k", "side": "b" },
+      { "square": "a7", "piece": "r", "side": "b" },
+      { "square": "f7", "piece": "p", "side": "b" },
+      { "square": "g7", "piece": "p", "side": "b" },
+      { "square": "h7", "piece": "p", "side": "b" }
+    ],
+    "options": [
+      { "san": "Bxg7", "says": "bishop takes g7", "mate": false },
+      { "san": "Re7", "says": "rook to e7", "mate": false },
+      { "san": "Re8#", "says": "rook to e8", "mate": true },
+      { "san": "h3", "says": "pawn to h3", "mate": false }
+    ],
+    "right": "Checkmate. The king's own pawns box it in: a back-rank mate.",
+    "wrong": "Not mate. Black has a way out. Try another move."
+  },
+  "coffee": {
+    "cost": 6,
+    "title": "Coffee card",
+    "heading": "How I brew",
+    "methods": ["Lattes", "French press", "Cold brew", "AeroPress", "Stovetop espresso"],
+    "beans": "I grind and roast my own beans."
+  }
+}

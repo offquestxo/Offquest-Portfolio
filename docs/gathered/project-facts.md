@@ -108,3 +108,4 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
   - Wyrd ticker lines describe the flow (chat → plan card → owner approves → job runner → dossier with an excerpt check per claim → second opinion) and end on the real "41/41 verified".
 - Arcade: INSERT COIN on GoodCompany&Ette plays its clip with "Launches spring 2027" until the M5 demo.
 - Coffee easter egg: how Jason brews (lattes, French press, cold brew, AeroPress, stovetop espresso, grinding and roasting his own beans). No tip or payment link.
+  - Built 2026-12-17 (decision 013): coins come from exploring the page (9 at most), kept in localStorage only. The chess puzzle unlocks at 3 coins, the coffee card at 6. The chess puzzle is a generic mate in one, not a fact about Jason.

@@ -70,6 +70,10 @@
       }
     }
     if (updateHash) setHash(current);
+    // A visitor moved to another project: the Arcade's Bonus round counts it as exploring.
+    if (prevIndex !== current) {
+      document.dispatchEvent(new CustomEvent('oq:explore', { detail: { id: `project:${slugAt(current)}` } }));
+    }
   }
 
   // ---- lean: on hover or focus the needle leans a little toward a label; a click commits ----
