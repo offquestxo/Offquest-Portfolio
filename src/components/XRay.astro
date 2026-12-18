@@ -1,0 +1,129 @@
+---
+// The X-Ray (M3, decision 015): a project's blueprint from xray.json, plus its story and numbers.
+// No <style> here on purpose: the same markup is served as a lazy fragment (/xray/<slug>/) and
+// must carry no styles of its own. Styles live in src/styles/xray.css.
+//   mode "live":   part buttons, one detail shown at a time (public/js/xray.js drives it)
+//   mode "static": every part listed with its detail (the no-JS /work/<slug> page)
+import { render, type CollectionEntry } from 'astro:content';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  xray: CollectionEntry<'xray'>;
+  mode: 'live' | 'static';
+  headingLevel?: 'h2' | 'h4';
+}
+const { project, xray, mode, headingLevel = 'h4' } = Astro.props;
+const H = headingLevel;
+const d = project.data;
+const x = xray.data;
+const slug = project.id;
+const { Content } = await render(project);
+const isTodo = (s: string) => s.startsWith('[TODO');
+const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
+const detailId = (part: string) => `xr-${slug}-${part}`;
+const lang = slug === 'thanh-viet' ? 'vi' : undefined;
+// Nothing is clickable in the static X-Ray, so its heading drops the instruction.
+const heading = mode === 'static' ? x.heading.replace(/ · CLICK A PART$/, '') : x.heading;
+---
+
+<div class:list={['xray', `xray-${mode}`]} data-xray={slug} data-default-part={x.defaultPart}>
+  <div class="xr-blueprint">
+    <div class="xr-scan" aria-hidden="true"></div>
+    <div class="xr-head">
+      <H class="xr-heading mono" id={`xr-${slug}-title`} tabindex="-1" data-xray-heading>
+        <span class="visually-hidden">X-Ray of <span lang={lang}>{d.title}</span>: </span>{heading}
+      </H>
+      <span class="xr-flow mono">{x.flow}</span>
+    </div>
+
+    {mode === 'live' ? (
+      <>
+        <div class="xr-parts">
+          <div class="xr-wire" aria-hidden="true"><span class="xr-packet"></span></div>
+          <ul class="xr-grid" role="list">
+            {x.parts.map((p) => (
+              <li>
+                <button
+                  type="button"
+                  class="xr-part"
+                  data-part={p.id}
+                  aria-pressed={p.id === x.defaultPart ? 'true' : 'false'}
+                  aria-controls={detailId(p.id)}
+                >
+                  <span class="xr-tech mono">{p.tech}</span>
+                  <span class="xr-title">{p.title}</span>
+                  <span class="xr-metric mono">{p.metric}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {x.parts.map((p) => (
+          <div class="xr-detail" id={detailId(p.id)} data-part-detail={p.id} hidden={p.id !== x.defaultPart}>
+            <div class="xr-what">
+              <p class="xr-tech mono">{p.tech}</p>
+              <p class="xr-detail-title">{p.title}</p>
+              <p>{p.desc}</p>
+            </div>
+            <div class="xr-why">
+              <p class="xr-label mono">Why it's built this way</p>
+              <p>{isTodo(p.why) ? <span class="todo">{p.why}</span> : p.why}</p>
+            </div>
+          </div>
+        ))}
+      </>
+    ) : (
+      <ul class="xr-list" role="list">
+        {x.parts.map((p) => (
+          <li class="xr-detail" id={detailId(p.id)}>
+            <div class="xr-what">
+              <p class="xr-tech mono">{p.tech} · {p.metric}</p>
+              <p class="xr-detail-title">{p.title}</p>
+              <p>{p.desc}</p>
+            </div>
+            <div class="xr-why">
+              <p class="xr-label mono">Why it's built this way</p>
+              <p>{isTodo(p.why) ? <span class="todo">{p.why}</span> : p.why}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <div class="xr-hard">
+      <p class="xr-label mono">The hard part</p>
+      {d.hardPart ? (
+        <>
+          <p class="xr-hard-text">{d.hardPart.text}</p>
+          <p class="xr-hard-value">{d.hardPart.value}</p>
+        </>
+      ) : (
+        <p class="xr-hard-text"><span class="todo">{HARD_PART_TODO}</span></p>
+      )}
+    </div>
+  </div>
+
+  {mode === 'live' && (
+    <div class="xr-story">
+      <div class="xr-story-text">
+        <p class="xr-summary">{d.summary}</p>
+        {d.underTheHood && <p>{d.underTheHood}</p>}
+        <Content />
+      </div>
+      {d.facts.length > 0 && (
+        <div class="xr-numbers">
+          <p class="xr-label mono">Numbers</p>
+          <dl class="xr-facts">
+            {d.facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </div>
+  )}
+</div>

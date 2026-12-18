@@ -1,0 +1,39 @@
+{
+  "heading": "STUDY PATH · CARD → MEMORY · CLICK A PART",
+  "flow": "review → schedule → sync",
+  "defaultPart": "fsrs",
+  "parts": [
+    {
+      "id": "app",
+      "tech": "NEXT.JS 16",
+      "title": "Flashcards & drills",
+      "metric": "2,118 cards · used daily",
+      "desc": "Flashcards and drills for a court-interpreter oral exam.",
+      "why": "[TODO: why, from Jason]"
+    },
+    {
+      "id": "fsrs",
+      "tech": "FSRS",
+      "title": "Spaced repetition",
+      "metric": "215 unit tests",
+      "desc": "FSRS schedules each card's next review.",
+      "why": "No free flashcard app used proven memory science; FSRS is."
+    },
+    {
+      "id": "offline",
+      "tech": "DEXIE · INDEXEDDB",
+      "title": "Offline store",
+      "metric": "offline-first",
+      "desc": "Reviews are kept in the browser and synced by a sync engine.",
+      "why": "[TODO: why, from Jason]"
+    },
+    {
+      "id": "sync",
+      "tech": "SUPABASE · POSTGRES",
+      "title": "Sync & accounts",
+      "metric": "33 database tests · 51 end-to-end",
+      "desc": "Postgres, Auth, Storage and one Edge Function behind the sync.",
+      "why": "[TODO: why, from Jason]"
+    }
+  ]
+}

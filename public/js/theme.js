@@ -7,6 +7,9 @@
   // Before first paint: lets CSS lay out JS-only controls (theme switch, Wayfinder Pause) from
   // the start, so revealing them later can't shift the page.
   root.classList.add('js');
+  // An X-Ray deep link (#work/<slug>/xray…, M3): its blueprint arrives after first paint, so keep what's
+  // below the Work section invisible until /js/xray.js has put it in (no visible shift, CLS 0).
+  if (/^#work\/[\w-]+\/xray/.test(location.hash)) root.classList.add('xr-pending');
   const system = matchMedia('(prefers-color-scheme: dark)');
   const saved = () => { try { const t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : null; } catch { return null; } };
   const apply = (t) => {

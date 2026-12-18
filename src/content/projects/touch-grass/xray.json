@@ -1,0 +1,31 @@
+{
+  "heading": "RUN PATH · TAP → LEADERBOARD · CLICK A PART",
+  "flow": "inputs → server replay → board",
+  "defaultPart": "replay",
+  "parts": [
+    {
+      "id": "game",
+      "tech": "DETERMINISTIC SIM",
+      "title": "The game",
+      "metric": "60 fps avg on iPhone · 429 KB gzipped",
+      "desc": "One game that builds for TikTok, iOS and itch.",
+      "why": "Same inputs, same run: that's what makes server replay possible."
+    },
+    {
+      "id": "replay",
+      "tech": "SERVER REPLAY",
+      "title": "Score validation",
+      "metric": "1,000 concurrent · p95 ~330 ms",
+      "desc": "The server re-simulates each run's inputs with the same code to validate the score.",
+      "why": "A score only counts if the server can reproduce it."
+    },
+    {
+      "id": "boards",
+      "tech": "CDN · CACHED SNAPSHOT",
+      "title": "Leaderboards",
+      "metric": "no client database reads",
+      "desc": "Boards come from one cached CDN snapshot.",
+      "why": "Clients never read the database, which keeps it on a free tier with nano compute."
+    }
+  ]
+}

@@ -2,5 +2,6 @@
 // Without JS the static page stays (decision 008).
 (() => {
   const home = document.currentScript && document.currentScript.dataset.home;
-  if (home) location.replace(home);
+  // /work/<slug>#xray (the no-JS X-Ray link) lands on the open X-Ray.
+  if (home) location.replace(home + (location.hash === '#xray' ? '/xray' : ''));
 })();

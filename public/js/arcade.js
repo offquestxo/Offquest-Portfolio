@@ -117,13 +117,6 @@
 
   // What counts as exploring. The Work dial announces visitor swaps with an "oq:explore" event.
   document.addEventListener('oq:explore', (e) => earn(e.detail && e.detail.id));
-  document.addEventListener(
-    'toggle',
-    (e) => {
-      if (e.target.matches && e.target.matches('[data-dial-details]') && e.target.open) earn('deeper');
-    },
-    true,
-  );
   document.addEventListener('click', (e) => {
     const t = e.target instanceof Element ? e.target : null;
     if (!t) return;

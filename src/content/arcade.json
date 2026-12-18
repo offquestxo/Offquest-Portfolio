@@ -6,7 +6,7 @@
   "pause": { "pause": "Pause attract mode", "play": "Play attract mode" },
   "bonus": {
     "title": "Bonus round",
-    "intro": "Earn coins by exploring the site: open projects on the Work dial, look one tap deeper, flip the InterpHQ card, recolor the Georgia map.",
+    "intro": "Earn coins by exploring the site: open projects on the Work dial, open an X-Ray, flip the InterpHQ card, recolor the Georgia map.",
     "privacy": "Coins live only in this browser (localStorage). Nothing is sent anywhere.",
     "forget": "Forget my coins",
     "coinsLabel": "Coins",
@@ -17,7 +17,7 @@
       { "id": "project:interphq", "label": "InterpHQ" },
       { "id": "project:touch-grass", "label": "touch grass" },
       { "id": "project:goodcompany", "label": "GoodCompany&Ette" },
-      { "id": "deeper", "label": "a deeper layer" },
+      { "id": "deeper", "label": "an X-Ray" },
       { "id": "flip", "label": "the InterpHQ card" },
       { "id": "map", "label": "the Georgia map" }
     ]

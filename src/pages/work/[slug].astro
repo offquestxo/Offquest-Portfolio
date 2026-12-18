@@ -2,7 +2,9 @@
 // Tiny per-project pages that exist for link previews (SPEC 5). With JavaScript they
 // move straight to the project's card on the homepage; without it they show the card.
 import type { GetStaticPaths } from 'astro';
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import '../../styles/xray.css';
+import XRay from '../../components/XRay.astro';
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
 import Facts from '../../components/Facts.astro';
@@ -12,11 +14,12 @@ import { assertContent, getProjects, type Project } from '../../lib/projects';
 export const getStaticPaths = (async () => {
   await assertContent();
   const projects = await getProjects();
-  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+  const xrays = await getCollection('xray');
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p, xray: xrays.find((x) => x.id === p.id)! } }));
 }) satisfies GetStaticPaths;
 
-interface Props { project: Project }
-const { project } = Astro.props;
+interface Props { project: Project; xray: Awaited<ReturnType<typeof getCollection<'xray'>>>[number] }
+const { project, xray } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const home = `/#work/${project.id}`;
@@ -33,8 +36,10 @@ const isVi = project.id === 'thanh-viet';
     <Media ratio="16 / 9" poster={d.poster} clip={d.clip} />
     <Facts facts={d.facts} />
     {d.underTheHood && <p class="hood"><span class="mono">Under the hood · </span>{d.underTheHood}</p>}
-    {d.hardPart && <p class="hood"><span class="mono">The hard part · </span>{d.hardPart.text}</p>}
     <div class="story"><Content /></div>
+    <section id="xray" class="xray-section" aria-labelledby={`xr-${project.id}-title`}>
+      <XRay project={project} xray={xray} mode="static" headingLevel="h2" />
+    </section>
     <div class="actions">
       {d.link ? (
         <a class="btn btn-primary" href={d.link.href} target="_blank" rel="noopener">{d.link.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -65,4 +70,5 @@ const isVi = project.id === 'thanh-viet';
   .story :global(p) { margin: 0; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .note { font-size: 14px; color: var(--muted); }
+  .xray-section { container-type: inline-size; scroll-margin-top: 80px; }
 </style>

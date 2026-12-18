@@ -1,0 +1,39 @@
+{
+  "heading": "JOB PATH · CHAT → DOSSIER · CLICK A PART",
+  "flow": "chat → plan card → approval → dossier",
+  "defaultPart": "dossiers",
+  "parts": [
+    {
+      "id": "chat",
+      "tech": "NEXT.JS · TYPESCRIPT · SSE",
+      "title": "Chat & plan cards",
+      "metric": "live updates",
+      "desc": "A chat message becomes a plan card; the owner approves it before anything runs.",
+      "why": "The agent asks before it acts."
+    },
+    {
+      "id": "runner",
+      "tech": "PYTHON · FASTAPI",
+      "title": "Job runner",
+      "metric": "75 items scored in 47 s",
+      "desc": "Runs each approved step through a model router and source tools.",
+      "why": "[TODO: why, from Jason]"
+    },
+    {
+      "id": "dossiers",
+      "tech": "PYDANTIC · EXCERPT CHECKS",
+      "title": "Dossiers & fact-checks",
+      "metric": "41/41 claims verified",
+      "desc": "Results land as dossiers, with an excerpt check per claim and a second opinion.",
+      "why": "Every model reply is parsed as JSON with Pydantic, so a malformed answer fails instead of slipping through."
+    },
+    {
+      "id": "storage",
+      "tech": "SQLITE · WAL + FTS5",
+      "title": "Storage & search",
+      "metric": "212 tests (public repo)",
+      "desc": "Jobs, sources and dossiers in SQLite with full-text search.",
+      "why": "[TODO: why, from Jason]"
+    }
+  ]
+}

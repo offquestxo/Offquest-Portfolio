@@ -20,7 +20,13 @@ export async function assertContent(): Promise<void> {
     getCollection('answers'),
   ]);
   const slugs = projects.map((p) => p.id);
+  for (const p of projects) {
+    if (!xrays.some((x) => x.id === p.id)) throw new Error(`${p.id}: missing xray.json (every project has an X-Ray, M3)`);
+  }
   for (const x of xrays) {
+    const ids = x.data.parts.map((p) => p.id);
+    if (new Set(ids).size !== ids.length) throw new Error(`${x.id}/xray.json: part ids must be unique`);
+    if (ids.some((id) => !/^[a-z0-9-]+$/.test(id))) throw new Error(`${x.id}/xray.json: part ids are lowercase, digits and dashes`);
     if (!slugs.includes(x.id)) throw new Error(`xray.json for unknown project "${x.id}"`);
     if (!x.data.parts.some((p) => p.id === x.data.defaultPart))
       throw new Error(`${x.id}/xray.json: defaultPart "${x.data.defaultPart}" is not a part`);
