@@ -37,7 +37,9 @@ const numbers = ticks
     return { d: String(d).padStart(3, '0'), left: 50 + 40 * Math.sin(rad), top: 50 - 40 * Math.cos(rad) };
   });
 const projectBearings = new Set(projects.map((p) => Number(p.data.bearing)));
-const first = projects[0];
+// The dial starts on (and falls back to) site.json's defaultProject; dial order is unchanged.
+const start = s.defaultProject ? projects.find((p) => p.id === s.defaultProject) : projects[0];
+if (!start) throw new Error(`site.json work.defaultProject "${s.defaultProject}" is not a project id`);
 const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
 /** The write-up for the deeper layer (each project's Markdown body). */
 const bodies = await Promise.all(projects.map(async (p) => (await render(p)).Content));
@@ -49,7 +51,8 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
   class="wrap work"
   aria-labelledby="work-title"
   data-work-dial
-  style={first ? `--needle-rot: ${needleRot(first.data.bearing)}deg` : undefined}
+  data-default={start.id}
+  style={`--needle-rot: ${needleRot(start.data.bearing)}deg`}
 >
   <div class="section-head">
     <h2 id="work-title">{s.title}</h2>

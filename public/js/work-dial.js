@@ -18,7 +18,7 @@
   const phone = matchMedia('(max-width: 759px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const n = tabs.length;
-  let current = 0;
+  let current = 0; // set to the default project below, once indexOf exists
   let rot = null; // cumulative needle rotation, so it always takes the short way round
   let mode = null;
 
@@ -28,6 +28,9 @@
     const m = /^#work\/([\w-]+)$/.exec(decodeURIComponent(location.hash));
     return m ? m[1] : null;
   };
+  // Start on the default project (site.json); #work, or #work/<unknown>, falls back to it too.
+  const home = Math.max(0, indexOf(root.dataset.default || ''));
+  current = home;
 
   function aim(i) {
     const target = Number(tabs[i].dataset.bearing) - 135; // screen angle (bearing − 90) − 45° rest

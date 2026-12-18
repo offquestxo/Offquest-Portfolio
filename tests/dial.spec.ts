@@ -15,19 +15,37 @@ const ordered = slugs
   })
   .sort((a, b) => a.order - b.order);
 
+/** The project the dial starts on (site.json work.defaultProject); not necessarily the first in order. */
+const site = JSON.parse(readFileSync('src/content/site.json', 'utf8')) as { sections: { id: string; defaultProject?: string }[] };
+const home = site.sections.find((x) => x.id === 'work')?.defaultProject ?? ordered[0]!.s;
+const homeBearing = ordered.find((o) => o.s === home)!.bearing;
+
 const needleRot = (page: Page) =>
   page.locator('[data-work-dial]').evaluate((el) => getComputedStyle(el).getPropertyValue('--needle-rot').trim());
 
 test.describe('wide screens: tabs', () => {
   test.skip(({ isMobile }) => isMobile, 'tabs mode is for wide screens');
 
-  test('six tabs, first selected, one panel visible', async ({ page }) => {
+  test('six tabs, the default project selected, one panel visible', async ({ page }) => {
+    expect(home).toBe('gis'); // Georgia leads; Thanh Việt stays on the dial
     await page.goto('/');
     const tabs = page.getByRole('tablist', { name: 'Projects' }).getByRole('tab');
     await expect(tabs).toHaveCount(ordered.length);
-    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator(`[data-dial-tab="${home}"]`)).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator(`[data-dial-tab="thanh-viet"]`)).toHaveAttribute('aria-selected', 'false');
     await expect(page.getByRole('tabpanel')).toHaveCount(1);
-    await expect(page.locator(`[id="work/${ordered[0]!.s}"]`)).toBeVisible();
+    await expect(page.locator(`[id="work/${home}"]`)).toBeVisible();
+    expect(await needleRot(page)).toBe(`${Number(homeBearing) - 135}deg`);
+  });
+
+  test('#work and an unknown #work/<slug> fall back to the default project', async ({ page }) => {
+    for (const hash of ['#work', '#work/no-such-project']) {
+      await page.goto(`/?fallback=${hash.length}${hash}`);
+      await expect(page.locator(`[data-dial-tab="${home}"]`)).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator(`[id="work/${home}"]`)).toBeVisible();
+    }
+    await page.goto('/#work/thanh-viet'); // a real deep link still wins
+    await expect(page.locator('[data-dial-tab="thanh-viet"]')).toHaveAttribute('aria-selected', 'true');
   });
 
   test('arrow keys, Home and End move selection, focus, panel, hash and needle', async ({ page }) => {
@@ -90,12 +108,13 @@ test.describe('wide screens: tabs', () => {
   test('hovering a label leans the needle; reduced motion does not', async ({ page }) => {
     await page.goto('/');
     const lean = () => page.locator('[data-work-dial]').evaluate((el) => el.style.getPropertyValue('--needle-lean'));
-    await page.locator(`[data-dial-tab="${ordered[1]!.s}"]`).hover();
+    const others = ordered.filter((o) => o.s !== home); // hovering the selected label leans nothing
+    await page.locator(`[data-dial-tab="${others[0]!.s}"]`).hover();
     expect(parseFloat(await lean())).not.toBe(0);
     await page.mouse.move(0, 0);
     expect(parseFloat(await lean())).toBe(0);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.locator(`[data-dial-tab="${ordered[2]!.s}"]`).hover();
+    await page.locator(`[data-dial-tab="${others[1]!.s}"]`).hover();
     expect(parseFloat((await lean()) || '0')).toBe(0);
   });
 
@@ -197,13 +216,15 @@ test.describe('phones: swipe deck', () => {
     await page.goto('/');
     await expect(page.getByRole('tab')).toHaveCount(0);
     const count = page.locator('[data-deck-count]');
-    await expect(count).toHaveText(`1 / ${ordered.length}`);
+    const h = ordered.findIndex((o) => o.s === home); // the deck opens on the default project
+    const nextUp = ordered[(h + 1) % ordered.length]!;
+    await expect(count).toHaveText(`${h + 1} / ${ordered.length}`);
     await page.getByRole('button', { name: 'Next' }).click();
-    await expect(count).toHaveText(`2 / ${ordered.length}`);
-    await expect(page).toHaveURL(new RegExp(`#work/${ordered[1]!.s}$`));
-    await expect.poll(() => needleRot(page)).toBe(`${Number(ordered[1]!.bearing) - 135}deg`);
+    await expect(count).toHaveText(`${((h + 1) % ordered.length) + 1} / ${ordered.length}`);
+    await expect(page).toHaveURL(new RegExp(`#work/${nextUp.s}$`));
+    await expect.poll(() => needleRot(page)).toBe(`${Number(nextUp.bearing) - 135}deg`);
     await page.getByRole('button', { name: 'Previous' }).click();
-    await expect(count).toHaveText(`1 / ${ordered.length}`);
+    await expect(count).toHaveText(`${h + 1} / ${ordered.length}`);
   });
 
   test('swiping (scrolling the deck) updates the counter', async ({ page }) => {
