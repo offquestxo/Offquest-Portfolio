@@ -26,11 +26,13 @@ const posters = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 const poster = Object.values(posters)[0]?.default;
+// Never ask for widths beyond the source image (no upscaling); dedupe after clamping.
+const widths = poster ? [...new Set([320, 480, 640].map((w) => Math.min(w, poster.width)))] : [];
 ---
 
 <div class="frame" data-yt-frame data-id={id} data-title={iframeTitle}>
   {poster ? (
-    <Image src={poster} alt={posterAlt} widths={[320, 480, 640]} sizes="(max-width: 600px) 80vw, 320px" class="poster" />
+    <Image src={poster} alt={posterAlt} widths={widths} sizes="(max-width: 600px) 80vw, 320px" class="poster" />
   ) : (
     <div class="placeholder">
       <WayfinderMark size={72} />

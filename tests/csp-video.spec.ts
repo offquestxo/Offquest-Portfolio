@@ -88,7 +88,9 @@ test('YouTube facade: nothing from YouTube before the click, only youtube-nocook
   await expect(frame).toHaveCount(1);
   await expect(frame).toHaveAttribute('title', /YouTube Short/);
   await expect(frame).toBeFocused();
-  await page.waitForLoadState('networkidle');
+  // Wait for the embed itself to load (the stub has no subresources). Page-level networkidle can
+  // stall here once the lazy poster has been swapped out, though nothing is in flight.
+  await (await frame.elementHandle())!.contentFrame().then((f) => f!.waitForLoadState('load'));
   expect([...new Set(hosts.filter((h) => !allowed(h)))]).toEqual([YT]);
 });
 
@@ -117,4 +119,15 @@ test('without JavaScript the play button stays hidden and the YouTube link works
     workshop.video.short.url,
   );
   await ctx.close();
+});
+
+test('the Short shows its self-hosted poster with alt text, not the placeholder', async ({ page }) => {
+  await page.goto('/#workshop');
+  const frame = page.locator('[data-yt-frame]');
+  const img = frame.locator('img');
+  await expect(img).toHaveAttribute('alt', workshop.video.posterAlt);
+  expect(await img.getAttribute('src')).toMatch(/^\/_astro\//); // self-hosted, through astro:assets
+  await img.scrollIntoViewIfNeeded();
+  expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  await expect(frame.getByText('[TODO: poster image]')).toHaveCount(0);
 });
