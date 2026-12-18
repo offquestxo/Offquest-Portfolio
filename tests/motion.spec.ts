@@ -1,6 +1,6 @@
 // M2 motion (decision 014): Wayfinder states, finds north, cursor tracking, greeting,
 // Pause control, reduced motion.
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page, type BrowserContextOptions } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import site from '../src/content/site.json' with { type: 'json' };
 import { settle } from './helpers';
@@ -316,5 +316,44 @@ test.describe('M2 acceptance: performance', () => {
     console.log(`pointer tracking: ${frames.length} frames, p95 ${p95.toFixed(1)} ms, long tasks ${long}`);
     expect(long).toBe(0);
     expect(p95).toBeLessThanOrEqual(1000 / 60 + 1.5);
+  });
+});
+
+test.describe('M2 acceptance: no layout shift while scripts take over', () => {
+  // The Work dial and the flip card are laid out for JS from first paint (html.js), so the
+  // moment their scripts run can't move anything. Fresh contexts each time: the shift only
+  // showed when the browser painted before the deferred scripts ran.
+  for (const path of ['/', '/#work/interphq', '/#work/goodcompany']) {
+    test(`${path}: CLS 0 over three fresh loads`, async ({ browser }, info) => {
+      for (let i = 0; i < 3; i++) {
+        // The project's own device settings (viewport, touch, UA) for each fresh context.
+        const ctx = await browser.newContext(info.project.use as BrowserContextOptions);
+        const page = await ctx.newPage();
+        await page.addInitScript(() => {
+          const w = window as unknown as { __cls: number };
+          w.__cls = 0;
+          new PerformanceObserver((list) => {
+            for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
+              if (!e.hadRecentInput) w.__cls += e.value;
+            }
+          }).observe({ type: 'layout-shift', buffered: true });
+        });
+        await page.goto(path);
+        await page.waitForTimeout(1200);
+        expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls), `load ${i + 1}`).toBe(0);
+        await ctx.close();
+      }
+    });
+  }
+
+  test('without JavaScript the flip card lists both faces and has no Flip button', async ({ browser }, info) => {
+    const ctx = await browser.newContext({ ...(info.project.use as BrowserContextOptions), javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const card = page.locator('[id="work/interphq"] [data-flip]');
+    await expect(card.locator('[data-face="front"]')).toBeVisible();
+    await expect(card.locator('[data-face="back"]')).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Flip the card' })).toBeHidden();
+    await ctx.close();
   });
 });
