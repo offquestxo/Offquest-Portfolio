@@ -1,5 +1,6 @@
 ---
 import WayfinderMark from '../WayfinderMark.astro';
+import MiniNeedle from '../MiniNeedle.astro';
 import { site, section } from '../../lib/content';
 const s = section('contact');
 ---
@@ -13,12 +14,12 @@ const s = section('contact');
       <p class="signoff">{site.signOff}</p>
     </div>
     <div class="reach">
-      <div class="photo" aria-hidden="true"><WayfinderMark size={72} /></div>
+      <div class="photo" aria-hidden="true"><WayfinderMark size={72} live id="contact-wayfinder" /></div>
       <div class="buttons">
-        <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.contact.emailLabel}</a>
-        <button type="button" class="btn btn-ghost copy" data-email={site.email} data-copied={site.contact.copiedLabel} hidden>{site.contact.copyLabel}</button>
-        <a class="btn btn-ghost" href={site.links.linkedin} target="_blank" rel="noopener me">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a class="btn btn-ghost" href={site.links.github} target="_blank" rel="noopener me">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="btn btn-primary" href={`mailto:${site.email}`} data-magnet data-wf-point="contact-wayfinder"><MiniNeedle />{site.contact.emailLabel}</a>
+        <button type="button" class="btn btn-ghost copy" data-wf-point="contact-wayfinder" data-email={site.email} data-copied={site.contact.copiedLabel} hidden>{site.contact.copyLabel}</button>
+        <a class="btn btn-ghost" data-wf-point="contact-wayfinder" href={site.links.linkedin} target="_blank" rel="noopener me">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="btn btn-ghost" data-wf-point="contact-wayfinder" href={site.links.github} target="_blank" rel="noopener me">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
       <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a> · {site.resume}</p>
       <p class="visually-hidden" role="status" data-copy-status></p>

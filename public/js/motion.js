@@ -30,4 +30,40 @@
       update();
     }
   }
+
+  // ---- 1 + 3. Needle hover and magnetic pull on [data-magnet] (fine pointers only) ----
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const magnets = [...document.querySelectorAll('[data-magnet]')];
+  if (magnets.length) {
+    const PAD = 18; // the pull starts this far outside the button
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+    const near = new Set();
+    let x = 0, y = 0, pending = false;
+    const reset = (m) => { m.style.removeProperty('--mx'); m.style.removeProperty('--my'); m.style.removeProperty('--na'); };
+    const frame = () => {
+      pending = false;
+      for (const m of magnets) {
+        const r = m.getBoundingClientRect();
+        const inside = x > r.left - PAD && x < r.right + PAD && y > r.top - PAD && y < r.bottom + PAD;
+        if (!inside) { if (near.delete(m)) reset(m); continue; }
+        near.add(m);
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        m.style.setProperty('--mx', `${clamp((x - cx) * 0.12, 6).toFixed(1)}px`);
+        m.style.setProperty('--my', `${clamp((y - cy) * 0.18, 4).toFixed(1)}px`);
+        const n = m.querySelector('.mini-needle');
+        if (n) {
+          const nr = n.getBoundingClientRect();
+          const a = (Math.atan2(y - (nr.top + nr.height / 2), x - (nr.left + nr.width / 2)) * 180) / Math.PI;
+          m.style.setProperty('--na', `${a.toFixed(1)}deg`);
+        }
+      }
+    };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || !fine.matches || reduced.matches) return;
+      x = e.clientX; y = e.clientY;
+      if (!pending) { pending = true; requestAnimationFrame(frame); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { near.forEach(reset); near.clear(); }, { passive: true });
+  }
 })();

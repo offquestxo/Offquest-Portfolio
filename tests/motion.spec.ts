@@ -154,3 +154,68 @@ test.describe('bearing odometer', () => {
     await expect(page.locator('.site-header')).toBeInViewport();
   });
 });
+
+test.describe('buttons', () => {
+  test('magnetic pull stays within 6 px and the mini needle turns to the cursor', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'fine pointers only');
+    await page.goto('/#contact');
+    const mail = page.locator('.contact [data-magnet]');
+    const r = (await mail.boundingBox())!;
+    await page.mouse.move(r.x + r.width + 14, r.y - 14, { steps: 3 });
+    await expect.poll(() => mail.evaluate((e) => (e as HTMLElement).style.getPropertyValue('--mx'))).not.toBe('');
+    const [mx, my, na] = await mail.evaluate((e) => {
+      const st = (e as HTMLElement).style;
+      return ['--mx', '--my', '--na'].map((k) => parseFloat(st.getPropertyValue(k))) as [number, number, number];
+    });
+    expect(Math.abs(mx)).toBeLessThanOrEqual(6);
+    expect(Math.abs(my)).toBeLessThanOrEqual(6);
+    expect(na).toBeLessThan(0); // up and to the right of the needle
+    await page.mouse.move(5, 5);
+    await expect.poll(() => mail.evaluate((e) => getComputedStyle(e).translate)).toMatch(/^0px|none/);
+  });
+
+  test('every button sinks 2 px when pressed', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'mouse press');
+    await page.goto('/#contact');
+    const btn = page.locator('.contact .btn-ghost').last();
+    const r = (await btn.boundingBox())!;
+    await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    await page.mouse.down();
+    const [t, shadow] = await btn.evaluate((e) => [getComputedStyle(e).translate, getComputedStyle(e).boxShadow]);
+    await page.mouse.up();
+    expect(t).toBe('0px 2px');
+    expect(shadow).toContain('inset');
+  });
+
+  test('the contact Wayfinder points at a hovered button and nods on Copy email', async ({ page, context, isMobile }) => {
+    test.skip(isMobile, 'clipboard permission is a desktop-browser feature here');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/#contact');
+    const m = page.locator('#contact-wayfinder');
+    await page.locator('.contact .btn-primary').hover();
+    await expect(m).toHaveAttribute('data-state', 'exploring');
+    await page.getByRole('button', { name: site.contact.copyLabel }).click();
+    await expect(m).toHaveAttribute('data-nod', /a|b/);
+  });
+
+  test('the coin slot shines on hover', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'hover');
+    await page.goto('/#arcade');
+    const shine = page.locator('a.coin .shine');
+    const before = await shine.evaluate((e) => getComputedStyle(e).transform);
+    await page.locator('a.coin').hover();
+    await expect.poll(() => shine.evaluate((e) => getComputedStyle(e).transform)).not.toBe(before);
+  });
+
+  test('reduced motion: no magnetic pull', async ({ browser, isMobile }) => {
+    test.skip(isMobile, 'fine pointers only');
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    await page.goto(new URL('/#contact', test.info().project.use.baseURL).href);
+    const mail = page.locator('.contact [data-magnet]');
+    const r = (await mail.boundingBox())!;
+    await page.mouse.move(r.x + r.width + 10, r.y - 10, { steps: 3 });
+    await page.waitForTimeout(300);
+    expect(await mail.evaluate((e) => (e as HTMLElement).style.getPropertyValue('--mx'))).toBe('');
+    await page.close();
+  });
+});

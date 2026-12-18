@@ -169,5 +169,18 @@
     });
   }
 
+  // ---- exploring: hovering or focusing [data-wf-point="<mark id>"] points that mark at it ----
+  for (const t of document.querySelectorAll('[data-wf-point]')) {
+    const m = document.getElementById(t.dataset.wfPoint || '');
+    if (!m || !m.classList.contains('wf-live')) continue;
+    const restAim = parseFloat(m.style.getPropertyValue('--wf-aim') || '0') + 45;
+    const on = () => { set(m, 'exploring'); lookAt(m, t); };
+    const off = () => { set(m, 'idle'); aim(m, restAim); };
+    t.addEventListener('pointerenter', on, { passive: true });
+    t.addEventListener('pointerleave', off, { passive: true });
+    t.addEventListener('focus', on);
+    t.addEventListener('blur', off);
+  }
+
   window.oqWayfinder = { set, aim, lookAt, nod, bearingTo, visible };
 })();

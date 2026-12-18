@@ -1,6 +1,7 @@
 ---
 import { existsSync } from 'node:fs';
 import WayfinderMark from '../WayfinderMark.astro';
+import MiniNeedle from '../MiniNeedle.astro';
 import { site, section } from '../../lib/content';
 const top = section('top');
 // The Play button ships only once Jason's recording is in the repo (decision 014).
@@ -35,7 +36,7 @@ const audio = existsSync('public/audio/name.mp3') ? '/audio/name.mp3' : null;
     </p>
     <h1 id="hero-title">{site.headline.lead} <span class="accent">{site.headline.accent}</span></h1>
     <ul class="chips" aria-label="Shortcuts">
-      {site.hero.chips.map((c, i) => <li><a class="chip" href={c.href} data-wf-target data-north={i === 0 ? '' : undefined}>{c.label}</a></li>)}
+      {site.hero.chips.map((c, i) => <li><a class="chip" href={c.href} data-wf-target data-magnet data-north={i === 0 ? '' : undefined}><MiniNeedle />{c.label}</a></li>)}
     </ul>
   </div>
   <div class="mark">
