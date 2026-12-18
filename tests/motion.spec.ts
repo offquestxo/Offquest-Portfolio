@@ -138,3 +138,19 @@ test.describe('reduced motion', () => {
     expect(await aim(page)).toBe(before);
   });
 });
+
+test.describe('bearing odometer', () => {
+  test('rolls to the section in view (wide screens)', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the odometer is shown from 760 px');
+    await page.goto('/');
+    const text = page.locator('[data-odo-text]');
+    await expect(text).toHaveText('000° N · Start');
+    for (const s of site.sections.slice(1)) {
+      await page.evaluate((id) => document.getElementById(id)!.scrollIntoView(), s.id);
+      await expect(text).toHaveText(`${s.bearing} ${s.compass} · ${s.name}`);
+      const digits = await page.locator('.odo .col').evaluateAll((cols) => cols.map((c) => (c as HTMLElement).style.getPropertyValue('--d')).join(''));
+      expect(digits).toBe(s.bearing.replace('°', ''));
+    }
+    await expect(page.locator('.site-header')).toBeInViewport();
+  });
+});

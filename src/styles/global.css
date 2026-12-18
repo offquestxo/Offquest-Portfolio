@@ -7,6 +7,10 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 16px;
 }
+@media (min-width: 760px) {
+  /* clear the sticky header (SiteHeader.astro) */
+  html { scroll-padding-top: 76px; }
+}
 
 body {
   margin: 0;

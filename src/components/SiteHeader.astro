@@ -3,6 +3,9 @@ import WayfinderMark from './WayfinderMark.astro';
 import { site } from '../lib/content';
 
 const nav = site.sections.filter((s) => s.id !== 'top');
+const first = site.sections[0];
+// Bearing odometer (interaction 13): /js/motion.js rolls the digits to the section in view.
+const odo = site.sections.map((s) => ({ id: s.id, bearing: s.bearing.replace('°', ''), compass: s.compass, name: s.name }));
 ---
 
 <header class="site-header">
@@ -12,6 +15,15 @@ const nav = site.sections.filter((s) => s.id !== 'top');
       <span class="wordmark">{site.studio.toUpperCase()}</span>
       <span class="visually-hidden">, {site.name}: back to the start</span>
     </a>
+    <p class="odo mono" data-odo={JSON.stringify(odo)}>
+      <span class="visually-hidden" data-odo-text>{first.bearing} {first.compass} · {first.name}</span>
+      <span class="digits" aria-hidden="true">
+        {first.bearing.replace('°', '').split('').map((d) => (
+          <span class="col" style={`--d: ${d}`}>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <span>{n}</span>)}</span>
+        ))}
+      </span>
+      <span aria-hidden="true" data-odo-label>° {first.compass} · {first.name}</span>
+    </p>
     <nav aria-label="Sections">
       <ul>
         {nav.map((s) => (
@@ -25,7 +37,29 @@ const nav = site.sections.filter((s) => s.id !== 'top');
 <style>
   .site-header {
     border-bottom: 1px solid var(--line);
-    background: rgb(245 241 232 / 0.92);
+    background: color-mix(in srgb, var(--ivory) 96%, transparent);
+  }
+  /* Wide screens: the header stays put so the odometer can follow the page. */
+  @media (min-width: 760px) {
+    .site-header { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(6px); }
+  }
+  .odo {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin: 0 auto 0 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  @media (min-width: 760px) { .odo { display: inline-flex; } }
+  .digits { display: flex; height: 1.3em; line-height: 1.3em; overflow: hidden; color: var(--ink); font-weight: 500; }
+  .col { display: flex; flex-direction: column; transform: translateY(calc(var(--d) * -1.3em)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .col { transition: transform 0.7s cubic-bezier(.3, 1.25, .5, 1); }
   }
   .bar {
     display: flex;
