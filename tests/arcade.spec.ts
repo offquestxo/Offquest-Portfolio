@@ -15,7 +15,11 @@ async function nextProject(page: Page, isMobile: boolean, slug: string) {
 
 async function earn(page: Page, isMobile: boolean, n: number) {
   const order = ['gis', 'wyrd', 'interphq', 'touch-grass', 'goodcompany'];
-  for (const slug of order.slice(0, n)) await nextProject(page, isMobile, slug);
+  for (const [i, slug] of order.slice(0, n).entries()) {
+    await nextProject(page, isMobile, slug);
+    // On the phone deck, wait for the slide to land, as a visitor would, before the next tap.
+    if (isMobile) await expect(page.locator('[data-deck-count]')).toHaveText(`${i + 2} / 6`);
+  }
   await expect(page.locator('[data-coin-count]')).toHaveText(String(n));
 }
 
