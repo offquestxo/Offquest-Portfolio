@@ -1,9 +1,20 @@
 ---
 /**
  * The Wayfinder mark. Exact geometry from CLAUDE.md.
- * The needle points south-east (45°) at rest; to aim at θ, rotate the needle group by θ − 45.
- * `findNorth` plays the "finds north" load animation (wf-north from home-v4); it is
- * skipped entirely under prefers-reduced-motion, which shows the resting needle.
+ * The needle points south-east (45°) at rest; to aim at θ, rotate the needle by θ − 45.
+ *
+ * Layers (all rotate about the hub, 92 92):
+ *   .wf-body    float, tilt (sarcastic)
+ *   .wf-orbit   faint outer ring on live marks (slow tumble)
+ *   .wf-gimbal  the two gimbal rings, shown only while thinking
+ *   .wf-ringg   the Q ring (spins while thinking)
+ *   .needle     where it points: `angle`, or --wf-aim from /js/wayfinder.js. The Work dial
+ *               drives this element directly, so state animations live one layer down.
+ *   .wf-anim    state animations: finds north, drift, search, spin, snap, nod
+ *
+ * `live` marks get a data-state (idle, curious, exploring, excited, sarcastic, thinking,
+ * surprised, sleeping) that /js/wayfinder.js changes; the motion for each is in this file.
+ * Under prefers-reduced-motion nothing animates and the needle rests where it points.
  */
 interface Props {
   size?: number;
@@ -11,15 +22,20 @@ interface Props {
   findNorth?: boolean;
   /** Bearing the needle points at, in screen degrees (45 = south-east, the rest state). */
   angle?: number;
+  /** Driven by /js/wayfinder.js (states, pointing). */
+  live?: boolean;
+  id?: string;
+  /** Extra attributes for the svg, e.g. data-wf-hero. */
+  [key: `data-${string}`]: string | boolean | undefined;
 }
 
-const { size = 200, label, findNorth = false, angle = 45 } = Astro.props;
+const { size = 200, label, findNorth = false, angle = 45, live = false, id, ...data } = Astro.props;
 const decorative = label === undefined;
-const needleTransform = angle === 45 ? undefined : `rotate(${angle - 45}deg)`;
+const aim = angle - 45;
 ---
 
 <svg
-  class="wayfinder"
+  class:list={['wayfinder', { 'wf-live': live }]}
   width={size}
   height={size}
   viewBox="0 0 200 200"
@@ -27,57 +43,108 @@ const needleTransform = angle === 45 ? undefined : `rotate(${angle - 45}deg)`;
   aria-label={label}
   aria-hidden={decorative ? 'true' : undefined}
   focusable="false"
+  id={id}
+  data-state={live ? 'idle' : undefined}
+  style={aim !== 0 ? `--wf-aim: ${aim}deg` : undefined}
+  {...data}
 >
-  <path class="ring" d="M 121 142.2 A 58 58 0 1 1 142.2 121" />
-  <g class:list={['needle', { 'find-north': findNorth }]} style={needleTransform ? `transform: ${needleTransform}` : undefined}>
-    <polygon class="needle-body" points="74,74 123,97 184,184 101,119" />
-    <polygon class="needle-facet" points="74,74 123,97 184,184" />
+  <g class="wf-body">
+    {live && (
+      <>
+      <g class="wf-orbit"><circle cx="92" cy="92" r="82" /></g>
+      <g class="wf-gimbal wf-g1"><circle cx="92" cy="92" r="78" /></g>
+      <g class="wf-gimbal wf-g2"><circle cx="92" cy="92" r="70" /></g>
+      </>
+    )}
+    <g class="wf-ringg"><path class="ring" d="M 121 142.2 A 58 58 0 1 1 142.2 121" /></g>
+    <g class="needle">
+      <g class:list={['wf-anim', { 'find-north': findNorth }]}>
+        <polygon class="needle-body" points="74,74 123,97 184,184 101,119" />
+        <polygon class="needle-facet" points="74,74 123,97 184,184" />
+      </g>
+    </g>
+    <circle class="hub" cx="92" cy="92" r="7" />
   </g>
-  <circle class="hub" cx="92" cy="92" r="7" />
 </svg>
 
-<style>
+<style is:global>
   .wayfinder {
     --wf-bg: var(--ivory);
+    --wf-ink: var(--ink);
     display: block;
     max-width: 100%;
     height: auto;
     overflow: visible;
   }
-  .ring {
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 14;
-  }
-  .needle {
+  .wayfinder g {
     transform-box: view-box;
     transform-origin: 92px 92px;
   }
-  .needle-body {
+  .wayfinder .ring { fill: none; stroke: var(--wf-ink); stroke-width: 14; }
+  .wayfinder .needle { transform: rotate(var(--wf-aim, 0deg)); }
+  .wayfinder .needle-body {
     fill: var(--orange);
     stroke: var(--wf-bg); /* cuts the ring */
     stroke-width: 8;
     stroke-linejoin: round;
   }
-  .needle-facet {
-    fill: var(--orange-deep);
-  }
-  .hub {
-    fill: var(--ink);
-    stroke: var(--wf-bg);
-    stroke-width: 4;
-  }
+  .wayfinder .needle-facet { fill: var(--orange-deep); }
+  .wayfinder .hub { fill: var(--wf-ink); stroke: var(--wf-bg); stroke-width: 4; }
+
+  .wf-orbit circle { fill: none; stroke: var(--wf-ink); stroke-width: 1.2; opacity: 0.25; }
+  .wf-gimbal circle { fill: none; }
+  .wf-g1 circle { stroke: var(--wf-ink); stroke-width: 4; opacity: 0.45; }
+  .wf-g2 circle { stroke: var(--orange); stroke-width: 3; opacity: 0.6; }
+  .wf-gimbal { opacity: 0; transition: opacity var(--dur-ui) var(--ease-out); }
+  .wf-live[data-state='thinking'] .wf-gimbal { opacity: 1; }
+  .wf-live[data-state='sleeping'] .wf-orbit { opacity: 0.3; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .find-north {
-      animation: wf-north 1.8s cubic-bezier(.25, .8, .3, 1) both;
-    }
+    .find-north { animation: wf-north 1.8s cubic-bezier(.25, .8, .3, 1) both; }
+
+    .wf-live .needle { transition: transform var(--dur-needle) var(--ease-spring); }
+    .wf-live .wf-orbit { animation: wf-tumble 9s linear infinite; }
+
+    .wf-live[data-state='idle'] .wf-body,
+    .wf-live[data-state='curious'] .wf-body,
+    .wf-live[data-state='exploring'] .wf-body { animation: wf-float 5s ease-in-out infinite; }
+    .wf-live[data-state='idle'] .wf-anim:not(.find-north) { animation: wf-drift 6s ease-in-out infinite; }
+
+    .wf-live[data-state='excited'] .wf-anim { animation: wf-excite 0.9s var(--ease-out) both; }
+    .wf-live[data-state='sarcastic'] .wf-body { animation: wf-tilt 1.8s var(--ease-out) both; }
+    .wf-live[data-state='thinking'] .wf-g1 { animation: wf-tumble 3.2s linear infinite; }
+    .wf-live[data-state='thinking'] .wf-g2 { animation: wf-tumble2 4.4s linear infinite; }
+    .wf-live[data-state='thinking'] .wf-ringg { animation: wf-spin 2.4s linear infinite; }
+    .wf-live[data-state='thinking'] .wf-anim { animation: wf-search 2.4s cubic-bezier(.5, 0, .3, 1) infinite; }
+    .wf-live[data-state='surprised'] .wf-anim { animation: wf-snap 0.7s var(--ease-snap) both; }
+    .wf-live[data-state='sleeping'] .wf-body { animation: wf-float 10s ease-in-out infinite; }
+    .wf-live[data-state='sleeping'] .needle { transition-duration: 1.6s; }
+
+    /* Doubled class: a nod must win over the idle drift (same specificity, later rule). */
+    .wf-live[data-nod='a'] .wf-anim.wf-anim { animation: wf-nodA 0.8s ease-out; }
+    .wf-live[data-nod='b'] .wf-anim.wf-anim { animation: wf-nodB 0.8s ease-out; }
+
+    /* Pause control (WCAG 2.2.2): stop the continuous loops, keep pointing. */
+    .wf-live.wf-paused .wf-body,
+    .wf-live.wf-paused .wf-orbit,
+    .wf-live.wf-paused .wf-gimbal,
+    .wf-live.wf-paused .wf-ringg,
+    .wf-live.wf-paused .wf-anim:not(.find-north) { animation-play-state: paused; }
   }
 
-  @keyframes wf-north {
-    0% { transform: rotate(-720deg); }
-    68% { transform: rotate(16deg); }
-    84% { transform: rotate(-6deg); }
-    100% { transform: rotate(0); }
-  }
+  /* Keyframes from docs/reference (wayfinder-states, home-v4; drift starts at 0 so it
+     picks up from finds north without a jump); excite/tilt/snap follow the
+     guide's state table. */
+  @keyframes wf-north { 0% { transform: rotate(-720deg); } 68% { transform: rotate(16deg); } 84% { transform: rotate(-6deg); } 100% { transform: rotate(0); } }
+  @keyframes wf-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes wf-drift { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+  @keyframes wf-spin { to { transform: rotate(360deg); } }
+  @keyframes wf-search { 0% { transform: rotate(0); } 55% { transform: rotate(-410deg); } 70% { transform: rotate(-345deg); } 85%, 100% { transform: rotate(-360deg); } }
+  @keyframes wf-tumble { 0% { transform: rotate(0) scaleY(.3); } 50% { transform: rotate(180deg) scaleY(1); } 100% { transform: rotate(360deg) scaleY(.3); } }
+  @keyframes wf-tumble2 { 0% { transform: rotate(60deg) scaleY(1); } 50% { transform: rotate(-120deg) scaleY(.25); } 100% { transform: rotate(-300deg) scaleY(1); } }
+  @keyframes wf-nodA { 0%, 100% { transform: rotate(0); } 25%, 65% { transform: rotate(16deg); } 45%, 85% { transform: rotate(-4deg); } }
+  @keyframes wf-nodB { 0%, 100% { transform: rotate(0); } 25%, 65% { transform: rotate(16deg); } 45%, 85% { transform: rotate(-4deg); } }
+  @keyframes wf-excite { 0% { transform: rotate(0); } 60% { transform: rotate(380deg); } 80% { transform: rotate(352deg); } 100% { transform: rotate(360deg); } }
+  @keyframes wf-tilt { 0% { transform: rotate(0); } 18%, 70% { transform: rotate(-11deg); } 100% { transform: rotate(0); } }
+  @keyframes wf-snap { 0% { transform: rotate(0); } 14%, 55% { transform: rotate(48deg); } 100% { transform: rotate(0); } }
 </style>

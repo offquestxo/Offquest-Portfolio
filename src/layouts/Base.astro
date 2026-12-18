@@ -46,6 +46,9 @@ const { token, host } = site.analytics;
     <!-- Cloudflare Web Analytics (cookieless). Loaded only on the production host,
          so previews, local dev and tests don't send page views. -->
     <script src="/js/analytics.js" data-token={token} data-host={host} defer is:inline></script>
+    <!-- Wayfinder states; deferred scripts run in document order, so this is ready before any
+         section script that drives a mark (hero.js). -->
+    <script src="/js/wayfinder.js" defer is:inline></script>
     <slot name="head" />
   </head>
   <body>
