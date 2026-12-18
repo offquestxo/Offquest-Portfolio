@@ -42,7 +42,7 @@ const audio = existsSync('public/audio/name.mp3') ? '/audio/name.mp3' : null;
   <div class="mark">
     <WayfinderMark size={320} label={site.hero.wayfinderLabel} live findNorth id="hero-wayfinder" data-wf-hero />
     <p class="mono bearing">{top.bearing} {top.compass}</p>
-    <button type="button" class="wf-pause" data-wf-pause aria-controls="hero-wayfinder" aria-pressed="false" hidden
+    <button type="button" class="wf-pause" data-wf-pause aria-controls="hero-wayfinder" aria-pressed="false"
       data-label-pause={site.hero.pause.pause} data-label-play={site.hero.pause.play}>{site.hero.pause.pause}</button>
   </div>
 </section>
@@ -118,6 +118,11 @@ const audio = existsSync('public/audio/name.mp3') ? '/audio/name.mp3' : null;
   }
   .mark :global(svg) { width: min(320px, 56vw); }
   .bearing { font-size: 12px; }
+  /* Shown only with JS and motion; laid out before first paint (html.js), so no shift. */
+  .wf-pause { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .wf-pause { display: inline-block; }
+  }
   .wf-pause {
     min-height: 44px;
     padding: 0 14px;

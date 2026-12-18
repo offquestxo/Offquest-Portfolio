@@ -268,3 +268,53 @@ test.describe('section entrances', () => {
     await page.close();
   });
 });
+
+test.describe('M2 acceptance: performance', () => {
+  test('no layout shift from motion: load, scroll the whole page, hover the hero', async ({ page }) => {
+    await page.addInitScript(() => {
+      (window as unknown as { __cls: number }).__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
+          if (!e.hadRecentInput) (window as unknown as { __cls: number }).__cls += e.value;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto('/');
+    await page.waitForTimeout(2500); // finds north, greeting
+    for (let y = 0; y < 12; y++) {
+      await page.mouse.wheel(0, 600);
+      await page.waitForTimeout(250);
+    }
+    await page.waitForTimeout(1500); // count-ups, CRT, signature
+    expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBe(0);
+  });
+
+  test('pointer tracking holds 60 fps: no long tasks, frames ≤ 1/60 s at p95', async ({ page, isMobile, browserName }) => {
+    test.skip(isMobile || browserName !== 'chromium', 'desktop pointer, Chrome (SPEC: Chrome performance)');
+    await page.goto('/');
+    await page.waitForTimeout(2200);
+    const box = (await page.locator('[data-hero]').boundingBox())!;
+    await page.evaluate(() => {
+      const w = window as unknown as { __frames: number[]; __long: number; __run: boolean };
+      w.__frames = []; w.__long = 0; w.__run = true;
+      new PerformanceObserver((l) => { w.__long += l.getEntries().length; }).observe({ type: 'longtask' });
+      let last = performance.now();
+      const tick = (t: number) => { w.__frames.push(t - last); last = t; if (w.__run) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    for (let i = 0; i <= 120; i++) {
+      const t = i / 120;
+      await page.mouse.move(box.x + 20 + t * (box.width - 40), box.y + box.height / 2 + Math.sin(t * 6.28) * box.height * 0.35);
+    }
+    const { frames, long } = await page.evaluate(() => {
+      const w = window as unknown as { __frames: number[]; __long: number; __run: boolean };
+      w.__run = false;
+      return { frames: w.__frames.slice(1), long: w.__long };
+    });
+    frames.sort((a, b) => a - b);
+    const p95 = frames[Math.floor(frames.length * 0.95)] ?? 0;
+    console.log(`pointer tracking: ${frames.length} frames, p95 ${p95.toFixed(1)} ms, long tasks ${long}`);
+    expect(long).toBe(0);
+    expect(p95).toBeLessThanOrEqual(1000 / 60 + 1.5);
+  });
+});

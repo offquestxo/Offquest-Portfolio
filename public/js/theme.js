@@ -4,6 +4,9 @@
 (() => {
   const KEY = 'offquest:theme';
   const root = document.documentElement;
+  // Before first paint: lets CSS lay out JS-only controls (theme switch, Wayfinder Pause) from
+  // the start, so revealing them later can't shift the page.
+  root.classList.add('js');
   const system = matchMedia('(prefers-color-scheme: dark)');
   const saved = () => { try { const t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : null; } catch { return null; } };
   const apply = (t) => {
@@ -20,7 +23,6 @@
     for (const sw of document.querySelectorAll('[data-theme-toggle]')) {
       const sync = () => sw.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
       sync();
-      sw.hidden = false;
       sw.addEventListener('click', () => {
         const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem(KEY, t); } catch { /* private mode: this visit only */ }

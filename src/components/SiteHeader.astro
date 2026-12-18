@@ -31,7 +31,7 @@ const odo = site.sections.map((s) => ({ id: s.id, bearing: s.bearing.replace('°
         ))}
       </ul>
     </nav>
-    <button type="button" class="theme-switch" role="switch" aria-checked="false" data-theme-toggle hidden>
+    <button type="button" class="theme-switch" role="switch" aria-checked="false" data-theme-toggle>
       <span class="track" aria-hidden="true"><span class="knob"></span></span>
       <span>{site.theme.label}</span>
     </button>
@@ -60,7 +60,8 @@ const odo = site.sections.map((s) => ({ id: s.id, bearing: s.bearing.replace('°
   }
   @media (min-width: 760px) { .odo { display: inline-flex; } }
   /* 4. Weighted switch: the knob overshoots, the track fills orange. Reused by the X-Ray (M3). */
-  .theme-switch {
+  .theme-switch { display: none; }
+  :global(html.js) .theme-switch {
     display: inline-flex;
     align-items: center;
     gap: 8px;

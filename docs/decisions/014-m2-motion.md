@@ -11,7 +11,7 @@ SPEC 11 M2: Wayfinder states, finds north, cursor tracking, bearing odometer, in
 3. **Dark theme.** Built from the existing night tokens; orange text uses `--orange-night-text`. It follows the system setting until the visitor uses the toggle, then the choice is kept in `localStorage`. A tiny external script in `<head>` sets the theme before first paint (no inline script, so the CSP is unchanged).
 4. **Weighted switch (#4).** Built now as the theme toggle; M3 reuses it for the X-Ray.
 5. **Signature.** A left-to-right reveal (`clip-path`, the mockup's timing), not path drawing: the script font stays live text and no build-time font tool is added.
-6. **Pronunciation.** The text pronunciation shows on hover and focus now; a Play button appears only when `public/audio/name.mp3` exists (build-time check).
+6. **Pronunciation.** The text pronunciation stays visible next to the name (not hover-only: SPEC 9 rules out hover-only information); a Play button appears only when `public/audio/name.mp3` exists (build-time check).
 
 ## Motion rules kept everywhere
 - Under `prefers-reduced-motion: reduce` every animation is off and the end state shows; the needle stops tracking the cursor.
