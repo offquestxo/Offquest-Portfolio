@@ -193,6 +193,7 @@ test.describe('previews', () => {
   });
 
   test('axe: every panel with its preview', async ({ page }) => {
+    test.slow(); // six page loads and six axe scans; over 30 s on a shared CI runner
     for (const { s: slug } of ordered) {
       // A query string forces a real load; a hash-only change would play the swap fade mid-scan.
       await page.goto(`/?axe=${slug}#work/${slug}`);
