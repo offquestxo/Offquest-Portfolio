@@ -111,11 +111,12 @@ test('keyboard walkthrough reaches every control with a visible focus ring', asy
   await page.goto('/', { waitUntil: 'networkidle' });
   const expected = await page.evaluate(() =>
     // Roving tabindex (the Work dial) leaves only the selected tab in the Tab order.
-    [...document.querySelectorAll<HTMLElement>('a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), summary, [tabindex="0"]')]
+    [...document.querySelectorAll<HTMLElement>('a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), summary, [tabindex="0"], video[controls]')]
       .filter((el) => !el.closest('[hidden]') && !el.closest('details:not([open]) > :not(summary)') && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden').length,
   );
   const seen: string[] = [];
-  for (let i = 0; i < expected + 2; i++) {
+  // A video's native controls take several Tab presses while the video stays the active element.
+  for (let i = 0; i < expected + 2 + 8 * (await page.locator('video[controls]').count()); i++) {
     await page.keyboard.press('Tab');
     const info = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
@@ -125,6 +126,7 @@ test('keyboard walkthrough reaches every control with a visible focus ring', asy
       return { key: `${el.tagName}:${el.textContent?.trim()}:${el.getAttribute('href') ?? ''}:${Math.round(r.top + scrollY)}`, outline: cs.outlineStyle, w: r.width, h: r.height };
     });
     if (!info) break;
+    if (info.key.startsWith('VIDEO') && seen.at(-1) === info.key) continue;
     if (seen.includes(info.key)) break;
     expect(info.outline, info.key).not.toBe('none');
     expect(info.h, `${info.key} target height`).toBeGreaterThanOrEqual(24);
