@@ -1,26 +1,52 @@
 ---
+import { existsSync } from 'node:fs';
 import WayfinderMark from '../WayfinderMark.astro';
 import { site, section } from '../../lib/content';
 const top = section('top');
+// The Play button ships only once Jason's recording is in the repo (decision 014).
+const audio = existsSync('public/audio/name.mp3') ? '/audio/name.mp3' : null;
 ---
 
-<section id="top" class="wrap hero" aria-labelledby="hero-title">
+<section id="top" class="wrap hero" aria-labelledby="hero-title" data-hero>
   <div class="copy">
     <p class="intro">
-      <span class="greet">{site.greeting}</span>
+      <!-- Greeting cycle (Hi → Xin chào → ASL), played once by /js/hero.js; all three share one
+           grid cell, so nothing shifts. Without JS or under reduced motion it stays on "Hi,". -->
+      <span class="greet" data-greet="0">
+        <span class="g">{site.greeting}</span>
+        <span class="g" lang="vi">{site.greetingVi}</span>
+        <span class="g asl">
+          <svg width="26" height="26" viewBox="0 0 24 24" role="img" aria-label={site.greetingAsl.label}>
+            <path d="M7 12V5.5a1.4 1.4 0 0 1 2.8 0V11" />
+            <path d="M9.8 10.5V4a1.4 1.4 0 0 1 2.8 0v6.5" />
+            <path d="M12.6 10.5V4.8a1.4 1.4 0 0 1 2.8 0V11" />
+            <path d="M15.4 11V7.3a1.4 1.4 0 0 1 2.8 0V14a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.6-2.2L3.6 15.6a1.5 1.5 0 0 1 2.3-1.9L7 15" />
+          </svg>
+          <span class="mono tag" aria-hidden="true">{site.greetingAsl.tag}</span>
+        </span>
+      </span>
       <span>I'm <strong class="name">{site.name}.</strong></span>
       <span class="pron mono" aria-label={site.pronunciationLabel}>{site.pronunciation}</span>
+      {audio && (
+        <button type="button" class="hear" data-hear={audio} aria-label={site.pronunciationPlay}>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16 8.5a5 5 0 0 1 0 7" /></svg>
+        </button>
+      )}
     </p>
     <h1 id="hero-title">{site.headline.lead} <span class="accent">{site.headline.accent}</span></h1>
     <ul class="chips" aria-label="Shortcuts">
-      {site.hero.chips.map((c) => <li><a class="chip" href={c.href}>{c.label}</a></li>)}
+      {site.hero.chips.map((c, i) => <li><a class="chip" href={c.href} data-wf-target data-north={i === 0 ? '' : undefined}>{c.label}</a></li>)}
     </ul>
   </div>
   <div class="mark">
-    <WayfinderMark size={320} label={site.hero.wayfinderLabel} />
+    <WayfinderMark size={320} label={site.hero.wayfinderLabel} live findNorth id="hero-wayfinder" data-wf-hero />
     <p class="mono bearing">{top.bearing} {top.compass}</p>
+    <button type="button" class="wf-pause" data-wf-pause aria-controls="hero-wayfinder" aria-pressed="false" hidden
+      data-label-pause={site.hero.pause.pause} data-label-play={site.hero.pause.play}>{site.hero.pause.pause}</button>
   </div>
 </section>
+
+<script src="/js/hero.js" defer is:inline></script>
 
 <style>
   .hero {
@@ -34,7 +60,7 @@ const top = section('top');
   .intro {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 4px 10px;
     margin-bottom: 18px;
     font-family: var(--font-display);
@@ -42,9 +68,35 @@ const top = section('top');
     font-weight: 500;
     letter-spacing: -0.01em;
   }
-  .greet { color: var(--orange-text); font-weight: 600; }
+  .greet {
+    display: inline-grid;
+    justify-items: end;
+    align-items: center;
+    color: var(--orange-text);
+    font-weight: 600;
+  }
+  .g { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; }
+  .greet:not([data-greet='0']) .g:nth-child(1),
+  .greet:not([data-greet='1']) .g:nth-child(2),
+  .greet:not([data-greet='2']) .g:nth-child(3) { visibility: hidden; }
+  .asl svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tag { font-size: 14px; letter-spacing: 0; text-transform: none; }
   .name { font-weight: 600; }
   .pron { font-size: 12px; color: var(--muted); }
+  .hear {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -10px 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--orange-text);
+    cursor: pointer;
+  }
+  .hear svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hear:hover { background: var(--ivory-2); }
   h1 {
     font-size: clamp(44px, 6.6vw, 88px);
     line-height: 0.98;
@@ -52,6 +104,9 @@ const top = section('top');
   }
   .accent { color: var(--orange-text); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; padding: 0; list-style: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .chips :global(.ping) { animation: wf-ping 1.1s ease-out 2; }
+  }
   .mark {
     flex: 1 1 240px;
     min-width: 0;
@@ -62,4 +117,22 @@ const top = section('top');
   }
   .mark :global(svg) { width: min(320px, 56vw); }
   .bearing { font-size: 12px; }
+  .wf-pause {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .wf-pause:hover { background: var(--card); color: var(--ink); }
+
+  @keyframes wf-ping {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--orange) 55%, transparent); }
+    100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--orange) 0%, transparent); }
+  }
 </style>
