@@ -13,3 +13,6 @@ Static pages with their own title, description, canonical URL and OG image. A ti
 
 ## Controls that arrive later (decision A)
 The Ask bar, ⌘K, tour and X-Ray chips, In a hurry?, X-Ray this site and the theme toggle are not rendered in M1, so there are no dead buttons. The hero keeps "Play a game" (→ `#arcade`). The "finds north" spin also waits for M2 (SPEC: no motion beyond CSS hovers in M1).
+
+## Update (M1.5): SPA tracking off
+The Work dial rewrites `#work/<slug>` with `history.replaceState`, and the Cloudflare beacon's default SPA mode reported each of those as a page view. That inflated page views and sent requests while a visitor explored, which breaks the Arcade promise that coin events make no network requests (decision 013). The beacon now loads with `spa: false`, so only real page loads count. A test serves the build under the production hostname, with the beacon stubbed, and checks the setting.
