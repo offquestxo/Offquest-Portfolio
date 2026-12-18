@@ -103,7 +103,7 @@ test('YouTube facade is keyboard and screen-reader friendly', async ({ page }, i
   const play = page.getByRole('button', { name: workshop.video.short.playLabel });
   await expect(play).toHaveAttribute('aria-describedby', 'yt-note');
   const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
-  expect((await new AxeBuilder({ page }).include('#workshop').withTags(wcag).analyze()).violations).toEqual([]);
+  expect((await new AxeBuilder({ page }).include('#video').withTags(wcag).analyze()).violations).toEqual([]);
   await play.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator(`iframe[src*="${YT}"]`)).toBeFocused();
@@ -122,7 +122,7 @@ test('without JavaScript the play button stays hidden and the YouTube link works
 });
 
 test('the Short shows its self-hosted poster with alt text, not the placeholder', async ({ page }) => {
-  await page.goto('/#workshop');
+  await page.goto('/#video');
   const frame = page.locator('[data-yt-frame]');
   const img = frame.locator('img');
   await expect(img).toHaveAttribute('alt', workshop.video.posterAlt);
@@ -130,4 +130,14 @@ test('the Short shows its self-hosted poster with alt text, not the placeholder'
   await img.scrollIntoViewIfNeeded();
   expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   await expect(frame.getByText('[TODO: poster image]')).toHaveCount(0);
+});
+
+test('Video & animation sits between Work and Arcade, as its own section', async ({ page }) => {
+  await page.goto('/');
+  const order = await page.evaluate(() => [...document.querySelectorAll('main > section[id], body section[id]')].map((s) => s.id));
+  const at = (id: string) => order.indexOf(id);
+  expect(at('video')).toBe(at('work') + 1);
+  expect(at('arcade')).toBe(at('video') + 1);
+  await expect(page.getByRole('heading', { level: 2, name: workshop.video.title })).toBeVisible();
+  await expect(page.locator('#workshop [data-yt-frame]')).toHaveCount(0);
 });
