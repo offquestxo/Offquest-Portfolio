@@ -1,8 +1,11 @@
 ---
 import WayfinderMark from './WayfinderMark.astro';
-import { site } from '../lib/content';
+import { site, section } from '../lib/content';
 
 const nav = site.sections.filter((s) => s.id !== 'top');
+const first = section('top');
+// Bearing odometer (interaction 13): /js/motion.js rolls the digits to the section in view.
+const odo = site.sections.map((s) => ({ id: s.id, bearing: s.bearing.replace('°', ''), compass: s.compass, name: s.name }));
 ---
 
 <header class="site-header">
@@ -12,6 +15,15 @@ const nav = site.sections.filter((s) => s.id !== 'top');
       <span class="wordmark">{site.studio.toUpperCase()}</span>
       <span class="visually-hidden">, {site.name}: back to the start</span>
     </a>
+    <p class="odo mono" data-odo={JSON.stringify(odo)}>
+      <span class="visually-hidden" data-odo-text>{first.bearing} {first.compass} · {first.name}</span>
+      <span class="digits" aria-hidden="true">
+        {first.bearing.replace('°', '').split('').map((d) => (
+          <span class="col" style={`--d: ${d}`}>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <span>{n}</span>)}</span>
+        ))}
+      </span>
+      <span aria-hidden="true" data-odo-label>° {first.compass} · {first.name}</span>
+    </p>
     <nav aria-label="Sections">
       <ul>
         {nav.map((s) => (
@@ -19,13 +31,90 @@ const nav = site.sections.filter((s) => s.id !== 'top');
         ))}
       </ul>
     </nav>
+    <button type="button" class="theme-switch" role="switch" aria-checked="false" data-theme-toggle>
+      <span class="track" aria-hidden="true"><span class="knob"></span></span>
+      <span>{site.theme.label}</span>
+    </button>
   </div>
 </header>
 
 <style>
   .site-header {
     border-bottom: 1px solid var(--line);
-    background: rgb(245 241 232 / 0.92);
+    background: color-mix(in srgb, var(--ivory) 96%, transparent);
+  }
+  /* Wide screens: the header stays put so the odometer can follow the page. */
+  @media (min-width: 760px) {
+    .site-header { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(6px); }
+  }
+  .odo {
+    display: none;
+    align-items: center;
+    margin: 0 auto 0 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  @media (min-width: 760px) { .odo { display: inline-flex; } }
+  /* 4. Weighted switch: the knob overshoots, the track fills orange. Reused by the X-Ray (M3). */
+  .theme-switch { display: none; }
+  :global(html.js) .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .theme-switch:hover { color: var(--ink); background: var(--ivory-2); }
+  .track {
+    position: relative;
+    width: 38px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line-2);
+    background: var(--ivory-2);
+    overflow: hidden;
+  }
+  .track::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--night) 40%, transparent);
+  }
+  .theme-switch[aria-checked='true'] .track { border-color: var(--orange); }
+  .theme-switch[aria-checked='true'] .track::before { transform: scaleX(1); }
+  .theme-switch[aria-checked='true'] .knob { transform: translateX(16px); background: var(--on-dark); }
+  @media (prefers-reduced-motion: no-preference) {
+    .track::before { transition: transform var(--dur-ui) var(--ease-out); }
+    .knob { transition: transform 0.35s var(--ease-snap), background-color var(--dur-ui) var(--ease-out); }
+  }
+  .digits { display: flex; height: 1.3em; line-height: 1.3em; overflow: hidden; color: var(--ink); font-weight: 500; }
+  .col { display: flex; flex-direction: column; transform: translateY(calc(var(--d) * -1.3em)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .col { transition: transform 0.7s cubic-bezier(.3, 1.25, .5, 1); }
   }
   .bar {
     display: flex;

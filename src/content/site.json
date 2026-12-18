@@ -6,8 +6,14 @@
   "status": "Offquest — coming soon",
   "description": "Jason Souvinette builds AI products end to end. Offquest is his independent studio.",
   "greeting": "Hi,",
+  "greetingVi": "Xin chào,",
+  "greetingAsl": {
+    "label": "Hello in ASL",
+    "tag": "(ASL)"
+  },
   "pronunciation": "sue · veh · NET",
   "pronunciationLabel": "Pronounced sue-veh-NET",
+  "pronunciationPlay": "Hear how Jason says it",
   "headline": {
     "lead": "I build things that think, respond, and",
     "accent": "work."
@@ -31,7 +37,11 @@
         "href": "#arcade"
       }
     ],
-    "wayfinderLabel": "The Wayfinder, Offquest's compass mark"
+    "wayfinderLabel": "The Wayfinder, Offquest's compass mark",
+    "pause": {
+      "pause": "Pause the Wayfinder",
+      "play": "Play the Wayfinder"
+    }
   },
   "sections": [
     {
@@ -45,7 +55,8 @@
       "bearing": "045°",
       "compass": "NE",
       "name": "Work",
-      "title": "Work"
+      "title": "Work",
+      "defaultProject": "gis"
     },
     {
       "id": "arcade",
@@ -80,5 +91,8 @@
   "analytics": {
     "token": "64df57d5cb1846e992c7032312f342ab",
     "host": "offquest-dev.app"
+  },
+  "theme": {
+    "label": "Dark theme"
   }
 }

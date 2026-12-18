@@ -1,0 +1,34 @@
+// Theme (M2, decision 014). Loaded in <head> without defer so the theme is set before first
+// paint (no flash, and no inline script, so the CSP is unchanged). It follows the system
+// setting until the visitor uses the switch; then their choice is kept in this browser only.
+(() => {
+  const KEY = 'offquest:theme';
+  const root = document.documentElement;
+  // Before first paint: lets CSS lay out JS-only controls (theme switch, Wayfinder Pause) from
+  // the start, so revealing them later can't shift the page.
+  root.classList.add('js');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const saved = () => { try { const t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : null; } catch { return null; } };
+  const apply = (t) => {
+    root.dataset.theme = t;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#171513' : '#F5F1E8');
+  };
+  apply(saved() || (system.matches ? 'dark' : 'light'));
+  system.addEventListener('change', () => { if (!saved()) apply(system.matches ? 'dark' : 'light'); });
+
+  // 4. The weighted switch in the header (hidden without JS, where it couldn't work).
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(root.dataset.theme || 'light'); // the meta tag exists now
+    for (const sw of document.querySelectorAll('[data-theme-toggle]')) {
+      const sync = () => sw.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
+      sync();
+      sw.addEventListener('click', () => {
+        const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem(KEY, t); } catch { /* private mode: this visit only */ }
+        apply(t);
+        sync();
+      });
+    }
+  });
+})();

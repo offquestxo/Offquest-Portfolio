@@ -123,7 +123,7 @@ test('keyboard walkthrough reaches every control with a visible focus ring', asy
       if (!el || el === document.body) return null;
       const cs = getComputedStyle(el);
       const r = el.getBoundingClientRect();
-      return { key: `${el.tagName}:${el.textContent?.trim()}:${el.getAttribute('href') ?? ''}:${Math.round(r.top + scrollY)}`, outline: cs.outlineStyle, w: r.width, h: r.height };
+      return { key: `${el.tagName}:${el.textContent?.trim()}:${el.getAttribute('href') ?? ''}:${Math.round(r.top + scrollY)}:${Math.round(r.left)}`, outline: cs.outlineStyle, w: r.width, h: r.height };
     });
     if (!info) break;
     if (info.key.startsWith('VIDEO') && seen.at(-1) === info.key) continue;

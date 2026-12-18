@@ -1,0 +1,105 @@
+---
+/**
+ * Video & animation (moved up from the Workshop, 2026-12-18): Jason on camera, so it sits right
+ * after Work. Not a compass stop: the header and odometer keep their five sections.
+ */
+import { workshop } from '../../lib/content';
+import VideoFacade from '../VideoFacade.astro';
+const todo = /\[TODO[^\]]*\]/g;
+// Render "[TODO: …]" markers visibly, styled, so missing facts can't pass as copy.
+function parts(text: string) {
+  const out: { text: string; todo: boolean }[] = [];
+  let last = 0;
+  for (const m of text.matchAll(todo)) {
+    if (m.index > last) out.push({ text: text.slice(last, m.index), todo: false });
+    out.push({ text: m[0], todo: true });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push({ text: text.slice(last), todo: false });
+  return out;
+}
+const v = workshop.video;
+const hasTodo = (t: string) => todo.test(t) && ((todo.lastIndex = 0), true);
+const iframeTitle = hasTodo(v.short.title) ? 'YouTube Short' : `YouTube Short: ${v.short.title}`;
+---
+
+<section id="video" class="wrap video" aria-labelledby="video-title">
+  <div class="section-head">
+    <h2 id="video-title">{v.title}</h2>
+  </div>
+  <div class="video-grid">
+    <figure class="short">
+      <VideoFacade
+        id={v.short.id}
+        iframeTitle={iframeTitle}
+        playLabel={v.short.playLabel}
+        noteId="yt-note"
+        posterAlt={v.posterAlt}
+        posterTodo={v.posterTodo}
+      />
+      <figcaption>
+        <span class="short-title">{parts(v.short.title).map((p) => (p.todo ? <span class="todo">{p.text}</span> : p.text))}</span>
+        <span class="ai">{parts(v.short.aiNote).map((p) => (p.todo ? <span class="todo">{p.text}</span> : p.text))}</span>
+        <span id="yt-note" class="mono note">{v.short.loadsNote}</span>
+      </figcaption>
+    </figure>
+    <div class="video-side">
+      <p class="video-links">
+        <a href={v.short.url} target="_blank" rel="noopener">{v.short.watchLabel}<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href={v.channel.href} target="_blank" rel="noopener">{v.channel.label}<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </p>
+      <ul class="more">
+        {v.entries.map((w) => (
+          <li>
+            <span class="head">
+              <strong>{w.title}</strong>
+              {w.status && <span class="mono status">{parts(w.status).map((p) => (p.todo ? <span class="todo">{p.text}</span> : p.text))}</span>}
+            </span>
+            <span class="summary">
+              {parts(w.summary).map((p) => (p.todo ? <span class="todo">{p.text}</span> : p.text))}
+              {w.notes.length > 0 && (
+                <ul class="notes">
+                  {w.notes.map((n) => <li>{n}</li>)}
+                </ul>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .video { padding-block: 72px 24px; }
+  .video-grid { display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-start; }
+  .short { flex: 0 1 300px; margin: 0; }
+  .short figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; font-size: 15px; }
+  .short-title { font-weight: 600; }
+  .ai { color: var(--ink-2); }
+  .note { font-size: 12px; color: var(--muted); }
+  .video-side { flex: 1 1 340px; min-width: 0; }
+  .video-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 16px; }
+  .video-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--orange-text);
+    font-weight: 600;
+  }
+  .video-links a:hover { color: var(--orange-hover); }
+  .more { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .more li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .more .head { flex: 0 0 200px; display: flex; flex-direction: column; gap: 6px; }
+  .summary { flex: 1 1 300px; color: var(--ink-2); }
+  .status { font-size: 12px; color: var(--muted); }
+  .summary .notes { margin: 10px 0 0; padding-left: 18px; list-style: disc; }
+  .summary .notes li { display: list-item; padding: 0 0 4px; border: 0; font-size: 15px; }
+</style>

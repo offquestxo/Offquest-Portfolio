@@ -91,7 +91,7 @@ function spanish(text: string, phrases: string[]): { text: string; es: boolean }
   )}
 
   {pv.kind === 'flipcard' && (
-    <div class="flip" data-flip>
+    <div class="flip js-flip" data-flip>
       <div class="flip-card">
         <div class="face front" data-face="front">
           <span class="mono face-label">Front</span>
@@ -103,7 +103,7 @@ function spanish(text: string, phrases: string[]): { text: string; es: boolean }
           <p class:list={[pv.answer && 'meta']}>{pv.back}</p>
         </div>
       </div>
-      <button type="button" class="btn btn-ghost flip-btn" data-flip-btn aria-pressed="false" hidden>Flip the card</button>
+      <button type="button" class="btn btn-ghost flip-btn" data-flip-btn aria-pressed="false">Flip the card</button>
     </div>
   )}
 
@@ -237,22 +237,26 @@ function spanish(text: string, phrases: string[]): { text: string; es: boolean }
   .face-label { font-size: 11px; color: var(--muted); }
   .face p.meta { font-family: var(--font-body); font-size: 14px; font-weight: 400; color: var(--ink-2); }
   .back { margin-top: 10px; background: var(--ivory-2); }
-  :global(.js-flip) .flip-card { display: grid; }
-  :global(.js-flip) .face { grid-area: 1 / 1; backface-visibility: hidden; margin: 0; }
-  :global(.js-flip) .back { transform: rotateY(180deg); }
-  :global(.js-flip) .flip-card { transform-style: preserve-3d; }
-  :global(.js-flip.flipped) .flip-card { transform: rotateY(180deg); }
+  :global(html.js .js-flip) .flip-card { display: grid; }
+  :global(html.js .js-flip) .face { grid-area: 1 / 1; backface-visibility: hidden; margin: 0; }
+  :global(html.js .js-flip) .back { transform: rotateY(180deg); }
+  :global(html.js .js-flip) .flip-card { transform-style: preserve-3d; }
+  :global(html.js .js-flip.flipped) .flip-card { transform: rotateY(180deg); }
   @media (prefers-reduced-motion: no-preference) {
-    :global(.js-flip) .flip-card { transition: transform 450ms var(--ease-spring); }
+    :global(html.js .js-flip) .flip-card { transition: transform 450ms var(--ease-spring); }
   }
   @media (prefers-reduced-motion: reduce) {
     /* No 3D turn: swap faces instantly. */
-    :global(.js-flip) .flip-card { transform: none !important; }
-    :global(.js-flip) .back { transform: none; visibility: hidden; }
-    :global(.js-flip.flipped) .back { visibility: visible; }
-    :global(.js-flip.flipped) .front { visibility: hidden; }
+    :global(html.js .js-flip) .flip-card { transform: none !important; }
+    :global(html.js .js-flip) .back { transform: none; visibility: hidden; }
+    :global(html.js .js-flip.flipped) .back { visibility: visible; }
+    :global(html.js .js-flip.flipped) .front { visibility: hidden; }
   }
-  .flip-btn[hidden] { display: none; }
+  /* The flip layout and its button apply from first paint when JS is on (html.js, set in <head>),
+     so previews.js taking over can't change the panel's height (CLS 0). Without JS both faces
+     are listed and there is no button. */
+  .flip-btn { display: none; }
+  :global(html.js) .flip-btn { display: inline-flex; }
 
   /* clip */
   .clip-todo { position: absolute; right: 12px; bottom: 12px; }

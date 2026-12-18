@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/sections/Hero.astro';
 import Work from '../components/sections/Work.astro';
+import Video from '../components/sections/Video.astro';
 import Arcade from '../components/sections/Arcade.astro';
 import Workshop from '../components/sections/Workshop.astro';
 import Contact from '../components/sections/Contact.astro';
@@ -15,6 +16,7 @@ const projects = await getProjects();
 <Base title={`${site.name} · ${site.studio}`} description={site.description} path="/" ogImage="/og/home.png">
   <Hero />
   <Work projects={projects} />
+  <Video />
   <Arcade projects={projects} />
   <Workshop />
   <Contact slot="footer" />

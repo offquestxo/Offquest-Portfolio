@@ -37,7 +37,9 @@ const numbers = ticks
     return { d: String(d).padStart(3, '0'), left: 50 + 40 * Math.sin(rad), top: 50 - 40 * Math.cos(rad) };
   });
 const projectBearings = new Set(projects.map((p) => Number(p.data.bearing)));
-const first = projects[0];
+// The dial starts on (and falls back to) site.json's defaultProject (Georgia, also first in order).
+const start = s.defaultProject ? projects.find((p) => p.id === s.defaultProject) : projects[0];
+if (!start) throw new Error(`site.json work.defaultProject "${s.defaultProject}" is not a project id`);
 const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
 /** The write-up for the deeper layer (each project's Markdown body). */
 const bodies = await Promise.all(projects.map(async (p) => (await render(p)).Content));
@@ -49,7 +51,8 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
   class="wrap work"
   aria-labelledby="work-title"
   data-work-dial
-  style={first ? `--needle-rot: ${needleRot(first.data.bearing)}deg` : undefined}
+  data-default={start.id}
+  style={`--needle-rot: ${needleRot(start.data.bearing)}deg`}
 >
   <div class="section-head">
     <h2 id="work-title">{s.title}</h2>
@@ -113,7 +116,7 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
 
     <div class="panels" id="work-panels" data-dial-panels>
       {projects.map((p, i) => (
-        <article class="panel" id={`work/${p.id}`} aria-labelledby={`t-${p.id}`} data-dial-panel={p.id}>
+        <article class:list={['panel', { 'panel-off': p.id !== start.id }]} id={`work/${p.id}`} aria-labelledby={`t-${p.id}`} data-dial-panel={p.id}>
           <div class="panel-text">
             <p class="mono kicker"><span aria-hidden="true">{p.data.bearing}° · </span>{p.data.kicker}</p>
             <h3 id={`t-${p.id}`} lang={lang(p.id)}>{p.data.title}</h3>
@@ -239,7 +242,7 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
   .tab-name { font-family: var(--font-display); font-weight: 600; font-size: 17px; }
   .dial-labels a:hover { background: var(--card); border-color: var(--line-2); }
   .dial-labels a[aria-selected='true'] { background: var(--orange); color: #fff; border-color: var(--orange); }
-  .dial-labels a[aria-selected='true']:hover { background: var(--orange-hover); border-color: var(--orange-hover); }
+  .dial-labels a[aria-selected='true']:hover { background: var(--orange-fill-press); border-color: var(--orange-fill-press); }
 
 /* ---- panels ---- */
   .panels { position: relative; /* panels' offsetLeft is measured from the deck track */ display: flex; flex-direction: column; gap: 24px; min-width: 0; }
@@ -259,6 +262,14 @@ const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
   :global(.is-tabs) .panels { display: grid; }
   :global(.is-tabs) .panel { grid-area: 1 / 1; }
   :global(.is-tabs) .panel.panel-off { visibility: hidden; }
+  /* Same tabs layout from first paint when JS is on (html.js is set in <head> by theme.js), so
+     work-dial.js switching to tabs can't move the dial (CLS 0). The server marks every panel
+     but the default as panel-off; without JS neither rule applies and every panel is listed. */
+  @media (min-width: 760px) {
+    :global(html.js) .panels { display: grid; }
+    :global(html.js) .panel { grid-area: 1 / 1; }
+    :global(html.js) .panel.panel-off { visibility: hidden; }
+  }
   /* Text and preview side by side only when the panel itself is wide. */
   .panels { container-type: inline-size; }
   @container (min-width: 640px) {

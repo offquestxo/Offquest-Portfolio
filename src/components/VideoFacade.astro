@@ -26,11 +26,13 @@ const posters = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 const poster = Object.values(posters)[0]?.default;
+// Never ask for widths beyond the source image (no upscaling); dedupe after clamping.
+const widths = poster ? [...new Set([320, 480, 640].map((w) => Math.min(w, poster.width)))] : [];
 ---
 
 <div class="frame" data-yt-frame data-id={id} data-title={iframeTitle}>
   {poster ? (
-    <Image src={poster} alt={posterAlt} widths={[320, 480, 640]} sizes="(max-width: 600px) 80vw, 320px" class="poster" />
+    <Image src={poster} alt={posterAlt} widths={widths} sizes="(max-width: 600px) 80vw, 320px" class="poster" />
   ) : (
     <div class="placeholder">
       <WayfinderMark size={72} />
@@ -75,8 +77,8 @@ const poster = Object.values(posters)[0]?.default;
     padding: 20px;
     text-align: center;
     background-color: var(--ivory-2);
-    background-image: linear-gradient(rgb(30 28 26 / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(30 28 26 / 0.05) 1px, transparent 1px);
+    background-image: linear-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
     background-size: 24px 24px;
   }
   .yt-play {
@@ -91,13 +93,13 @@ const poster = Object.values(posters)[0]?.default;
     padding: 0 20px;
     border: 0;
     border-radius: 999px;
-    background: var(--ink);
-    color: var(--ivory);
+    background: var(--surface-dark);
+    color: var(--on-dark);
     font: 600 15px/1 var(--font-body);
     white-space: nowrap;
     cursor: pointer;
   }
   .yt-play svg { flex: none; }
-  .yt-play:hover { background: var(--orange-hover); }
+  .yt-play:hover { background: var(--orange-fill-press); }
   .yt-play:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 </style>

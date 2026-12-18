@@ -10,6 +10,8 @@
       await navigator.clipboard.writeText(btn.dataset.email);
       btn.textContent = btn.dataset.copied;
       status.textContent = btn.dataset.copied;
+      // 5. The Wayfinder nods (its line arrives with the companion in M4).
+      document.dispatchEvent(new CustomEvent('oq:wayfinder', { detail: { nod: true } }));
       setTimeout(() => { btn.textContent = label; status.textContent = ''; }, 2400);
     } catch {
       /* clipboard refused: the address is visible next to the button */

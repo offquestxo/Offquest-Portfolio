@@ -1,0 +1,27 @@
+---
+/**
+ * The small needle inside primary buttons (interaction 1): at rest it points east; on a fine
+ * pointer /js/motion.js turns it toward the cursor through --na. Decorative.
+ */
+---
+
+<svg class="mini-needle" width="18" height="18" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  <g>
+    <polygon points="14,100 100,70 190,100 100,130" />
+    <polygon class="facet" points="14,100 100,100 190,100 100,130" />
+  </g>
+</svg>
+
+<style is:global>
+  .mini-needle { flex: none; }
+  .mini-needle g {
+    transform-box: view-box;
+    transform-origin: 100px 100px;
+    transform: rotate(var(--na, 0deg));
+  }
+  .mini-needle polygon { fill: currentColor; }
+  .mini-needle .facet { opacity: 0.6; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mini-needle g { transition: transform 0.3s cubic-bezier(.3, 1.5, .5, 1); }
+  }
+</style>

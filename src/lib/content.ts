@@ -13,6 +13,8 @@ const sectionSchema = z.object({
   name: z.string(),
   title: z.string().optional(),
   eyebrow: z.string().optional(),
+  /** Work only: the project the dial starts on, and falls back to for #work. Checked against real ids in Work.astro. */
+  defaultProject: z.string().optional(),
 });
 
 const siteSchema = z.object({
@@ -23,8 +25,11 @@ const siteSchema = z.object({
   status: z.string(),
   description: z.string(),
   greeting: z.string(),
+  greetingVi: z.string(),
+  greetingAsl: z.object({ label: z.string(), tag: z.string() }),
   pronunciation: z.string(),
   pronunciationLabel: z.string(),
+  pronunciationPlay: z.string(),
   headline: z.object({ lead: z.string(), accent: z.string() }),
   roles: z.string(),
   links: z.object({ linkedin: z.url(), github: z.url() }),
@@ -34,7 +39,9 @@ const siteSchema = z.object({
   hero: z.object({
     chips: z.array(z.object({ label: z.string(), href: z.string() })),
     wayfinderLabel: z.string(),
+    pause: z.object({ pause: z.string(), play: z.string() }),
   }),
+  theme: z.object({ label: z.string() }),
   sections: z.array(sectionSchema).length(5),
   notFound: z.object({ title: z.string(), body: z.string(), back: z.string() }),
   analytics: z.object({ token: z.string().regex(/^[0-9a-f]{32}$/), host: z.string() }),
@@ -66,6 +73,8 @@ const workshopSchema = z.object({
     }),
     channel: z.object({ href: z.url(), label: z.string() }),
     posterTodo: z.string(),
+    /** Alt text for the Short's poster (src/content/workshop/video/poster.*). */
+    posterAlt: z.string().min(1),
     entries: z.array(
       z.object({ title: z.string(), summary: z.string(), notes: z.array(z.string()).default([]), status: z.string() }),
     ),
