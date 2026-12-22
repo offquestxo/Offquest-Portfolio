@@ -37,6 +37,8 @@ async function earn(page: Page, isMobile: boolean, n: number) {
 }
 
 test('nothing leaves the site before INSERT COIN, and coin events make no requests at all', async ({ page, isMobile, baseURL }) => {
+  // Quiet mode, so the Wayfinder doesn't fetch its lines (same site) in the middle of this.
+  await page.addInitScript(() => localStorage.setItem('offquest:quiet', '1'));
   const ownHost = new URL(baseURL ?? 'http://127.0.0.1').hostname;
   const thirdParty: string[] = [];
   const all: string[] = [];

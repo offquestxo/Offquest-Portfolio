@@ -13,4 +13,4 @@ Workers Builds runs non-production branches (for example `m0-setup`) using the *
 - Previews are available on the Workers Free plan (100 Previews per Worker).
 
 ## Later
-When the Worker gains bindings (KV/D1 for logging, Workers AI in M4), add the preview versions of those bindings inside `previews`, or preview builds will run without them.
+When the Worker gains bindings (e.g. the backup brain in SPEC 13), add the preview versions of those bindings inside `previews`, or preview builds will run without them.

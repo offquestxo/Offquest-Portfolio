@@ -1,0 +1,7 @@
+{
+  "total": 65,
+  "passed": 65,
+  "guardrailTotal": 22,
+  "guardrailPassed": 22,
+  "breaks": 10
+}

@@ -99,6 +99,7 @@
         a.textContent = 'Open it on its own page';
         p.append(a, '.');
         s.append(p);
+        document.dispatchEvent(new CustomEvent('oq:error'));
         return;
       }
       html_.classList.remove('xr-pending');

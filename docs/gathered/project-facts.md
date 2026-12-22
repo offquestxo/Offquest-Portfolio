@@ -31,6 +31,7 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - Why I built it: "I'm learning Vietnamese, and no app could grade my tones, so I built one."
 - Repo: https://github.com/offquestxo/ThanhViet (public)
 - Stack: Next.js, Supabase (Postgres, Auth, RLS) on Vercel · tone engine in Python on Modal: Parselmouth/Praat pitch, PhoWhisper (T4 GPU), NVIDIA Parakeet (hosted).
+- Both speech models are in use: PhoWhisper and Parakeet each hear every recording. The code is public at github.com/offquestxo/ThanhViet (`tone-analysis/modal_app.py`, `engine.py`; Jason, 2026-12-22).
 - Tests: 63 (Python, tone engine) in the public repo.
 - Lesson audio is synthesized (TTS) placeholders. Don't claim native-speaker recordings ship.
 - Guest demo: pitch needle only, running in the browser. No GPU scoring for guests. `[TODO: guest URL]`
@@ -53,7 +54,7 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - Offline-first, with a sync engine. FSRS spaced repetition.
 - Full deck: 2,118 cards. The card count may be shown ("2,118 cards · used daily", Jason, 2026-12-17); the deck's content never is. The term count stays private.
 - Tests: 215 unit, 33 database, 51 end-to-end.
-- Guest demo: original ~25-term sample deck, browser voice only, progress kept in the browser. `[TODO: https://flashcards.offquest-dev.app/?guest=1 — link returns in M5 with the demos; host not live yet]`
+- Guest demo: original 20-term sample deck (corrected from ~25, Jason, 2026-12-18), browser voice only, progress kept in the browser. `[TODO: https://flashcards.offquest-dev.app/?guest=1 — link returns in M5 with the demos; host not live yet]`
 - Flip-card sample term (from that deck, signed off): front "felony"; back "delito grave — not felonía (treachery)".
 - Never name the learner. Never link the private repo.
 

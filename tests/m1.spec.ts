@@ -108,10 +108,12 @@ test('"Thanh Việt" renders in the Vietnamese subset of Space Grotesk', async (
 
 test('keyboard walkthrough reaches every control with a visible focus ring', async ({ page, browserName }, info) => {
   test.skip(info.project.name === 'mobile', 'keyboard walkthrough runs on desktop');
+  // Quiet mode: a companion bubble arriving mid-walk would change the count.
+  await page.addInitScript(() => localStorage.setItem('offquest:quiet', '1'));
   await page.goto('/', { waitUntil: 'networkidle' });
   const expected = await page.evaluate(() =>
     // Roving tabindex (the Work dial) leaves only the selected tab in the Tab order.
-    [...document.querySelectorAll<HTMLElement>('a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), summary, [tabindex="0"], video[controls]')]
+    [...document.querySelectorAll<HTMLElement>('a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), summary, input, [tabindex="0"], video[controls]')]
       .filter((el) => !el.closest('[hidden]') && !el.closest('details:not([open]) > :not(summary)') && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden').length,
   );
   const seen: string[] = [];

@@ -55,6 +55,18 @@
     t.addEventListener('blur', off);
   }
 
+  // ---- 12. idle moment: after 20 s without a sound, the needle turns to the Ask bar ----
+  const ask = hero.querySelector('[data-wf-hero-ask]');
+  if (ask) {
+    let idleT = 0;
+    const rest = () => {
+      clearTimeout(idleT);
+      idleT = setTimeout(() => { if (!reduced.matches && !pointing) wf.lookAt(mark, ask); }, 20000);
+    };
+    ['pointermove', 'pointerdown', 'keydown', 'scroll'].forEach((t) => addEventListener(t, rest, { passive: true }));
+    rest();
+  }
+
   // ---- touch: a tap in the hero (not on a control) is where the needle looks ----
   hero.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' || reduced.matches) return;

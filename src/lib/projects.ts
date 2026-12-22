@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { checkActions } from './actions';
-import { site, workshop } from './content';
+import { ask, guardrails, site, tours, workshop } from './content';
 
 export type Project = CollectionEntry<'projects'>;
 
@@ -36,14 +36,26 @@ export async function assertContent(): Promise<void> {
     if (!p.data.link && !p.data.linkNote) throw new Error(`${p.id}: needs a link or a linkNote`);
   }
   const problems = checkActions(
-    answers.map((a) => ({ id: a.id, action: a.data.action })),
+    [
+      ...answers.map((a) => ({ id: a.id, action: a.data.action })),
+      ...tours.tours.flatMap((t) => t.stops.flatMap((s, i) => [
+        { id: `tour ${t.id}/${i + 1}`, action: s.action },
+        { id: `tour ${t.id}/${i + 1} offer`, action: s.offer ?? null },
+      ])),
+      ...ask.chips.map((c) => ({ id: `chip "${c.label}"`, action: c.action })),
+      ...guardrails.refusals.map((r) => ({ id: `refusal ${r.id}`, action: r.action ?? null })),
+    ],
     {
       slugs,
       sections: site.sections.map((s) => s.id),
       xrayParts: Object.fromEntries(xrays.map((x) => [x.id, x.data.parts.map((p) => p.id)])),
     },
   );
-  if (problems.length) throw new Error(`Invalid Wayfinder actions:\n  ${problems.join('\n  ')}`);
+  const live = new Set(answers.filter((a) => !a.data.hold).map((a) => a.id));
+  for (const id of ask.suggestions) if (!live.has(id)) problems.push(`suggestion "${id}" isn't a live answer`);
+  const refusals = new Set(guardrails.refusals.map((r) => r.id));
+  for (const s of guardrails.screens) if (!refusals.has(s.refusal)) problems.push(`screen ${s.id}: unknown refusal "${s.refusal}"`);
+  if (problems.length) throw new Error(`Invalid Wayfinder content:\n  ${problems.join('\n  ')}`);
   checked = true;
 }
 

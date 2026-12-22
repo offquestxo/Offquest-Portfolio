@@ -13,7 +13,7 @@ result:
 preview:
   kind: flipcard
   label: Sample card
-  # From the ~25-term sample deck, signed off by the learner.
+  # From the 20-term sample deck, signed off by the learner.
   front: felony
   answer:
     text: "delito grave — not felonía (treachery)"
@@ -47,4 +47,4 @@ Offline-first, with its own sync engine: cards and progress live in the browser 
 
 Built with Next.js 16 and Supabase (Postgres, Auth, Storage and one Edge Function).
 
-The guest demo will use an original sample deck of about 25 terms, the browser's own voice, and progress kept in your browser.
+The guest demo will use an original sample deck of 20 terms, the browser's own voice, and progress kept in your browser.
