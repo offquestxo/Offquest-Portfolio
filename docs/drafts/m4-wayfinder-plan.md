@@ -16,7 +16,7 @@ The Wayfinder answers only from the answer bank. Nothing generates text and noth
 6. **Companion:** every trigger in the guide; at most 6 unprompted bubbles a visit, 40 s apart, no repeats, priority order; none on phones while scrolling; quiet mode remembered.
 7. **Tours** (recruiter, engineer, designer) and the **glossary** (highlight a term, or press it in an X-Ray).
 8. **Governed panel** in the Workshop until "X-Ray this site" (M5).
-9. **Evals:** offline only, in CI. 63 cases, 10 of them attempts to break the guardrails.
+9. **Evals:** offline only, in CI. 65 cases, 10 of them attempts to break the guardrails.
 10. **Answer bank:** 94 answers, all approved and live.
 
 The Georgia demo and its AI search are not touched.

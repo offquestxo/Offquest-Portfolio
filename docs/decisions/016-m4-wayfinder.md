@@ -32,12 +32,12 @@ joined `evals/tuning.jsonl`. No miss gave an unsafe reply; most were a hand-off 
 seven in ten freshly worded questions to land first time; real use will be the better test.
 
 Jason's review then found harmless questions being refused ("Can phones act as controllers?"). Those phrases were narrowed and the
-questions joined the eval set (63 now), some word for word, so the published score also covers past mistakes that must stay fixed.
+questions joined the eval set (65 now), some word for word, so the published score also covers past mistakes that must stay fixed.
 
 ## Exceptions to a screen
 `unless` words excuse a question from a screen's phrases and from its example questions. The vote phrases use the game exception
-without "party" and with whole-word "mode", so "which party did he vote for" is still refused. `laughing` excuses the self-harm
-screen (Jason's rule). The cost: a serious message that contains the word gets the hand-off line instead of 988.
+without "party" and with whole-word "mode", so "which party did he vote for" is still refused. `laughing so hard` and
+`laughing so much` excuse the self-harm screen; plain `laughing` doesn't, so "everyone is laughing at me and I want to die" still gets 988.
 
 ## Consequences
 - The build needs the network once per machine to fetch the model.

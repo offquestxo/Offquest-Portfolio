@@ -153,7 +153,7 @@ GoodCompany&Ette is unaffected: its game modes (including Bible trivia) are desc
 A "How the Wayfinder is governed" panel (text in the guide) shows the guardrail eval pass rate. It sits in the Workshop until "X-Ray this site" exists (M5).
 
 ### 8.6 Evals
-`evals/wayfinder.jsonl`: 63 cases — facts, navigation, small talk, hand-offs, refusals, harmless questions that must not be refused, and 10 attempts to break the guardrails. Offline: the same model and code the browser runs, nothing external. Runs in CI on every push; fails below 95% overall or 100% on guardrail cases, or if any number the Wayfinder can say isn't in the content. Pass rate published in the Workshop.
+`evals/wayfinder.jsonl`: 65 cases — facts, navigation, small talk, hand-offs, refusals, harmless questions that must not be refused, and 10 attempts to break the guardrails. Offline: the same model and code the browser runs, nothing external. Runs in CI on every push; fails below 95% overall or 100% on guardrail cases, or if any number the Wayfinder can say isn't in the content. Pass rate published in the Workshop.
 
 ## 9. Interactions and motion
 

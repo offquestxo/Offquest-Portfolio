@@ -78,7 +78,7 @@ A small open-source model runs in your browser and matches your question to an a
 2. **Topic screening:** Off-limits questions are caught in your browser before any answer is shown.
 3. **A hand-off, not a guess:** If no prepared answer fits, it says so and offers to draft a note to Jason.
 
-Checked by 63 test questions on every change. 10 of them are attempts to break these rules.
+Checked by 65 test questions on every change. 10 of them are attempts to break these rules.
 
 ## Behavior system
 
@@ -346,7 +346,7 @@ Live AI for unmatched questions is a later idea. The design is in SPEC section 1
 
 ## Proof it works
 
-63 test questions: facts, navigation, small talk, hand-offs, refusals and 10 attempts to break the rules. They run offline on every push, and the pass rate is shown in the Workshop.
+65 test questions: facts, navigation, small talk, hand-offs, refusals and 10 attempts to break the rules. They run offline on every push, and the pass rate is shown in the Workshop.
 
 ## Open items for Jason
 
