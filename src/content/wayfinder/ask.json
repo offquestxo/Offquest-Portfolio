@@ -17,9 +17,8 @@
   "open": "Ask the Wayfinder",
   "draft": "Draft the note",
   "show": "Show me",
-  "quiet": "Quiet mode",
-  "quietButton": "Quiet",
-  "dismiss": "Dismiss",
+  "quiet": "Quiet",
+  "dismiss": "Close",
   "youAsked": "You asked:",
   "chips": [
     {
@@ -50,5 +49,8 @@
   "nearHeading": "Or did you mean",
   "matched": "Matched to:",
   "shortcutOther": "Ctrl K",
-  "offline": "My answers didn’t load. Jason’s email is at the bottom of the page."
+  "offline": "My answers didn’t load. Jason’s email is at the bottom of the page.",
+  "name": "The Wayfinder",
+  "talk": "Talk to the Wayfinder",
+  "word": "Ask"
 }

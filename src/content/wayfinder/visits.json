@@ -1,0 +1,115 @@
+{
+  "projects": {
+    "gis": {
+      "line": "Interesting, huh? Want to know a fascinating detail about how it was built?",
+      "asks": [
+        {
+          "answer": "how-is-it-free-to-host",
+          "part": "data"
+        },
+        {
+          "answer": "georgia-made-up",
+          "part": "search"
+        },
+        {
+          "answer": "is-it-accessible",
+          "part": "checks"
+        }
+      ]
+    },
+    "thanh-viet": {
+      "line": "This one used to fail native speakers. At their own language. Want to hear how he fixed it?",
+      "asks": [
+        {
+          "answer": "what-was-the-hardest-problem",
+          "part": "score"
+        },
+        {
+          "answer": "how-does-the-needle-work",
+          "part": "tracker"
+        },
+        {
+          "answer": "thanh-viet-speech-models",
+          "part": "score"
+        }
+      ]
+    },
+    "wyrd": {
+      "line": "It checks every claim it makes. Then it asks for a second opinion. Shall I show you?",
+      "asks": [
+        {
+          "answer": "how-does-the-fact-checking-work",
+          "part": "dossiers"
+        },
+        {
+          "answer": "wyrd-no-approval",
+          "part": "chat"
+        },
+        {
+          "answer": "how-does-it-pick-which-ai-model-to-use",
+          "part": "runner"
+        }
+      ]
+    },
+    "interphq": {
+      "line": "Something in here decides exactly when each card comes back. Want to meet it?",
+      "asks": [
+        {
+          "answer": "interphq-next-card",
+          "part": "fsrs"
+        },
+        {
+          "answer": "interphq-offline",
+          "part": "offline"
+        },
+        {
+          "answer": "interphq-who",
+          "part": "app"
+        }
+      ]
+    },
+    "touch-grass": {
+      "line": "Cheating at this one is harder than it looks. I’ve looked into it. Want to know why?",
+      "asks": [
+        {
+          "answer": "how-does-it-stop-cheaters",
+          "part": "replay"
+        },
+        {
+          "answer": "was-it-load-tested",
+          "part": "replay"
+        },
+        {
+          "answer": "touch-grass-start",
+          "part": "game"
+        }
+      ]
+    },
+    "goodcompany": {
+      "line": "When the game ends, the room gets rid of the evidence. Curious?",
+      "asks": [
+        {
+          "answer": "goodcompany-privacy",
+          "part": "rooms"
+        },
+        {
+          "answer": "how-do-the-phones-connect",
+          "part": "screens"
+        },
+        {
+          "answer": "goodcompany-games",
+          "part": "kart"
+        }
+      ]
+    }
+  },
+  "buttons": {
+    "goOn": "Go on",
+    "notNow": "Not now",
+    "quiet": "Quiet, please",
+    "askOwn": "Ask my own",
+    "askElse": "Ask something else",
+    "thatsAll": "That’s all",
+    "neverMind": "Never mind"
+  }
+}

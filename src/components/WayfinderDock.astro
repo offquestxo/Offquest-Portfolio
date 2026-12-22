@@ -1,20 +1,18 @@
 ---
 /**
- * The Wayfinder's corner of the page (M4, decision 016): its button, the companion's bubble and the
- * Ask panel. Shown only with JS; behavior in src/islands/wayfinder/ (built to /wayfinder/app.js).
+ * The Wayfinder's corner of the page (decisions 016 and 017): the Ask button and its panel, the Quiet
+ * switch, and the one companion, which lives in the button and goes out from it with its bubble.
+ * Shown only with JS; behavior in src/islands/wayfinder/ (built to /wayfinder/app.js).
  */
 import WayfinderMark from './WayfinderMark.astro';
 import { ask } from '../lib/content';
 ---
 
 <aside class="wf-dock" aria-label="The Wayfinder" data-wf-dock data-offline={ask.offline}>
-  <div class="wf-bubble" data-wf-bubble hidden>
+  <div class="wf-bubble" role="group" aria-label={ask.name} tabindex="-1" data-wf-bubble hidden>
+    <p class="about" data-wf-about hidden></p>
     <p data-wf-text></p>
-    <div class="row">
-      <button type="button" class="small solid" data-wf-show hidden>{ask.show}</button>
-      <button type="button" class="small" data-wf-hush>{ask.quietButton}</button>
-      <button type="button" class="small" data-wf-dismiss>{ask.dismiss}</button>
-    </div>
+    <div class="acts" data-wf-acts hidden></div>
   </div>
   <p class="visually-hidden" role="status" data-wf-live></p>
 
@@ -29,18 +27,22 @@ import { ask } from '../lib/content';
       <input id="wf-ask" type="text" placeholder={ask.placeholder} maxlength="300" autocomplete="off" enterkeyhint="send" />
       <button type="submit" class="btn btn-dark">{ask.submit}</button>
     </form>
-    <div class="foot">
-      <button type="button" class="quiet oq-switch" role="switch" aria-checked="false" data-wf-quiet>
-        <span class="track" aria-hidden="true"><span class="knob"></span></span>{ask.quiet}
-      </button>
-      <p>{ask.privacy}</p>
-    </div>
+    <p class="foot">{ask.privacy}</p>
   </div>
 
   <button type="button" class="wf-open" aria-expanded="false" aria-controls="wf-panel" aria-label={ask.open} data-wf-open>
-    <WayfinderMark size={44} live id="dock-wayfinder" />
+    <span aria-hidden="true">{ask.word}</span>
   </button>
-  <span class="state" aria-hidden="true" data-wf-state data-names={JSON.stringify(ask.states)}></span>
+  <div class="side">
+    <span class="state" aria-hidden="true" data-wf-state data-names={JSON.stringify(ask.states)}></span>
+    <button type="button" class="quiet oq-switch" role="switch" aria-checked="false" data-wf-quiet>
+      <span class="track" aria-hidden="true"><span class="knob"></span></span>{ask.quiet}
+    </button>
+  </div>
+  <button type="button" class="wf-companion" aria-label={ask.talk} data-mode="away" inert data-wf-companion>
+    <span class="shadow" aria-hidden="true" data-wf-shadow></span>
+    <span class="tilt" data-wf-tilt><WayfinderMark size={112} live disc id="dock-wayfinder" /></span>
+  </button>
 </aside>
 
 <script src="/wayfinder/app.js" type="module" is:inline></script>
@@ -53,34 +55,73 @@ import { ask } from '../lib/content';
     bottom: 20px;
     z-index: 40;
     display: block;
-    width: 60px;
-    height: 60px;
+    width: 64px;
+    height: 64px;
   }
   /* Placed from the button's corner, so opening one never resizes the dock (that counted as layout shift). */
-  .wf-bubble, .wf-panel { position: absolute; right: 0; bottom: 72px; }
+  .wf-panel { position: absolute; right: 0; bottom: 76px; }
+  /* The companion's spot: an empty dashed ring with "Ask" in it, unless it's home. */
   .wf-open {
     position: relative;
-    width: 60px;
-    height: 60px;
+    width: 64px;
+    height: 64px;
     display: grid;
     place-items: center;
+    padding: 0;
     border: 1px solid var(--line-2);
     border-radius: 999px;
     background: var(--card);
+    color: var(--ink-2);
+    font: 600 14px var(--font-body);
     box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--night) 50%, transparent);
     cursor: pointer;
   }
   .wf-open:focus-visible { border-radius: 999px; }
-  .wf-open .wayfinder { --wf-bg: var(--card); width: 44px; }
-  .wf-open .wf-orbit { display: none; }
-  /* Always on screen, so it holds still until something happens (WCAG 2.2.2). */
-  .wf-open .wf-live:is([data-state='idle'], [data-state='curious'], [data-state='exploring'], [data-state='sleeping']) :is(.wf-body, .wf-anim) { animation: none !important; }
+  .wf-open::before { content: ''; position: absolute; inset: 8px; border: 2px dashed var(--line-2); border-radius: 50%; }
+  .wf-open.in > span, .wf-open.in::before { visibility: hidden; }
+
+  .wf-companion {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    width: 112px;
+    height: 112px;
+    padding: 0;
+    border: 0;
+    background: none;
+    transform-origin: 46% 46%; /* the hub */
+    will-change: transform;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  .wf-companion[data-mode='home'] { z-index: 1; pointer-events: none; }
+  .wf-companion[data-mode='away'] { visibility: hidden; }
+  .wf-companion:focus-visible { border-radius: 50%; }
+  .wf-companion .tilt { position: absolute; inset: 0; transform-origin: 46% 46%; }
+  .wf-companion .wayfinder { --wf-bg: var(--card); width: 100%; height: 100%; }
+  .wf-companion .wf-orbit { display: none; }
+  .wf-companion .wf-live .needle { transition: none; } /* src/islands/wayfinder/body.ts turns it every frame */
+  .wf-companion .shadow {
+    position: absolute;
+    left: 12%;
+    top: 104%;
+    width: 68%;
+    height: 12%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--night) 35%, transparent), transparent);
+  }
+  /* body.ts moves it; these loops would never let it hold still in the dock (WCAG 2.2.2). */
+  .wf-companion .wf-live:is([data-state='idle'], [data-state='curious'], [data-state='exploring'], [data-state='sleeping']) :is(.wf-body, .wf-anim) { animation: none !important; }
+  .wf-companion.blueprint .wf-disc { fill: var(--night); }
+  .wf-companion.blueprint .ring { stroke: var(--orange-night-text); stroke-width: 2; stroke-dasharray: 1.2 0.7; }
+  .wf-companion.blueprint :is(.needle-body, .needle-facet) { fill: none; stroke: var(--orange-night-text); stroke-width: 2; }
+  .wf-companion.blueprint .hub { fill: var(--orange-night-text); stroke: none; }
+
+  .wf-dock .side { position: absolute; right: 72px; bottom: 10px; display: flex; align-items: center; gap: 8px; }
   .wf-dock .state { display: none; }
   @media (prefers-reduced-motion: reduce) {
     .wf-dock .state {
-      position: absolute;
-      right: 68px;
-      bottom: 18px;
       display: block;
       padding: 2px 8px;
       border-radius: 6px;
@@ -91,6 +132,19 @@ import { ask } from '../lib/content';
       color: var(--ink-2);
     }
   }
+  .wf-dock .quiet {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px 0 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink-2);
+    font: 600 13px var(--font-body);
+    cursor: pointer;
+  }
 
   .wf-bubble, .wf-panel {
     border: 1px solid var(--line-2);
@@ -98,9 +152,38 @@ import { ask } from '../lib/content';
     color: var(--ink);
     box-shadow: 0 16px 40px -16px color-mix(in srgb, var(--night) 45%, transparent);
   }
-  .wf-bubble { width: max-content; max-width: min(300px, calc(100vw - 40px)); padding: 14px 16px 10px; border-radius: 16px 16px 4px 16px; }
+  /* Placed with `translate` by visits.ts, so moving it never counts as layout shift. */
+  .wf-bubble {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    width: max-content;
+    max-width: min(330px, calc(100vw - 24px));
+    max-height: calc(100vh - 90px);
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px 16px;
+    border-radius: 18px;
+    opacity: 0; /* not visibility: focus stays in it between one line and the next */
+    pointer-events: none;
+    scale: 0.6;
+    transform-origin: var(--from, 50% 50%);
+  }
+  .wf-bubble.on { opacity: 1; pointer-events: auto; scale: 1; }
+  .wf-bubble:focus { outline: none; }
+  .wf-bubble:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 18px; }
   .wf-bubble p { font-size: 15px; line-height: 1.45; }
-  .wf-bubble .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .wf-bubble .about { margin-bottom: 6px; font-size: 13px; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+  .wf-bubble .note { flex: 1 1 100%; font-size: 13px; color: var(--muted); }
+  .wf-bubble [data-wf-text] span { opacity: 0; }
+  .wf-bubble [data-wf-text] span.said { opacity: 1; }
+  .wf-bubble .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .wf-bubble .acts[hidden] { display: none; }
+  .wf-bubble .small.wide { flex: 1 1 100%; padding-block: 8px; text-align: left; line-height: 1.3; }
+  .wf-bubble .small.plain { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+  .wf-bubble form { flex: 1 1 100%; display: flex; gap: 8px; }
   .wf-dock .small {
     min-height: 44px;
     padding: 0 12px;
@@ -139,7 +222,7 @@ import { ask } from '../lib/content';
   .wf-panel .chip { padding: 8px 14px; background: transparent; font-family: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
   .wf-panel .wf-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
   .wf-panel form { display: flex; gap: 8px; }
-  .wf-panel input {
+  :is(.wf-panel, .wf-bubble) input {
     flex: 1;
     min-width: 0;
     min-height: 44px;
@@ -150,23 +233,8 @@ import { ask } from '../lib/content';
     color: var(--ink);
     font: inherit;
   }
-  .wf-panel input::placeholder { color: var(--muted); opacity: 1; }
-  .wf-panel .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font-size: 13px; color: var(--muted); }
-  .wf-panel .foot p { flex: 1 1 180px; }
-  .wf-panel .quiet {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink-2);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
+  :is(.wf-panel, .wf-bubble) input::placeholder { color: var(--muted); opacity: 1; }
+  .wf-panel .foot { font-size: 13px; color: var(--muted); }
   /* A tour needs the page more than the panel does. */
   .wf-dock.touring .wf-panel :is(form, .foot) { display: none; }
 
@@ -176,11 +244,14 @@ import { ask } from '../lib/content';
   }
   @media (max-width: 759px) {
     html.js .wf-dock { right: 12px; bottom: 12px; }
+    .wf-companion { width: 84px; height: 84px; }
     .wf-panel { width: calc(100vw - 24px); max-height: min(70vh, calc(100dvh - 96px)); }
     .wf-dock.touring .wf-panel { max-height: 48vh; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .wf-bubble:not([hidden]), .wf-panel:not([hidden]) { animation: wf-pop var(--dur-ui) var(--ease-out); }
+    .wf-panel:not([hidden]) { animation: wf-pop var(--dur-ui) var(--ease-out); }
+    .wf-bubble.on { transition: scale 0.28s var(--ease-spring), opacity 0.16s; }
+    .wf-bubble [data-wf-text] span { transition: opacity 0.12s; }
   }
   @keyframes wf-pop { from { opacity: 0; transform: translateY(8px); } }
 </style>

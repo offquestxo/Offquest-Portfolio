@@ -46,6 +46,12 @@ export type Verdict =
   | { kind: 'answer'; id: string; score: number; near?: string[] }
   | { kind: 'refusal'; id: string; score: number; near?: string[] };
 
+/** src/content/wayfinder/visits.json: what the companion offers on each project. */
+export interface Visits {
+  projects: Record<string, { line: string; asks: { answer: string; part: string }[] }>;
+  buttons: Record<'goOn' | 'notNow' | 'quiet' | 'askOwn' | 'askElse' | 'thatsAll' | 'neverMind', string>;
+}
+
 /** The panel's wording (src/content/wayfinder/ask.json), shipped inside bank.json. */
 export interface AskCopy {
   suggestions: string[];
@@ -55,10 +61,15 @@ export interface AskCopy {
   thinking: string;
   draft: string;
   show: string;
+  submit: string;
+  placeholder: string;
+  label: string;
+  dismiss: string;
+  privacy: string;
   youAsked: string;
   shortcutOther: string;
   noteDraft: { subject: string; greeting: string; explored: string; body: string };
   states: Record<string, string>;
 }
 
-export type SiteBank = Bank & { ui: AskCopy; email: string };
+export type SiteBank = Bank & { visits: Visits; ui: AskCopy; email: string };

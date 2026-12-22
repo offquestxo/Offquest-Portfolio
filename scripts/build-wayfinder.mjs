@@ -24,7 +24,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const put = (name, data) => { writeFileSync(join(out, name), data); return `/wayfinder/${name}`; };
 
-put('bank.json', JSON.stringify({ ...bank, ui: read('src/content/wayfinder/ask.json'), email: read('src/content/site.json').email }));
+put('bank.json', JSON.stringify({ ...bank, ui: read('src/content/wayfinder/ask.json'), visits: read('src/content/wayfinder/visits.json'), email: read('src/content/site.json').email }));
 const wasm = readFileSync(WASM);
 put('matcher.json', JSON.stringify({
   model: `/${MODEL_DIR}/${MODEL_FILES.model.as}`,

@@ -5,6 +5,7 @@ import siteJson from '../content/site.json';
 import workshopJson from '../content/workshop.json';
 import guardrailsJson from '../content/wayfinder/guardrails.json';
 import askJson from '../content/wayfinder/ask.json';
+import visitsJson from '../content/wayfinder/visits.json';
 import toursJson from '../content/wayfinder/tours.json';
 import governanceJson from '../content/wayfinder/governance.json';
 import evalsJson from '../content/wayfinder/evals.json';
@@ -123,13 +124,27 @@ const askSchema = z.object({
   draft: z.string(),
   show: z.string(),
   quiet: z.string(),
-  quietButton: z.string(),
+  name: z.string(),
+  talk: z.string(),
+  word: z.string(),
   dismiss: z.string(),
   youAsked: z.string(),
   offline: z.string(),
   chips: z.array(z.object({ label: z.string(), action: z.string() })),
   noteDraft: z.object({ subject: z.string(), greeting: z.string(), explored: z.string(), body: z.string() }),
   states: z.record(z.string(), z.string()),
+});
+
+const visitsSchema = z.object({
+  projects: z.record(z.string(), z.object({
+    line: z.string(),
+    /** The first is what "Go on" shows. */
+    asks: z.array(z.object({ answer: z.string(), part: z.string() })).min(1),
+  })),
+  buttons: z.object({
+    goOn: z.string(), notNow: z.string(), quiet: z.string(), askOwn: z.string(),
+    askElse: z.string(), thatsAll: z.string(), neverMind: z.string(),
+  }),
 });
 
 const toursSchema = z.object({
@@ -207,6 +222,7 @@ export const site = siteSchema.parse(siteJson);
 export const workshop = workshopSchema.parse(workshopJson);
 export const guardrails = guardrailsSchema.parse(guardrailsJson);
 export const ask = askSchema.parse(askJson);
+export const visits = visitsSchema.parse(visitsJson);
 export const tours = toursSchema.parse(toursJson);
 export const governance = governanceSchema.parse(governanceJson);
 export const evals = evalsSchema.parse(evalsJson);

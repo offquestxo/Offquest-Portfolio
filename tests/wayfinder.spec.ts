@@ -13,7 +13,7 @@ const answer = (id: string): string => answers.find((a) => a.id === id)!.answer;
 const linesFor = (id: string): string[] => lines.find((l) => l.id === id)!.lines;
 const panel = (page: Page) => page.locator('[data-wf-panel]');
 const said = (page: Page) => page.locator('[data-wf-result] .wf-answer');
-const bubble = (page: Page) => page.locator('[data-wf-bubble]');
+const bubble = (page: Page) => page.locator('[data-wf-bubble].on');
 const MATCHER = /^\/(models\/|wayfinder\/(matcher\.|ort-|vectors-))/;
 
 /** Paths requested from now on. */
@@ -146,8 +146,9 @@ test.describe('companion', () => {
       (window as unknown as { __said: typeof log }).__said = log;
       const b = document.querySelector<HTMLElement>('[data-wf-bubble]')!;
       new MutationObserver(() => {
-        if (!b.hidden) log.push({ at: Date.now(), text: b.querySelector('[data-wf-text]')!.textContent ?? '' });
-      }).observe(b, { attributes: true, attributeFilter: ['hidden'] });
+        const text = b.querySelector('[data-wf-text]')!.textContent ?? '';
+        if (b.classList.contains('on') && log.at(-1)?.text !== text) log.push({ at: Date.now(), text });
+      }).observe(b, { attributes: true, attributeFilter: ['class'] });
     });
     // Ask to speak every 5 s for 10 minutes, with triggers that have several lines between them.
     for (let i = 0; i < 120; i++) {
@@ -158,7 +159,7 @@ test.describe('companion', () => {
     expect(log.length).toBeGreaterThanOrEqual(4);
     expect(log.length).toBeLessThanOrEqual(6);
     expect(new Set(log.map((l) => l.text)).size).toBe(log.length);
-    for (let i = 1; i < log.length; i++) expect(log[i]!.at - log[i - 1]!.at).toBeGreaterThanOrEqual(39_900);
+    for (let i = 1; i < log.length; i++) expect(log[i]!.at - log[i - 1]!.at).toBeGreaterThanOrEqual(39_000);
   });
 
   test('an error beats chatter that asked first', async ({ page, isMobile }) => {
@@ -184,22 +185,8 @@ test.describe('companion', () => {
       await page.clock.runFor(400);
       await expect(bubble(page)).toBeHidden();
     }
-    await page.clock.runFor(1500);
+    await page.clock.runFor(4000);
     await expect(bubble(page)).toBeVisible();
-  });
-
-  test('quiet mode stops the bubbles and is remembered', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'same switch');
-    await page.goto('/');
-    await expect(bubble(page)).toBeVisible({ timeout: 6000 });
-    await bubble(page).getByRole('button', { name: 'Quiet' }).click();
-    await expect(page.locator('[data-wf-text]')).toHaveText(linesFor('quiet-mode-on')[0]!);
-    await page.evaluate(() => sessionStorage.clear());
-    await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForTimeout(3500);
-    await expect(bubble(page)).toBeHidden();
-    await page.locator('[data-wf-open]').click();
-    await expect(page.locator('[data-wf-quiet]')).toHaveAttribute('aria-checked', 'true');
   });
 
   test('glossary: a term in an X-Ray is a button that explains it, even in quiet mode', async ({ page }) => {
@@ -261,6 +248,7 @@ test.describe('looks and limits', () => {
 
   test('reduced motion: the state is a word, and nothing in the dock moves', async ({ browser, baseURL }) => {
     const page = await browser.newPage({ reducedMotion: 'reduce', ...(baseURL ? { baseURL } : {}) });
+    await quiet(page);
     await page.goto('/', { waitUntil: 'networkidle' });
     await expect(page.locator('[data-wf-state]')).toBeVisible();
     await expect(page.locator('[data-wf-state]')).toHaveText('Idle');

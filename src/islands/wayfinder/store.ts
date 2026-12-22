@@ -9,6 +9,10 @@ export interface Visit {
   used: string[];
   projects: string[];
   xrays: string[];
+  /** Projects whose lead-in has been said. */
+  leads: string[];
+  /** Surprises already used: each happens at most once a visit. */
+  once: string[];
 }
 
 const VISIT = 'offquest:wayfinder';
@@ -22,7 +26,7 @@ function put(store: () => Storage, key: string, value: string): void {
   try { store().setItem(key, value); } catch { /* storage blocked: remembered until the page closes */ }
 }
 
-const fresh: Visit = { refusals: 0, bubbles: 0, lastBubble: 0, used: [], projects: [], xrays: [] };
+const fresh: Visit = { refusals: 0, bubbles: 0, lastBubble: 0, used: [], projects: [], xrays: [], leads: [], once: [] };
 function load(): { visit: Visit; isNew: boolean } {
   try {
     const raw = get(() => sessionStorage, VISIT);
