@@ -7,11 +7,12 @@
     "node": ">=22.23"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/build-wayfinder.mjs && astro dev",
+    "build": "node scripts/build-wayfinder.mjs && astro build",
     "preview": "wrangler dev --port 8787",
     "check": "astro check && tsc --noEmit -p worker/tsconfig.json",
     "test": "playwright test",
+    "eval": "node evals/run.mjs",
     "fonts": "node scripts/copy-fonts.mjs"
   },
   "devDependencies": {
@@ -22,9 +23,12 @@
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/mrs-saint-delafield": "^5.3.1",
     "@fontsource/space-grotesk": "^5.3.1",
+    "@huggingface/tokenizers": "0.2.0",
     "@playwright/test": "^1.66.0",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.5.2",
+    "esbuild": "0.28.2",
+    "onnxruntime-web": "1.30.0",
     "satori": "^0.66.1",
     "typescript": "^6.0.3",
     "wrangler": "^4.175.0"

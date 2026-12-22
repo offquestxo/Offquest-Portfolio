@@ -2,31 +2,47 @@
   {
     "id": "rls",
     "term": "RLS",
-    "definition": "Row-level security: the database itself makes sure each user can only read their own rows."
+    "definition": "Row-level security: the database itself makes sure each user can only read their own rows.",
+    "aliases": [
+      "row-level security"
+    ]
   },
   {
     "id": "pmtiles",
     "term": "PMTiles",
-    "definition": "One map file served in small pieces, so a map loads without a map server."
+    "definition": "One map file served in small pieces, so a map loads without a map server.",
+    "aliases": []
   },
   {
     "id": "decision-log",
     "term": "Decision log",
-    "definition": "A running record of why each technical choice was made."
+    "definition": "A running record of why each technical choice was made.",
+    "aliases": [
+      "decision logs"
+    ]
   },
   {
     "id": "mcp",
     "term": "MCP",
-    "definition": "Model Context Protocol: a standard way to give AI agents tools and data."
+    "definition": "Model Context Protocol: a standard way to give AI agents tools and data.",
+    "aliases": [
+      "Model Context Protocol"
+    ]
   },
   {
     "id": "agent",
     "term": "Agent",
-    "definition": "An AI that plans steps and uses tools, not just one that answers."
+    "definition": "An AI that plans steps and uses tools, not just one that answers.",
+    "aliases": [
+      "agents"
+    ]
   },
   {
     "id": "cold-start",
     "term": "Cold start",
-    "definition": "The wait while a sleeping server wakes up for its first request."
+    "definition": "The wait while a sleeping server wakes up for its first request.",
+    "aliases": [
+      "cold starts"
+    ]
   }
 ]

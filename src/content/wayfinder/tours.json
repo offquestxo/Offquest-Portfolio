@@ -1,0 +1,43 @@
+{
+  "choose": "Pick a guide. They’re all me.",
+  "next": "Next stop",
+  "back": "Back",
+  "end": "End the tour",
+  "done": "Tour’s over. Stay curious.",
+  "tours": [
+    {
+      "id": "recruiter",
+      "label": "Recruiter",
+      "name": "Recruiter tour",
+      "stops": [
+        { "action": "open_card(thanh-viet)", "line": "Start with Thanh Việt. It grades Vietnamese tones, and native speakers’ pass rate went from 33% to 94% after he rebuilt the scoring." },
+        { "action": "open_card(gis)", "line": "Georgia Data Explorer: 1,518 indicators on one map, for $0 a month. It’s live, so go ahead and poke it." },
+        { "action": "navigate(workshop)", "line": "This is how he works. AI agents write most of the code; the specs, decisions and tests are his. All 970 tests of them." },
+        { "action": "navigate(contact)", "line": "And here’s the man himself, or at least his email. I can draft the note.", "offer": "draft_intro" }
+      ]
+    },
+    {
+      "id": "engineer",
+      "label": "Engineer",
+      "name": "Engineer tour",
+      "stops": [
+        { "action": "open_xray(thanh-viet,score)", "line": "The scoring service. The first rule failed native speakers on two-thirds of single words, so he rebuilt it around PhoWhisper and native pitch contours." },
+        { "action": "open_xray(wyrd,dossiers)", "line": "Wyrd’s agents wait for approval, then every claim is checked against its quoted source. 41 of 41 held up." },
+        { "action": "open_xray(touch-grass,replay)", "line": "The server replays every run to check the score. Trusting the browser is for optimists." },
+        { "action": "open_xray(interphq,offline)", "line": "Offline first: cards and progress live in the browser, then sync. Very self-sufficient. I relate." },
+        { "action": "navigate(workshop)", "line": "The receipts: specs, a decision log, test runs, and the rules that keep me in line." }
+      ]
+    },
+    {
+      "id": "designer",
+      "label": "Designer",
+      "name": "Designer tour",
+      "stops": [
+        { "action": "navigate(top)", "line": "Start with me. The ring is a Q, its tail is my needle. Move your cursor and I’ll follow it. Professionally." },
+        { "action": "open_card(thanh-viet)", "line": "Thanh Việt’s curriculum and interface are his. The needle shows your voice as you speak." },
+        { "action": "open_card(gis)", "line": "One map, a table, a scatterplot and histograms, all linked. axe found 0 violations on 18 screens." },
+        { "action": "navigate(arcade)", "line": "The Arcade. One TV, a phone for everyone, and a capybara in a bow tie. I didn’t make that up." }
+      ]
+    }
+  ]
+}

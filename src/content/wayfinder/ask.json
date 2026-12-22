@@ -1,0 +1,54 @@
+{
+  "label": "Ask the Wayfinder",
+  "placeholder": "What’s the hardest problem he’s solved?",
+  "submit": "Ask",
+  "shortcut": "⌘K",
+  "note": "Every answer is a prepared one, and your question never leaves this browser. Your first question may download a small open-source model (about 26 MB) to work out what you mean.",
+  "privacy": "Prepared answers only. Your question stays in this browser.",
+  "suggestHeading": "What people usually ask",
+  "suggestions": [
+    "what-was-the-hardest-problem",
+    "does-he-write-the-code-himself",
+    "what-roles-is-he-looking-for",
+    "show-me-around"
+  ],
+  "thinking": "Thinking",
+  "close": "Close",
+  "open": "Ask the Wayfinder",
+  "draft": "Draft the note",
+  "show": "Show me",
+  "quiet": "Quiet mode",
+  "quietButton": "Quiet",
+  "dismiss": "Dismiss",
+  "youAsked": "You asked:",
+  "chips": [
+    {
+      "label": "Take the tour",
+      "action": "start_tour(choose)"
+    },
+    {
+      "label": "Open an X-Ray",
+      "action": "open_xray(gis)"
+    }
+  ],
+  "noteDraft": {
+    "subject": "Hello from your portfolio",
+    "greeting": "Hi Jason,",
+    "explored": "I’ve been looking around your site: {list}.",
+    "body": "[Your message here]"
+  },
+  "states": {
+    "idle": "Idle",
+    "curious": "Curious",
+    "exploring": "Exploring",
+    "excited": "Excited",
+    "sarcastic": "Sarcastic",
+    "thinking": "Thinking",
+    "surprised": "Surprised",
+    "sleeping": "Sleeping"
+  },
+  "nearHeading": "Or did you mean",
+  "matched": "Matched to:",
+  "shortcutOther": "Ctrl K",
+  "offline": "My answers didn’t load. Jason’s email is at the bottom of the page."
+}

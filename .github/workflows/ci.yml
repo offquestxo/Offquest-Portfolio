@@ -30,6 +30,9 @@ jobs:
       - name: Typecheck
         run: npm run check
 
+      - name: Wayfinder evals (offline)
+        run: npm run eval
+
       - name: Build
         run: npm run build
 

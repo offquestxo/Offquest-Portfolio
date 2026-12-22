@@ -85,6 +85,8 @@ const answers = defineCollection({
     alternatives: z.array(z.string()),
     answer: z.string(),
     action: z.string().nullable(),
+    /** Why this answer isn't live yet. Held answers never reach the browser. */
+    hold: z.string().optional(),
   }),
 });
 
@@ -95,7 +97,7 @@ const lines = defineCollection({
 
 const glossary = defineCollection({
   loader: file('src/content/wayfinder/glossary.json'),
-  schema: z.object({ term: z.string(), definition: z.string() }),
+  schema: z.object({ term: z.string(), definition: z.string(), aliases: z.array(z.string()) }),
 });
 
 export const collections = { projects, xray, answers, lines, glossary };

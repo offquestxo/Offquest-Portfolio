@@ -1,0 +1,13 @@
+{
+  "title": "How the Wayfinder is governed",
+  "intro": "It’s scoped to Jason’s professional work. It declines politics, religion, personal topics, profanity and anything inappropriate, and every refusal says so plainly.",
+  "how": "A small open-source model runs in your browser and matches your question to an answer that’s already written. Nothing is generated, and your question never leaves your browser.",
+  "rules": [
+    { "name": "Approved answers only", "text": "It can only show answers Jason approved." },
+    { "name": "Topic screening", "text": "Off-limits questions are caught in your browser before any answer is shown." },
+    { "name": "A hand-off, not a guess", "text": "If no prepared answer fits, it says so and offers to draft a note to Jason." }
+  ],
+  "evals": "Checked by {total} test questions on every change. {breaks} of them are attempts to break these rules.",
+  "overallLabel": "questions handled correctly",
+  "guardrailLabel": "guardrail questions held"
+}

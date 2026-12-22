@@ -4,6 +4,10 @@ import { z } from 'astro/zod';
 import siteJson from '../content/site.json';
 import workshopJson from '../content/workshop.json';
 import guardrailsJson from '../content/wayfinder/guardrails.json';
+import askJson from '../content/wayfinder/ask.json';
+import toursJson from '../content/wayfinder/tours.json';
+import governanceJson from '../content/wayfinder/governance.json';
+import evalsJson from '../content/wayfinder/evals.json';
 import arcadeJson from '../content/arcade.json';
 
 const sectionSchema = z.object({
@@ -87,7 +91,80 @@ const guardrailsSchema = z.object({
   refusals: z.array(
     z.object({ id: z.string(), situation: z.string(), line: z.string(), action: z.string().optional() }),
   ),
+  /** Topic screening (SPEC 8.5): whole words or phrases, * for any ending; `anchors` are compared by meaning. */
+  screens: z.array(
+    z.object({
+      id: z.string(),
+      refusal: z.string(),
+      phrases: z.array(z.string().min(2)).min(1),
+      unless: z.array(z.string()).optional(),
+      anchors: z.array(z.string()),
+    }),
+  ),
+  refusalsBeforeRepeated: z.number().int().positive(),
   scopeNote: z.string(),
+});
+
+const askSchema = z.object({
+  label: z.string(),
+  placeholder: z.string(),
+  submit: z.string(),
+  shortcut: z.string(),
+  shortcutOther: z.string(),
+  note: z.string(),
+  privacy: z.string(),
+  suggestHeading: z.string(),
+  nearHeading: z.string(),
+  matched: z.string(),
+  suggestions: z.array(z.string()).min(1),
+  thinking: z.string(),
+  close: z.string(),
+  open: z.string(),
+  draft: z.string(),
+  show: z.string(),
+  quiet: z.string(),
+  quietButton: z.string(),
+  dismiss: z.string(),
+  youAsked: z.string(),
+  offline: z.string(),
+  chips: z.array(z.object({ label: z.string(), action: z.string() })),
+  noteDraft: z.object({ subject: z.string(), greeting: z.string(), explored: z.string(), body: z.string() }),
+  states: z.record(z.string(), z.string()),
+});
+
+const toursSchema = z.object({
+  choose: z.string(),
+  next: z.string(),
+  back: z.string(),
+  end: z.string(),
+  done: z.string(),
+  tours: z.array(
+    z.object({
+      id: z.enum(['recruiter', 'engineer', 'designer']),
+      label: z.string(),
+      name: z.string(),
+      stops: z.array(z.object({ action: z.string(), line: z.string(), offer: z.string().optional() })).min(1),
+    }),
+  ).length(3),
+});
+
+const governanceSchema = z.object({
+  title: z.string(),
+  intro: z.string(),
+  how: z.string(),
+  rules: z.array(z.object({ name: z.string(), text: z.string() })),
+  evals: z.string(),
+  overallLabel: z.string(),
+  guardrailLabel: z.string(),
+});
+
+/** Written by `npm run eval -- --write`; CI fails if it's out of date. */
+const evalsSchema = z.object({
+  total: z.number().int(),
+  passed: z.number().int(),
+  guardrailTotal: z.number().int(),
+  guardrailPassed: z.number().int(),
+  breaks: z.number().int(),
 });
 
 const square = z.string().regex(/^[a-h][1-8]$/);
@@ -129,6 +206,10 @@ const arcadeSchema = z.object({
 export const site = siteSchema.parse(siteJson);
 export const workshop = workshopSchema.parse(workshopJson);
 export const guardrails = guardrailsSchema.parse(guardrailsJson);
+export const ask = askSchema.parse(askJson);
+export const tours = toursSchema.parse(toursJson);
+export const governance = governanceSchema.parse(governanceJson);
+export const evals = evalsSchema.parse(evalsJson);
 export const arcade = arcadeSchema.parse(arcadeJson);
 
 export type Site = typeof site;
