@@ -1,5 +1,5 @@
 // The Wayfinder's motion states (docs/wayfinder-guide.md, "Behavior system"). Motion only:
-// speech bubbles arrive with the companion engine in M4. Every live mark (.wf-live) has a
+// words are the companion's job (src/islands/wayfinder/companion.ts). Every live mark (.wf-live) has a
 // data-state the CSS in WayfinderMark.astro animates; this file decides which state and
 // where the needle points. Under prefers-reduced-motion the CSS plays nothing, and the
 // moods that only exist as motion (sleeping, sarcastic, circling) are skipped here too.
@@ -145,6 +145,7 @@
       circle.a = a;
       if (Math.abs(circle.swept) >= 2 * Math.PI && now - circle.since >= 3000) {
         set(m, 'sarcastic');
+        document.dispatchEvent(new CustomEvent('oq:circling')); // the companion may have a line for this
         circle = null;
       }
     }

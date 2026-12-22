@@ -194,7 +194,8 @@
 
 /* deep-link load: hidden (not removed) until the blueprint is in, so nothing visibly moves */
 html.xr-pending #main > #work ~ *,
-html.xr-pending body > main ~ * { visibility: hidden; }
+/* The Wayfinder's dock floats, so it can't shift; hiding it would drop keyboard focus mid-tour. */
+html.xr-pending body > main ~ *:not(.wf-dock) { visibility: hidden; }
 
 /* ---- the switch and its no-JS link, in the Work panel ---- */
 .xray-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -229,3 +230,18 @@ html.js .xray-switch {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+/* A glossary term inside an X-Ray (M4): press for a one-line definition. */
+.gloss {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: help;
+}
+.gloss:hover { color: var(--orange-night-text); }

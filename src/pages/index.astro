@@ -5,6 +5,7 @@ import Work from '../components/sections/Work.astro';
 import Video from '../components/sections/Video.astro';
 import Arcade from '../components/sections/Arcade.astro';
 import Workshop from '../components/sections/Workshop.astro';
+import WayfinderDock from '../components/WayfinderDock.astro';
 import Contact from '../components/sections/Contact.astro';
 import { site } from '../lib/content';
 import { assertContent, getProjects } from '../lib/projects';
@@ -20,4 +21,5 @@ const projects = await getProjects();
   <Arcade projects={projects} />
   <Workshop />
   <Contact slot="footer" />
+  <WayfinderDock slot="footer" />
 </Base>

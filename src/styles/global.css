@@ -210,3 +210,4 @@ a:hover { color: var(--orange-hover); }
   .oq-switch .track::before { transition: transform var(--dur-ui) var(--ease-out); }
   .oq-switch .knob { transition: transform 0.35s var(--ease-snap), background-color var(--dur-ui) var(--ease-out); }
 }
+.btn-dark .mini-needle { color: var(--orange-night); }
