@@ -14,7 +14,11 @@
   const rest = new WeakMap(); // the state a one-off returns to
   const turned = new WeakMap(); // cumulative needle rotation, so it takes the short way round
 
+  // Paused means still: no new state, no turning, until Play.
+  const paused = (el) => el.classList.contains('wf-paused');
+
   function set(el, state) {
+    if (paused(el)) return;
     clearTimeout(timers.get(el));
     if (ONCE[state]) {
       el.dataset.state = state;
@@ -27,6 +31,7 @@
 
   /** Point the needle at a screen bearing (degrees; 0 = east, 90 = south). */
   function aim(el, deg) {
+    if (paused(el)) return;
     const prev = turned.get(el) ?? 0;
     const target = deg - 45;
     const next = prev + ((((target - prev) % 360) + 540) % 360) - 180;
@@ -49,6 +54,7 @@
   }
 
   function nod(el) {
+    if (paused(el)) return;
     el.dataset.nod = el.dataset.nod === 'a' ? 'b' : 'a';
     clearTimeout(el._nodT);
     el._nodT = setTimeout(() => delete el.dataset.nod, 850);
@@ -95,6 +101,7 @@
     if (asleep) {
       asleep = false;
       marks.forEach((m) => {
+        if (paused(m)) return;
         const b = beforeSleep.get(m);
         if (b) { m.style.setProperty('--wf-aim', b.aim); turned.set(m, b.turned); }
         set(m, b ? b.state : 'idle');
@@ -164,9 +171,25 @@
     sync();
     reduced.addEventListener('change', sync);
     btn.addEventListener('click', () => {
-      const paused = mark.classList.toggle('wf-paused');
-      btn.setAttribute('aria-pressed', String(paused));
-      btn.textContent = paused ? btn.dataset.labelPlay : btn.dataset.labelPause;
+      const on = !paused(mark);
+      if (on) {
+        // Stop where it is: finish any one-off first, then freeze the needle mid-turn if it's turning.
+        clearTimeout(timers.get(mark));
+        mark.dataset.state = rest.get(mark) || 'idle';
+        for (const a of mark.getAnimations({ subtree: true })) {
+          if (a.effect.getComputedTiming().iterations !== Infinity && !(a instanceof CSSTransition)) a.finish();
+        }
+        const needle = mark.querySelector('.needle');
+        needle.style.transform = getComputedStyle(needle).transform;
+        needle.style.transition = 'none';
+      } else {
+        const needle = mark.querySelector('.needle');
+        needle.style.transform = '';
+        needle.style.transition = '';
+      }
+      mark.classList.toggle('wf-paused', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? btn.dataset.labelPlay : btn.dataset.labelPause;
     });
   }
 
