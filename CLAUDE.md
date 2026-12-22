@@ -16,7 +16,7 @@ You are building Jason Souvinette's portfolio at offquest-dev.app. Read `SPEC.md
 4. **No invented facts.** All copy, numbers and project details come from `src/content/`. If it isn't there, it doesn't ship.
 5. **No secrets in the repo.** Use Wrangler secrets / environment variables. No private data: no home address, phone, salary, resume details, client names, RFP text.
 6. **Honesty about AI.** Never imply Jason hand-wrote all the code. The approved wording is in `docs/wayfinder-guide.md`.
-7. **Wayfinder guardrails are code, not just prompts.** Screen topics in the browser and in the Worker before any model call; validate every backup answer (SPEC 8.5).
+7. **Wayfinder guardrails are code, not just prompts.** It shows only approved answers, screens topics in the browser before any answer appears, and hands off to Jason instead of guessing. Nothing generates text (SPEC 8.1, 8.5).
 8. **Accessibility is a requirement.** WCAG 2.1 AA, real buttons and links, labels, visible focus, `prefers-reduced-motion` respected everywhere.
 
 ## Commands
@@ -27,7 +27,7 @@ npm run build        # static build to dist/
 npm run preview      # preview the build
 npm run check        # astro check + tsc
 npm run test         # Playwright (smoke, interactions, axe)
-npm run eval         # Wayfinder evals (from M4)
+npm run eval         # Wayfinder evals, offline (add -- --write to update the published score)
 npx wrangler dev     # run the Worker + assets locally
 ```
 Keep these script names working; CI calls them.
@@ -42,9 +42,10 @@ src/
   styles/tokens.css   # design tokens (below) — the only place raw colors live
   styles/global.css
   lib/                # shared TS: actions, matcher, guardrails, motion helpers
-worker/               # Cloudflare Worker: /api/health, /api/ask
+worker/               # Cloudflare Worker: /api/health
 public/fonts/         # self-hosted, subset woff2
-evals/                # wayfinder.jsonl + runner
+evals/                # wayfinder.jsonl (scored), tuning.jsonl (practice) + runner
+scripts/              # build-wayfinder.mjs: matcher index, model download, browser bundle
 tests/                # Playwright specs
 docs/reference/       # v4 mockup + Wayfinder states (read-only references)
 docs/decisions/       # decision notes
@@ -118,4 +119,4 @@ Their copy is a draft. Where it conflicts with `docs/gathered/project-facts.md`,
 - Playwright: smoke (page loads, no console errors), keyboard walkthrough, card expand/deep links, In a hurry?, X-Ray toggles, reduced-motion snapshot.
 - axe on every route; zero violations.
 - Lighthouse CI budgets from SPEC 10, mobile profile.
-- `npm run eval` gates any change to `src/content/wayfinder/` or `worker/`.
+- `npm run eval` gates any change to `src/content/wayfinder/` or `src/lib/wayfinder/`.
