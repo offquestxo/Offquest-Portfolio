@@ -102,10 +102,22 @@
     "alternatives": [
       "Did he code this or did AI?",
       "How much of the code is AI-generated?",
-      "Can he actually program?",
       "Who writes the code?"
     ],
     "answer": "Mostly no, and he’s upfront about it. AI coding agents write most of the code. Jason writes the specs, makes the architecture calls, reviews every milestone, tests and ships.",
+    "action": "navigate(workshop)"
+  },
+  {
+    "id": "can-he-program",
+    "category": "How he works",
+    "question": "Can he actually program?",
+    "alternatives": [
+      "Is he a real developer?",
+      "Does he know how to code?",
+      "Isn’t that cheating?",
+      "Does he understand programming?"
+    ],
+    "answer": "He learned the fundamentals, studied how good systems are built, and now designs them. AI agents write most of the code; the specs, decisions and tests are his.",
     "action": "navigate(workshop)"
   },
   {
@@ -241,17 +253,16 @@
     "action": "open_xray(thanh-viet,score)"
   },
   {
-    "id": "why-did-he-drop-nvidia-parakeet",
+    "id": "thanh-viet-speech-models",
     "category": "Thanh Việt",
-    "question": "Why did he drop NVIDIA Parakeet?",
+    "question": "What speech models does Thanh Việt use?",
     "alternatives": [
-      "What happened to Parakeet?",
-      "Why not use Parakeet?",
-      "Which speech models did he reject?"
+      "Does Thanh Việt use NVIDIA Parakeet?",
+      "What does it use for speech recognition?",
+      "What is PhoWhisper?"
     ],
-    "answer": "He tested each speech model per tone, and by word versus phrase. Parakeet didn’t earn its place.",
-    "action": "open_xray(thanh-viet,score)",
-    "hold": "The facts file still lists NVIDIA Parakeet in the Thanh Việt stack. Jason to confirm which is right."
+    "answer": "Two: PhoWhisper and NVIDIA Parakeet. Both hear every recording, because even machines deserve a second opinion.",
+    "action": "open_xray(thanh-viet,score)"
   },
   {
     "id": "how-are-the-voice-recordings-handled",
@@ -260,7 +271,8 @@
     "alternatives": [
       "Are the lesson voices real people?",
       "Who recorded the lessons?",
-      "Is the lesson audio a native speaker?"
+      "Is the lesson audio a native speaker?",
+      "Are there reference recordings of the tones?"
     ],
     "answer": "Lesson audio is synthesized for now, as placeholders, so no native-speaker recordings ship. The pitch needle runs in your browser.",
     "action": "open_xray(thanh-viet,tracker)"
@@ -391,10 +403,11 @@
       "Can I read the source code?",
       "Is the code public?",
       "Link to the source code",
-      "Where is the Wyrd source code?"
+      "Where is the Wyrd source code?",
+      "Is Thanh Việt’s code public?"
     ],
-    "answer": "Yes. The repo is public on GitHub: github.com/offquestxo/Wyrd-Engine.",
-    "action": "open_card(wyrd)"
+    "answer": "Yes. Wyrd Engine and Thanh Việt are both public at github.com/offquestxo.",
+    "action": "navigate(contact)"
   },
   {
     "id": "what-is-interphq",
@@ -419,7 +432,7 @@
       "What’s in the sample deck?",
       "Can I see the real study deck?"
     ],
-    "answer": "It won’t. The guest demo is on its way, with an original 20-term sample deck. The real study deck stays private.",
+    "answer": "The guest demo isn’t live yet. When it is, it’ll use an original 20-term sample deck. The real study deck stays private.",
     "action": "open_card(interphq)"
   },
   {
@@ -430,7 +443,8 @@
       "Tell me about touch grass",
       "What’s the one-button game?",
       "Explain the browser game",
-      "What’s the jumping game?"
+      "What’s the jumping game?",
+      "What has he built just for fun?"
     ],
     "answer": "A one-button browser game with server-checked scores, and a Stripe store that’s paused for now.",
     "action": "navigate(arcade)"
@@ -536,7 +550,8 @@
       "When is GoodCompany&Ette coming out?",
       "What’s the release date of the party game?",
       "Is GoodCompany&Ette out yet?",
-      "Can I play GoodCompany now?"
+      "Can I play GoodCompany now?",
+      "Can I play the party game yet?"
     ],
     "answer": "Spring 2027. Until then, there’s a clip of it in the Arcade.",
     "action": "navigate(arcade)"
@@ -566,7 +581,8 @@
       "Are you ChatGPT?",
       "Are you a real person?",
       "What exactly is the Wayfinder?",
-      "Are you an assistant like Siri or Alexa?"
+      "Are you an assistant like Siri or Alexa?",
+      "What are you?"
     ],
     "answer": "I’m the Wayfinder: a compass with opinions. Jason wrote my answers, and a small AI model in your browser works out what you mean. No mind-reading. Mostly.",
     "action": "open_site_xray"
@@ -837,9 +853,8 @@
       "Do you save my questions?",
       "Do you use cookies?"
     ],
-    "answer": "No cookies, and no idea who you are. Questions I can’t match are logged without a name, so Jason can write me better answers.",
-    "action": null,
-    "hold": "It describes a question log that doesn’t exist: nothing is logged."
+    "answer": "No cookies, and no idea who you are. Your questions never leave your browser.",
+    "action": null
   },
   {
     "id": "why-hire-him",
@@ -886,7 +901,9 @@
       "Is he certified?",
       "What courses has he taken?",
       "Where did he learn this?",
-      "Does he have any AI certificates?"
+      "Does he have any AI certificates?",
+      "Has he done any RAG work?",
+      "Does he know AWS?"
     ],
     "answer": "College and technical coding courses since 2020, still ongoing. Certificates: NVIDIA DLI on RAG, and AWS Cloud Practitioner Essentials.",
     "action": "navigate(workshop)"
@@ -932,9 +949,7 @@
     "category": "How he works",
     "question": "If AI writes the code, what does he do?",
     "alternatives": [
-      "So what’s his job?",
-      "Isn’t that cheating?",
-      "Is he a real developer?"
+      "So what’s his job?"
     ],
     "answer": "Everything that decides whether it’s any good. He writes the specs, makes the architecture calls, reviews each milestone, tests it and ships it.",
     "action": "navigate(workshop)"
@@ -958,11 +973,11 @@
     "alternatives": [
       "What’s his process?",
       "How does he build?",
-      "What are the steps?"
+      "What are the steps?",
+      "What’s his development process?"
     ],
-    "answer": "Study, design, direct, verify. He specs it, agents build it in tagged milestones, and nothing moves on until its checks pass. Less dramatic than I’d like, but it works.",
-    "action": "navigate(workshop)",
-    "hold": "“Nothing moves on until its checks pass” doesn’t trace to src/content/ or the facts file. Jason to confirm."
+    "answer": "Study, design, direct, verify. He specs it, agents build it in tagged milestones, and he reviews each one against its checks. Less dramatic than I’d like, but it works.",
+    "action": "navigate(workshop)"
   },
   {
     "id": "keeps-ai-honest",
@@ -1167,7 +1182,8 @@
       "Do we need controllers?",
       "Do we need a console?",
       "How do we join?",
-      "How do I join a room with my phone?"
+      "How do I join a room with my phone?",
+      "Do we need a console for the party game?"
     ],
     "answer": "Once it launches in spring 2027: one TV and your phones. Join with a 4-letter code or a QR, and the phones become the controllers.",
     "action": "open_xray(goodcompany,screens)"

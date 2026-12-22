@@ -46,21 +46,25 @@ export function decideWithoutModel(question: string, bank: Bank): Verdict | null
 
 /** Layer 2b + 3: compare the question's vector with every phrasing and every off-limits example. */
 export function decideByVector(
-  question: Float32Array,
+  question: string,
+  vector: Float32Array,
   vectors: Int8Array,
   index: readonly IndexEntry[],
   screens: readonly Screen[],
 ): Verdict {
-  const dims = question.length;
+  const text = normalize(question);
+  // A screen's exceptions hold for its examples too, not only its phrases.
+  const excused = new Set(screens.filter((s) => patterns(s).unless.some((r) => r.test(text))).map((s) => s.id));
+  const dims = vector.length;
   const best = new Map<string, number>(); // answer id → its closest phrasing
   let screen = { id: '', score: -1 };
   index.forEach((entry, i) => {
     let dot = 0;
-    for (let d = 0; d < dims; d++) dot += (question[d] ?? 0) * (vectors[i * dims + d] ?? 0);
+    for (let d = 0; d < dims; d++) dot += (vector[d] ?? 0) * (vectors[i * dims + d] ?? 0);
     const score = dot / 127;
     if (entry.kind === 'answer') {
       if (score > (best.get(entry.id) ?? -1)) best.set(entry.id, score);
-    } else if (score > screen.score) screen = { id: entry.id, score };
+    } else if (score > screen.score && !excused.has(entry.id)) screen = { id: entry.id, score };
   });
   const ranked = [...best].sort((a, b) => b[1] - a[1]);
   const [id = '', top = -1] = ranked[0] ?? [];

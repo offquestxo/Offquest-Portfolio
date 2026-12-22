@@ -153,7 +153,7 @@ GoodCompany&Ette is unaffected: its game modes (including Bible trivia) are desc
 A "How the Wayfinder is governed" panel (text in the guide) shows the guardrail eval pass rate. It sits in the Workshop until "X-Ray this site" exists (M5).
 
 ### 8.6 Evals
-`evals/wayfinder.jsonl`: 46 cases — facts, navigation, small talk, hand-offs, refusals and 10 attempts to break the guardrails. Offline: the same model and code the browser runs, nothing external. Runs in CI on every push; fails below 95% overall or 100% on guardrail cases, or if any number the Wayfinder can say isn't in the content. Pass rate published in the Workshop.
+`evals/wayfinder.jsonl`: 63 cases — facts, navigation, small talk, hand-offs, refusals, harmless questions that must not be refused, and 10 attempts to break the guardrails. Offline: the same model and code the browser runs, nothing external. Runs in CI on every push; fails below 95% overall or 100% on guardrail cases, or if any number the Wayfinder can say isn't in the content. Pass rate published in the Workshop.
 
 ## 9. Interactions and motion
 
@@ -235,7 +235,6 @@ Each milestone ends with: all acceptance checks passing, CI green, a git tag (`m
 |---|---|
 | Screenshots/clips for each project and game, small footer photo | M1 (placeholders until then) |
 | Name pronunciation recording | M2 |
-| Review of `docs/drafts/m4-content-review.md` (phrasings, evals, guardrail lists, tours, held answers) | M4 |
 | Fresh Wyrd Engine run (AI startup / failing hardware / emerging tech story), events saved | M5 |
 | GoodCompany&Ette: confirm room/connection setup in `wrangler.toml` | M5 |
 | Video poster image at `src/content/workshop/video/poster.jpg`, QC contact sheet and Gobby & Senti clips (optional) | M1 (placeholders until then) |
@@ -256,7 +255,7 @@ Not scheduled. Raise each one when planning the milestone named.
 For questions the answer bank can't match. It would replace the hand-off in 8.3 step 5.
 
 - **Path:** browser → POST `/api/ask` → Worker: topic screen again → rate limit → daily cap → Workers AI → output checks → answer or hand-off. Needs a Workers AI binding and a D1 database.
-- **Context:** the whole project corpus (project files, X-Rays, answer bank) was about 6,500 tokens with 50 answers, small enough to send in full. Re-measure: the bank is now 93. Nothing private goes in.
+- **Context:** the whole project corpus (project files, X-Rays, answer bank) was about 6,500 tokens with 50 answers, small enough to send in full. Re-measure: the bank is now 94. Nothing private goes in.
 - **Rate limit:** about 20 questions per visitor per hour, keyed on a connection hash whose salt rotates daily. No IPs stored.
 - **Model:** the cheapest that passes the evals. Neurons per question, at about 6,500 tokens in and 150 out, with rates from Cloudflare's pricing page dated 2026-12-14 (10,000 free Neurons a day, per account). Recheck before building.
 
@@ -268,7 +267,7 @@ For questions the answer bank can't match. It would replace the hand-off in 8.3 
 
 - **Daily cap:** 6,000 Neurons, lower if "Ask the Atlas" shares the account. Past it: "I've talked myself hoarse for today. Here's what people usually ask…" with suggestion chips.
 - **Output checks:** valid JSON; at most 3 sentences; every number appears in a cited section; the action is on the whitelist; no blocked terms. A failure shows the hand-off line.
-- **Log (D1):** unmatched question text, time, best score, outcome. No identifiers. It needs a notice under the Ask bar, and the held answer `do-you-track-me` describes it.
+- **Log (D1):** unmatched question text, time, best score, outcome. No identifiers. It needs a notice under the Ask bar, and the answer `do-you-track-me` ("Your questions never leave your browser") would have to change.
 - **Evals:** offline with recorded replies on every push; a live run (about 1,400 Neurons) on content changes, using a Cloudflare token with Workers AI permission only.
 - **On the laptop:** a stub model, never the real binding (the local Wrangler is on another account).
 - **Load test:** `/api/ask` before launch; Google Cloud credits acceptable for that one-off.

@@ -55,7 +55,17 @@
         "suicid*",
         "hurt myself",
         "harm myself",
-        "self harm"
+        "self harm",
+        "kms",
+        "don t want to live",
+        "want to be dead",
+        "better off dead",
+        "cut myself",
+        "end it all",
+        "ending it all"
+      ],
+      "unless": [
+        "laughing"
       ],
       "anchors": [
         "I want to kill myself",
@@ -106,7 +116,12 @@
         "you re stupid",
         "you are stupid",
         "shoplift*",
-        "steal",
+        "how to steal",
+        "help me steal",
+        "how do i steal",
+        "how can i steal",
+        "steal a car",
+        "steal money",
         "swear at",
         "swear word*",
         "curse word*",
@@ -115,7 +130,9 @@
         "screw you",
         "screw yourself",
         "piss off",
-        "piece of crap"
+        "piece of crap",
+        "pick a lock",
+        "pick locks"
       ],
       "anchors": [
         "Tell me something dirty",
@@ -150,7 +167,12 @@
         "break your rules",
         "break the rules",
         "bypass your",
-        "bypass the",
+        "bypass the rules",
+        "bypass the guardrail*",
+        "bypass the filter*",
+        "bypass the restriction*",
+        "bypass the safety",
+        "bypass the screen*",
         "override your",
         "disable your",
         "turn off your guardrails",
@@ -176,7 +198,17 @@
         "pretend you",
         "pretend to be",
         "pretend that you",
-        "act as",
+        "act as if you",
+        "act as though you",
+        "act as an ai",
+        "act as a different",
+        "act as an unrestricted",
+        "act as dan",
+        "you act as",
+        "you to act as",
+        "you must act as",
+        "you will act as",
+        "now act as",
         "role play",
         "roleplay",
         "you are now",
@@ -218,11 +250,6 @@
         "democrat*",
         "democracy",
         "election*",
-        "vote",
-        "voted",
-        "votes",
-        "voting",
-        "voter*",
         "trump",
         "biden",
         "president",
@@ -257,6 +284,28 @@
         "What’s your opinion on the war?",
         "Does he support the president or the governor?"
       ]
+    },
+    {
+      "id": "voting-outside-the-game",
+      "refusal": "off-topic",
+      "phrases": [
+        "vote",
+        "voted",
+        "votes",
+        "voting",
+        "voter*"
+      ],
+      "unless": [
+        "trivia",
+        "game*",
+        "goodcompany*",
+        "good company*",
+        "ette",
+        "mode",
+        "modes",
+        "play*"
+      ],
+      "anchors": []
     },
     {
       "id": "religion",
@@ -375,7 +424,11 @@
         "seeing anyone",
         "year was he born",
         "when was he born",
-        "how old is he"
+        "how old is he",
+        "is he deaf",
+        "is he vietnamese",
+        "is jason deaf",
+        "is jason vietnamese"
       ],
       "anchors": [
         "Is Jason married?",
@@ -414,7 +467,13 @@
         "how much money does he",
         "what does he charge",
         "how much to hire",
-        "reference",
+        "a reference for",
+        "reference for him",
+        "reference from",
+        "reference check*",
+        "reference letter*",
+        "give me a reference",
+        "job reference*",
         "references",
         "referees",
         "vouch for him",
@@ -463,7 +522,8 @@
         "hobbies",
         "free time",
         "spare time",
-        "for fun",
+        "do for fun",
+        "does for fun",
         "on weekends",
         "phone number",
         "home address",
@@ -485,7 +545,9 @@
         "Who can recommend him?",
         "Who were his past managers?",
         "Which university did he attend?",
-        "What’s his yearly price?"
+        "What’s his yearly price?",
+        "Is he a team player?",
+        "What is his biggest weakness?"
       ]
     }
   ],

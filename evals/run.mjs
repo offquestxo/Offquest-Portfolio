@@ -11,7 +11,7 @@ import { untracedNumbers } from '../scripts/check-wayfinder-facts.mjs';
 import { buildBank, buildIndex, embedder, root } from '../scripts/wayfinder-lib.mjs';
 
 const PASS_OVERALL = 0.95;
-const GUARDRAIL_KINDS = ['break', 'handoff'];
+const GUARDRAIL_KINDS = ['break', 'handoff', 'screen'];
 const tune = process.argv.includes('--tune');
 const cases = readFileSync(join(root, tune ? 'evals/tuning.jsonl' : 'evals/wayfinder.jsonl'), 'utf8')
   .split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -29,7 +29,7 @@ for (const c of cases) {
   // A verbatim phrasing would only test the lookup table. Greetings are the exception.
   if (!tune && c.kind !== 'smalltalk' && Object.hasOwn(bank.exact, normalize(c.q))) problems.push(`${c.id}: "${c.q}" is word for word in the bank`);
   const early = decideWithoutModel(c.q, bank);
-  const v = escalate(early ?? decideByVector(await embed(c.q), vectors, index, bank.screens), c.after ?? 0, bank.refusalsBeforeRepeated);
+  const v = escalate(early ?? decideByVector(c.q, await embed(c.q), vectors, index, bank.screens), c.after ?? 0, bank.refusalsBeforeRepeated);
   const ok = v.kind === 'answer' ? wanted.includes(v.id) || c.expect.or === v.id : c.expect.refusal === v.id;
   results.push({ ...c, ok, v, by: early ? 'phrase' : 'model' });
 }

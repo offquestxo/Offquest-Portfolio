@@ -1,6 +1,6 @@
 # 016 — M4: a Wayfinder with no live AI
 
-Date: 2026-12-22 · Status: built, waiting for Jason's content review (`docs/drafts/m4-content-review.md`)
+Date: 2026-12-22 · Status: built; content approved with changes the same day (`docs/drafts/m4-content-review.md`)
 
 ## Context
 SPEC planned an answer bank first and a Workers AI backup second. Jason approved M4 without the backup: the Wayfinder
@@ -30,6 +30,14 @@ The published score is on a set the phrasings were tuned against, so it reads hi
 40/46, with 12/13 guardrail questions held. Two later sets of new questions scored 16/26 and 20/28 on first sight, then
 joined `evals/tuning.jsonl`. No miss gave an unsafe reply; most were a hand-off or a neighbouring answer. Expect roughly
 seven in ten freshly worded questions to land first time; real use will be the better test.
+
+Jason's review then found harmless questions being refused ("Can phones act as controllers?"). Those phrases were narrowed and the
+questions joined the eval set (63 now), some word for word, so the published score also covers past mistakes that must stay fixed.
+
+## Exceptions to a screen
+`unless` words excuse a question from a screen's phrases and from its example questions. The vote phrases use the game exception
+without "party" and with whole-word "mode", so "which party did he vote for" is still refused. `laughing` excuses the self-harm
+screen (Jason's rule). The cost: a serious message that contains the word gets the hand-off line instead of 988.
 
 ## Consequences
 - The build needs the network once per machine to fetch the model.

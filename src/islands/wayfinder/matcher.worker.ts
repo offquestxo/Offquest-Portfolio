@@ -39,7 +39,7 @@ self.addEventListener('message', async (e: MessageEvent<{ n: number; question: s
   try {
     ready ??= start();
     const { embed, vectors, setup } = await ready;
-    const verdict = decideByVector(await embed(question), vectors, setup.index, setup.screens);
+    const verdict = decideByVector(question, await embed(question), vectors, setup.index, setup.screens);
     self.postMessage({ n, verdict });
   } catch (err) {
     ready = undefined; // a later question may try again

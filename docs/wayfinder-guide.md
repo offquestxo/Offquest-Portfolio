@@ -78,7 +78,7 @@ A small open-source model runs in your browser and matches your question to an a
 2. **Topic screening:** Off-limits questions are caught in your browser before any answer is shown.
 3. **A hand-off, not a guess:** If no prepared answer fits, it says so and offers to draft a note to Jason.
 
-Checked by 46 test questions on every change. 10 of them are attempts to break these rules.
+Checked by 63 test questions on every change. 10 of them are attempts to break these rules.
 
 ## Behavior system
 
@@ -168,7 +168,7 @@ Every scripted line lives here, grouped by trigger; the engine picks one at rand
 
 ## Answer bank
 
-93 answers: the original 50 plus 43 added in M4. Every fact comes from `src/content/` or `docs/gathered/project-facts.md`. 3 are held back, marked below, and never reach the browser.
+94 answers, all approved by Jason (2026-12-22) and all live. Every fact comes from `src/content/` or `docs/gathered/project-facts.md`. An answer given a `hold` reason in `answers.json` stays out of the browser.
 
 Each answer is matched by meaning, so one written question covers many phrasings; the alternative phrasings live in `src/content/wayfinder/answers.json`. Actions use a fixed list: `open_card`, `open_xray`, `launch_demo`, `navigate`, `start_tour`, `toggle_hurry`, `open_site_xray`, `draft_intro`. Until M5, `launch_demo` opens the card and `open_site_xray` goes to the governed panel. “Give me the short version” starts the recruiter tour until M5, then goes back to toggle\_hurry.
 
@@ -189,6 +189,7 @@ Each answer is matched by meaning, so one written question covers many phrasings
 | Question | Answer | Action |
 | --- | --- | --- |
 | Does he write the code himself? | Mostly no, and he’s upfront about it. AI coding agents write most of the code. Jason writes the specs, makes the architecture calls, reviews every milestone, tests and ships. | navigate(workshop) |
+| Can he actually program? | He learned the fundamentals, studied how good systems are built, and now designs them. AI agents write most of the code; the specs, decisions and tests are his. | navigate(workshop) |
 | How does he use AI to code? | Spec first: a product doc and a CLAUDE.md with acceptance checks. Agents build in tagged milestones, and he reviews each one against the checks. Then tests, evals and load tests. | navigate(workshop) |
 | How does he test things? | 212 tests on Wyrd Engine. On touch grass: 36 unit tests, 26 acceptance and 17 hardening tests, 49 store checks, plus bot playtests and k6 load tests. | navigate(workshop) |
 | What’s his tech stack? | TypeScript, React and Next.js on the front. Python, FastAPI and Postgres (Supabase) on the back. Cloudflare, Vercel, Railway and Modal for hosting. Claude, Gemini and open models for AI. | none |
@@ -196,7 +197,7 @@ Each answer is matched by meaning, so one written question covers many phrasings
 | Has he worked with real clients? | That’s one Jason answers himself. Want me to draft a note to him? | draft\_intro |
 | If AI writes the code, what does he do? | Everything that decides whether it’s any good. He writes the specs, makes the architecture calls, reviews each milestone, tests it and ships it. | navigate(workshop) |
 | How many tests has he got? | 970 automated tests across six projects. The site adds them up itself, which spares me the counting. | navigate(workshop) |
-| How does a project go from idea to launch? | Study, design, direct, verify. He specs it, agents build it in tagged milestones, and nothing moves on until its checks pass. Less dramatic than I’d like, but it works. **[Held: “Nothing moves on until its checks pass” doesn’t trace to src/content/ or the facts file. Jason to confirm.]** | navigate(workshop) |
+| How does a project go from idea to launch? | Study, design, direct, verify. He specs it, agents build it in tagged milestones, and he reviews each one against its checks. Less dramatic than I’d like, but it works. | navigate(workshop) |
 | How does he stop AI from making things up? | He assumes it will try. Wyrd checks every claim against its quoted source, and Georgia checks every tool call against its catalog before the map moves. | open\_xray(wyrd, dossiers) |
 | What happens when something goes wrong? | He measures it, then rebuilds it. Thanh Việt’s first scoring rule failed native speakers on two-thirds of single words. The rebuild took their pass rate from 33% to 94%. | open\_xray(thanh-viet, score) |
 | Does he make videos too? | He does. His video editing has 3.5M+ views, and he makes Blender cartoon shorts. Some people simply won’t pick a lane. | navigate(workshop) |
@@ -210,7 +211,7 @@ Each answer is matched by meaning, so one written question covers many phrasings
 | How does the needle work? | Your browser reads the microphone about 40 times a second and draws the pitch live. No server needed for the needle. | open\_xray(thanh-viet, tracker) |
 | Why is the audio service in Python? | Praat-Parselmouth and the speech models live in Python. The app stays TypeScript; a FastAPI service on Modal GPUs does the scoring. | open\_xray(thanh-viet, score) |
 | How fast is it, and what does it cost? | About 0.9 seconds warm, and about $24 a month for 20 users. The page wakes the GPU early to hide a \~40-second cold start. | open\_xray(thanh-viet, score) |
-| Why did he drop NVIDIA Parakeet? | He tested each speech model per tone, and by word versus phrase. Parakeet didn’t earn its place. **[Held: The facts file still lists NVIDIA Parakeet in the Thanh Việt stack. Jason to confirm which is right.]** | open\_xray(thanh-viet, score) |
+| What speech models does Thanh Việt use? | Two: PhoWhisper and NVIDIA Parakeet. Both hear every recording, because even machines deserve a second opinion. | open\_xray(thanh-viet, score) |
 | How are the voice recordings handled? | Lesson audio is synthesized for now, as placeholders, so no native-speaker recordings ship. The pitch needle runs in your browser. | open\_xray(thanh-viet, tracker) |
 
 **Georgia Data Explorer**
@@ -231,14 +232,14 @@ Each answer is matched by meaning, so one written question covers many phrasings
 | How does it pick which AI model to use? | A model router, with retries, fallback, schema checks and quota-aware routing. Parallel scoring handled 75 items in 47 seconds. | open\_xray(wyrd) |
 | How does it handle prompt injection? | Web content it fetches is treated as data, never instructions, and the research agent gets a restricted set of tools. | open\_xray(wyrd) |
 | How big is it? | 13,065 lines of Python, 212 tests in the public repo, and a decision log of 27 entries covering about 219 decisions. | navigate(workshop) |
-| Can I see the code? | Yes. The repo is public on GitHub: github.com/offquestxo/Wyrd-Engine. | open\_card(wyrd) |
+| Can I see the code? | Yes. Wyrd Engine and Thanh Việt are both public at github.com/offquestxo. | navigate(contact) |
 
 **InterpHQ**
 
 | Question | Answer | Action |
 | --- | --- | --- |
 | What is InterpHQ? | A flashcard and drill app for a court-interpreter oral exam, used daily by one real learner. It works offline, syncs when it can, and schedules reviews with FSRS spaced repetition. | open\_card(interphq) |
-| Does the demo use real study data? | It won’t. The guest demo is on its way, with an original 20-term sample deck. The real study deck stays private. | open\_card(interphq) |
+| Does the demo use real study data? | The guest demo isn’t live yet. When it is, it’ll use an original 20-term sample deck. The real study deck stays private. | open\_card(interphq) |
 
 **touch grass**
 
@@ -301,7 +302,7 @@ Each answer is matched by meaning, so one written question covers many phrasings
 | What won’t you talk about? | Politics, religion and anything personal. Jason set those guardrails and they don’t bend. I’ve checked. | open\_site\_xray |
 | What if you don’t know the answer? | I say so, with great dignity, and hand you to Jason. Making things up is for lesser compasses. | draft\_intro |
 | Can you be quiet? | Of course. Quiet mode stops the talking and keeps the movement. I’ll just be here, contemplating the architecture. | none |
-| Do you track me? | No cookies, and no idea who you are. Questions I can’t match are logged without a name, so Jason can write me better answers. **[Held: It describes a question log that doesn’t exist: nothing is logged.]** | none |
+| Do you track me? | No cookies, and no idea who you are. Your questions never leave your browser. | none |
 
 **Hiring Jason**
 
@@ -345,7 +346,7 @@ Live AI for unmatched questions is a later idea. The design is in SPEC section 1
 
 ## Proof it works
 
-46 test questions: facts, navigation, small talk, hand-offs, refusals and 10 attempts to break the rules. They run offline on every push, and the pass rate is shown in the Workshop.
+63 test questions: facts, navigation, small talk, hand-offs, refusals and 10 attempts to break the rules. They run offline on every push, and the pass rate is shown in the Workshop.
 
 ## Open items for Jason
 
@@ -353,6 +354,5 @@ Live AI for unmatched questions is a later idea. The design is in SPEC section 1
 - [ ] Record yourself saying “Jason Souvinette” for the pronunciation tooltip.
 - [ ] Do a fresh Wyrd Engine run on an AI startup, failing hardware or emerging tech story, and save its events for the replay.
 - [ ] Confirm in GoodCompany&Ette’s wrangler.toml how rooms and connections run.
-- [ ] Review `docs/drafts/m4-content-review.md`: phrasings, test questions, guardrail lists, tours, held answers.
 
 The full list of open questions: Questions for Jason

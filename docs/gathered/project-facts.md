@@ -31,6 +31,7 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - Why I built it: "I'm learning Vietnamese, and no app could grade my tones, so I built one."
 - Repo: https://github.com/offquestxo/ThanhViet (public)
 - Stack: Next.js, Supabase (Postgres, Auth, RLS) on Vercel · tone engine in Python on Modal: Parselmouth/Praat pitch, PhoWhisper (T4 GPU), NVIDIA Parakeet (hosted).
+- Both speech models are in use: PhoWhisper and Parakeet each hear every recording. The code is public at github.com/offquestxo/ThanhViet (`tone-analysis/modal_app.py`, `engine.py`; Jason, 2026-12-22).
 - Tests: 63 (Python, tone engine) in the public repo.
 - Lesson audio is synthesized (TTS) placeholders. Don't claim native-speaker recordings ship.
 - Guest demo: pitch needle only, running in the browser. No GPU scoring for guests. `[TODO: guest URL]`
