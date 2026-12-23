@@ -1,0 +1,79 @@
+/* The mini demos (M5). Fetched with the first demo (public/js/demos.js). Colours come from tokens.css. */
+.dm-label { margin: 0; font: 500 13px var(--font-mono); letter-spacing: 0.04em; color: var(--muted); }
+.dm-small { font-size: 14px; color: var(--ink-2); }
+.dm-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+[data-demo-body] h4 { margin: 0; font: 600 20px/1.25 var(--font-display); }
+[data-demo-body] h4:focus { outline: none; }
+
+/* pitch needle */
+.pn-tones { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 8px 0 20px; }
+.pn-tone { min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border: 1px solid var(--line-2); border-radius: var(--radius); background: transparent; color: var(--ink-2); font: 13px/1.3 var(--font-body); cursor: pointer; }
+.pn-tone strong { font: 600 24px/1.2 var(--font-display); color: var(--ink); }
+.pn-tone:hover { border-color: var(--ink-2); }
+.pn-tone[aria-pressed='true'] { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); background: var(--ivory-2); }
+.pn-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; align-items: center; }
+.pn-gauge { padding: 16px; border-radius: var(--radius-lg); background: var(--ivory-2); text-align: center; }
+.pn-dial { display: block; width: min(100%, 340px); margin: 0 auto; }
+.pn-arc, .pn-centre { fill: none; stroke: var(--line-2); stroke-width: 8; stroke-linecap: round; }
+.pn-centre { stroke: var(--orange); }
+.pn-needle { transform-origin: 100px 100px; transform-box: view-box; fill: var(--muted); }
+.pn-needle.on { fill: var(--ink); }
+.pn-ends { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.pn-ends :first-child { text-align: left; }
+.pn-ends :last-child { text-align: right; }
+.pn-ends .pn-mid { color: var(--orange-text); }
+.pn-word { margin-top: 8px; font: 700 48px/1.1 var(--font-display); }
+.pn-name { color: var(--ink-2); }
+.pn-side { display: flex; flex-direction: column; gap: 10px; }
+.pn-plot { width: 100%; height: 88px; border-bottom: 1px solid var(--line-2); }
+.pn-line { fill: none; stroke: var(--orange); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.pn-verdict { min-height: 1.3em; font: 600 24px/1.3 var(--font-display); }
+.pn-status { min-height: 3.1em; color: var(--ink-2); }
+.pn-status.said { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .pn-needle { transition: transform 90ms linear; } }
+
+/* replay */
+.rp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+.rp-steps { margin: 12px 0 20px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+.rp-steps > li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: var(--radius); background: var(--ivory-2); color: var(--ink-2); font-size: 15px; }
+.rp-steps h4 { color: var(--ink); font-size: 18px; }
+.rp-code { font: 14px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.rp-counts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; }
+.rp-counts strong { color: var(--ink); }
+.rp-gate { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.rp-ok { font-weight: 600; color: var(--ink); }
+.rp-result { color: var(--ink); }
+.rp-result strong { font: 600 26px/1.2 var(--font-display); color: var(--orange-text); }
+
+/* trivia: a TV and a phone */
+.tr-table { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.tr-table .dm-label { margin-bottom: 6px; }
+.tr-tv, .tr-phone { display: flex; flex-direction: column; gap: 12px; }
+.tr-tv { min-height: 340px; justify-content: center; padding: clamp(16px, 3vw, 28px); border: 8px solid var(--night-line); border-radius: var(--radius-lg); background: var(--night); color: var(--night-text); }
+.tr-tv h4 { font-size: clamp(22px, 2.6vw, 30px); color: var(--on-dark); }
+.tr-meta { font: 500 13px var(--font-mono); color: var(--orange-night-text); }
+.tr-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tr-answers li { display: flex; gap: 10px; padding: 10px 14px; border: 1px solid var(--night-line-2); border-radius: var(--radius); background: var(--night-2); }
+.tr-answers li span { color: var(--night-muted); font-family: var(--font-mono); }
+.tr-answers .right { border-color: var(--pass-green); box-shadow: inset 0 0 0 1px var(--pass-green); color: var(--pass-green); }
+.tr-answers .wrong { border-color: var(--orange-night); text-decoration: line-through; }
+.tr-clock { position: relative; padding-top: 14px; font-size: 14px; }
+.tr-bar { position: absolute; inset: 0 0 auto; height: 6px; border-radius: 6px; background: var(--orange-night); transform-origin: left; }
+.tr-said { font-weight: 600; color: var(--on-dark); }
+.tr-score strong { font: 600 24px var(--font-display); color: var(--on-dark); }
+.tr-big { font: 700 64px/1 var(--font-display); color: var(--orange-night-text); }
+.tr-phone { min-height: 340px; justify-content: center; padding: 24px 14px; border: 6px solid var(--night-line); border-radius: 28px; background: var(--ivory); }
+.tr-option { min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--card); color: var(--ink); font: 600 16px/1.3 var(--font-body); text-align: left; cursor: pointer; }
+.tr-option:hover { border-color: var(--orange); }
+.tr-option span { min-width: 1.2em; }
+.tr-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 14px; }
+.tr-foot p { flex: 1 1 300px; }
+.tr-switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; border: 0; background: none; color: var(--ink); font: 600 15px var(--font-body); cursor: pointer; }
+
+@media (max-width: 640px) {
+  .pn-tones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tr-table { grid-template-columns: minmax(0, 1fr); }
+  .tr-tv { min-height: 180px; }
+  .tr-asking .tr-answers { display: none; } /* the phone right below lists them */
+  .tr-phone { min-height: 0; }
+}

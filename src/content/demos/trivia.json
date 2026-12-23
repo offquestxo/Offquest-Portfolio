@@ -1,0 +1,40 @@
+{
+  "source": "GoodCompany&Ette draft question bank at 050cb436816f5810b7345fea7b8e7605c910ef0d, approved by Jason 2026-12-23 for this demo",
+  "tv": "TV",
+  "phone": "Your phone",
+  "vote": "Vote for a category",
+  "voteTv": "Pick a category on the phone.",
+  "question": "Question {n} of {total}",
+  "seconds": "{n} s",
+  "noTimer": "No timer",
+  "noTimerNote": "The clock stops, so speed points stay full.",
+  "noTimerTv": "No timer",
+  "correct": "Correct! +{n}",
+  "wrong": "Not this time.",
+  "late": "Time’s up.",
+  "answerWas": "The answer: {answer}",
+  "streak": "{n} in a row",
+  "score": "Score",
+  "next": "Next question",
+  "finish": "See the score",
+  "done": "Round over",
+  "doneLine": "{right} of {total} right",
+  "again": "Play again",
+  "rules": "500 points for a right answer, up to 500 more for speed, and a bonus for each answer in a row.",
+  "categories": [
+    { "id": "nature", "label": "Animals, Nature & Science", "emoji": "🦁" },
+    { "id": "world", "label": "Geography & History", "emoji": "🌍" },
+    { "id": "fun", "label": "Food, Sports & Holidays", "emoji": "🍕" }
+  ],
+  "questions": [
+    { "q": "What is the fastest land animal?", "a": "Cheetah", "w": ["Lion", "Horse", "Greyhound"], "cat": "nature" },
+    { "q": "What is the largest mammal?", "a": "Blue whale", "w": ["Elephant", "Giraffe", "Great white shark"], "cat": "nature" },
+    { "q": "Which planet is known as the Red Planet?", "a": "Mars", "w": ["Venus", "Jupiter", "Mercury"], "cat": "nature" },
+    { "q": "What is the capital of France?", "a": "Paris", "w": ["London", "Rome", "Madrid"], "cat": "world" },
+    { "q": "Which country is home to the kangaroo?", "a": "Australia", "w": ["Brazil", "South Africa", "India"], "cat": "world" },
+    { "q": "True or false: the Great Wall of China is in Japan.", "a": "False", "w": ["True"], "kind": "tf", "cat": "world" },
+    { "q": "Who painted the Mona Lisa?", "a": "Leonardo da Vinci", "w": ["Pablo Picasso", "Vincent van Gogh", "Michelangelo"], "cat": "fun" },
+    { "q": "How many players does a soccer team have on the field?", "a": "11", "w": ["9", "10", "12"], "cat": "fun" },
+    { "q": "What is 12 × 12?", "a": "144", "w": ["124", "132", "154"], "cat": "fun" }
+  ]
+}

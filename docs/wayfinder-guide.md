@@ -68,7 +68,7 @@ The Wayfinder is scoped strictly to Jason’s professional work, and its guardra
 
 **Scope:** the guardrails apply only to the Wayfinder’s conversations. GoodCompany&Ette stays untouched: asked about the game, the Wayfinder describes it as a product, Bible trivia mode included, but it doesn’t discuss religious beliefs.
 
-**Panel: how the Wayfinder is governed** (in the Workshop until “X-Ray this site” exists)
+**Panel: how the Wayfinder is governed** (inside “X-Ray this site”)
 
 It’s scoped to Jason’s professional work. It declines politics, religion, personal topics, profanity and anything inappropriate, and every refusal says so plainly.
 
@@ -199,7 +199,7 @@ Every scripted line lives here, grouped by trigger; the engine picks one at rand
 
 94 answers, all approved by Jason (2026-12-22) and all live. Every fact comes from `src/content/` or `docs/gathered/project-facts.md`. An answer given a `hold` reason in `answers.json` stays out of the browser.
 
-Each answer is matched by meaning, so one written question covers many phrasings; the alternative phrasings live in `src/content/wayfinder/answers.json`. Actions use a fixed list: `open_card`, `open_xray`, `launch_demo`, `navigate`, `start_tour`, `toggle_hurry`, `open_site_xray`, `draft_intro`. Until M5, `launch_demo` opens the card and `open_site_xray` goes to the governed panel. “Give me the short version” starts the recruiter tour until M5, then goes back to toggle\_hurry.
+Each answer is matched by meaning, so one written question covers many phrasings; the alternative phrasings live in `src/content/wayfinder/answers.json`. Actions use a fixed list: `open_card`, `open_xray`, `launch_demo`, `navigate`, `start_tour`, `toggle_hurry`, `open_site_xray`, `draft_intro`. `launch_demo` opens the mini demo, `open_site_xray` opens “X-Ray this site” with the governed panel, and `toggle_hurry` opens the 30-second version.
 
 **About Jason**
 
@@ -296,7 +296,7 @@ Each answer is matched by meaning, so one written question covers many phrasings
 | How was this site built? | Astro and a little plain JavaScript, hosted on Cloudflare for $0 a month. AI agents wrote most of the code; Jason wrote the specs, reviewed it and tested it. | open\_site\_xray |
 | Are you an AI? What are you? | I’m the Wayfinder: a compass with opinions. Jason wrote my answers, and a small AI model in your browser works out what you mean. No mind-reading. Mostly. | open\_site\_xray |
 | Who made you? | Jason did. The specs, the answer bank, and every sarcastic remark. | none |
-| Give me the short version. | Say no more. | start\_tour(recruiter) |
+| Give me the short version. | Say no more. | toggle\_hurry() |
 | Show me around. | Shall we see where this goes? | start\_tour(choose) |
 | Tell me a joke. | I’m a compass. I always know where I’m going, which makes me insufferable at parties. | none |
 

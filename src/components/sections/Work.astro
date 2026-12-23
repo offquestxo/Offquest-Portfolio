@@ -7,8 +7,9 @@
  */
 import '../../styles/xray.css';
 import WayfinderMark from '../WayfinderMark.astro';
+import DemoSlot from '../DemoSlot.astro';
 import Preview from '../previews/Preview.astro';
-import { section } from '../../lib/content';
+import { demos, isDemo, section } from '../../lib/content';
 import type { Project } from '../../lib/projects';
 
 interface Props { projects: Project[] }
@@ -129,6 +130,11 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
               ) : (
                 <p class="note">{p.data.linkNote}</p>
               )}
+              {isDemo(p.id) && (
+                <button type="button" class="btn btn-ghost js-only" aria-controls={`demo-${p.id}`} aria-expanded="false" data-demo-open={p.id}>
+                  {demos.demos[p.id].open}
+                </button>
+              )}
             </div>
           </div>
           <div class="preview">
@@ -154,6 +160,9 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
       ))}
     </div>
   </div>
+  <!-- Mini demos open here (GoodCompany&Ette's opens in the Arcade). -->
+  <DemoSlot slug="thanh-viet" />
+  <DemoSlot slug="wyrd" />
   <!-- X-Rays open here, full width under the dial and its panel (filled by /js/xray.js). -->
   <div class="xray-slots">
     {projects.map((p) => (
@@ -170,6 +179,7 @@ const lang = (slug: string) => (slug === 'thanh-viet' ? 'vi' : undefined);
   <script is:inline src="/js/work-dial.js" defer></script>
   <script is:inline src="/js/previews.js" defer></script>
   <script is:inline src="/js/xray.js" defer></script>
+  <script is:inline src="/js/demos.js" defer></script>
 </section>
 
 <style>

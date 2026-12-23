@@ -613,7 +613,7 @@
       "Summary"
     ],
     "answer": "Say no more.",
-    "action": "start_tour(recruiter)"
+    "action": "toggle_hurry()"
   },
   {
     "id": "show-me-around",

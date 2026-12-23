@@ -232,13 +232,13 @@ test.describe('looks and limits', () => {
       await page.evaluate(() => document.dispatchEvent(new CustomEvent('oq:email-copied')));
       await expect(bubble(page)).toBeVisible();
       await settle(page);
-      const check = async () => expect((await new AxeBuilder({ page }).withTags(wcag).include('[data-wf-dock]').include('[data-hero]').include('#governed').analyze()).violations).toEqual([]);
+      const check = async () => expect((await new AxeBuilder({ page }).withTags(wcag).include('[data-wf-dock]').include('[data-hero]').analyze()).violations).toEqual([]);
       await check();
       await page.locator('[data-wf-open]').click();
       await panel(page).locator('.wf-chips button').first().click();
       await settle(page);
       await check();
-      await page.locator('#wf-ask').fill('Give me the short version.');
+      await page.locator('#wf-ask').fill('Who is Jason?');
       await page.locator('#wf-ask').press('Enter');
       await expect(page.locator('.wf-dock.touring')).toHaveCount(1);
       await settle(page);
@@ -270,7 +270,7 @@ test.describe('looks and limits', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
     };
     await fits();
-    await page.locator('#wf-ask').fill('Give me the short version.');
+    await page.locator('#wf-ask').fill('Who is Jason?');
     await page.locator('#wf-ask').press('Enter');
     await fits();
   });
@@ -280,6 +280,7 @@ test.describe('looks and limits', () => {
     await page.goto('/');
     await expect(page.locator('#hero-ask')).toBeHidden();
     await expect(page.locator('[data-wf-dock]')).toBeHidden();
+    await page.goto('/#xray-site'); // where it lives since M5
     await expect(page.locator('#governed')).toBeVisible();
     await page.close();
   });

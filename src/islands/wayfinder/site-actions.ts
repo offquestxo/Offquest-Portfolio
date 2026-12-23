@@ -55,6 +55,15 @@ function openCard(slug: string): void {
   scrollTo(matchMedia('(max-width: 759px)').matches ? document.querySelector('[data-dial-panels]') : document.getElementById('work'));
 }
 
+/** Open a mini demo (public/js/demos.js scrolls to it). GoodCompany&Ette's is in the Arcade, not on the dial. */
+function launchDemo(slug: string): void {
+  if (document.querySelector(`#work [data-demo-slot="${slug}"]`)) go(`#work/${slug}`);
+  document.dispatchEvent(new CustomEvent('oq:demo', { detail: { slug } }));
+}
+
+/** "In a hurry?" and "X-Ray this site" live at their own addresses (public/js/views.js). */
+function openView(id: string): void { location.hash = id; }
+
 export interface TourStarter { (role: string): void }
 
 /** Carry out an action. draft_intro is never automatic: the panel shows it as a link. */
@@ -63,12 +72,12 @@ export function perform(raw: string, startTour: TourStarter): void {
   const [first = '', second] = args;
   switch (name) {
     case 'open_card': return openCard(first);
-    case 'launch_demo': return openCard(first); // until the mini demos exist (M5)
+    case 'launch_demo': return launchDemo(first);
     case 'open_xray': return openXray(first, second);
     case 'navigate': return scrollTo(document.getElementById(first));
-    case 'open_site_xray': return scrollTo(document.getElementById('governed')); // until "X-Ray this site" (M5)
+    case 'open_site_xray': return openView('xray-site');
     case 'start_tour': return startTour(first);
-    case 'toggle_hurry': // arrives with "In a hurry?" (M5)
+    case 'toggle_hurry': return openView('hurry');
     case 'draft_intro':
       return;
   }

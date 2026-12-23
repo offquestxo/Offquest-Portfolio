@@ -25,7 +25,7 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - Decision log: 27 entries (~219 decisions). Never call them ADRs.
 - Python app: 13,065 lines.
 - How it works: a chat message becomes a plan card; the owner approves; a job runner executes each step through a model router and source tools; results land as dossiers with fact-checks (excerpt check per claim, second opinion).
-- Replay demo: `[TODO: fresh AI-story run, export pending]`
+- Replay demo: retells run #10 from the public decision log (see "M5 additions"). A fresh run can replace it later.
 
 ## Thanh Việt
 - Why I built it: "I'm learning Vietnamese, and no app could grade my tones, so I built one."
@@ -118,3 +118,17 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - X-Ray content for Georgia, Wyrd, GoodCompany&Ette, InterpHQ and touch grass: approved as drafted in `docs/drafts/m3-xray-plan.md`, including the lines marked "inferred" there. It lives in each project's `xray.json`.
 - Still `[TODO]`: the "why" lines marked TODO in those files, and five hard parts (all but Thanh Việt).
 - touch grass gets no store part until the Stripe line is settled.
+
+---
+
+## M5 additions (from the public repos; plan approved by Jason, 2026-12-23)
+- Wyrd Engine, Circuit City, run #10 (October 6, 2026; `docs/decisions.md` in the public repo):
+  - Started from Chat with `@researcher Circuit City, standard depth`. The plan card showed depth, sources and a 40-turn budget, and was made with no Claude call.
+  - The researcher used 34 of 40 turns in 393 s. Tool calls: 13 extractions, 9 EDGAR, 3 news, 2 Wikipedia, and 1 each of CourtListener, Internet Archive, Wayback, Yahoo, second opinion and save.
+  - Second opinion: 7 flags, 0 high; 4 softened, 1 removed, 1 rewritten, 1 fixed.
+  - Excerpt check on save: 31 passed, 1 moved to Open Questions (the Blockbuster bid row).
+  - Dossier v1: 17 timeline items, 8 key numbers, 5 key people, 5 sources, 4 of them primary.
+  - Dossier v2, built from v1 with Jason's fixes, each sourced: 41/41 claims pass the excerpt check; the support check made 0 trims and 0 moves. 41/41 is v2's result, not run #10's own.
+- GoodCompany&Ette, Family Trivia rules (the game's engine): 30 seconds a question; 500 points for a right answer plus up to 500 for speed; +100 for each answer in a row after the first, at most +300. The demo plays one round of 3 questions.
+- GoodCompany&Ette rooms: one SQLite-backed Durable Object per room code. The demo has no server; it runs in the browser.
+- Thanh Việt pitch needle: the demo uses the app's own `src/lib/pitch.ts`. "Hear the shape" is a synthesized hum, not a native speaker.

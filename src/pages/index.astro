@@ -6,6 +6,7 @@ import Video from '../components/sections/Video.astro';
 import Arcade from '../components/sections/Arcade.astro';
 import Workshop from '../components/sections/Workshop.astro';
 import WayfinderDock from '../components/WayfinderDock.astro';
+import Views from '../components/Views.astro';
 import Contact from '../components/sections/Contact.astro';
 import { site } from '../lib/content';
 import { assertContent, getProjects } from '../lib/projects';
@@ -15,6 +16,7 @@ const projects = await getProjects();
 ---
 
 <Base title={`${site.name} · ${site.studio}`} description={site.description} path="/" ogImage="/og/home.png">
+  <Views projects={projects} />
   <Hero />
   <Work projects={projects} />
   <Video />

@@ -134,7 +134,7 @@ test('the Short shows its self-hosted poster with alt text, not the placeholder'
 
 test('Video & animation sits between Work and Arcade, as its own section', async ({ page }) => {
   await page.goto('/');
-  const order = await page.evaluate(() => [...document.querySelectorAll('main > section[id], body section[id]')].map((s) => s.id));
+  const order = await page.evaluate(() => [...document.querySelectorAll('main > section[id], body section[id]')].filter((s) => !s.matches('.view, [data-demo-slot]')).map((s) => s.id));
   const at = (id: string) => order.indexOf(id);
   expect(at('video')).toBe(at('work') + 1);
   expect(at('arcade')).toBe(at('video') + 1);

@@ -1,0 +1,23 @@
+{
+  "open": "X-Ray this site",
+  "title": "X-Ray of this site",
+  "intro": "Measured in your browser, for this visit.",
+  "close": "Close",
+  "noValue": "—",
+  "noJs": "Measuring needs JavaScript.",
+  "blocked": "— means your browser didn’t share that number.",
+  "measures": [
+    { "id": "kb", "label": "KB transferred" },
+    { "id": "requests", "label": "requests" },
+    { "id": "elements", "label": "page elements" },
+    { "id": "interactive", "label": "ms until interactive" }
+  ],
+  "cached": "{n} files came from your browser’s cache",
+  "hidden": "{n} requests didn’t share their size",
+  "cost": { "value": "$0/month", "label": "hosting" },
+  "path": [
+    { "tech": "Cloudflare", "title": "Static pages" },
+    { "tech": "Your browser", "title": "The Wayfinder’s matcher" },
+    { "tech": "/api/health", "title": "Status check" }
+  ]
+}

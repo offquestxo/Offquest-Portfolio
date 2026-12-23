@@ -2,7 +2,6 @@
   "attract": "INSERT COIN",
   "insertCoin": "Insert coin",
   "eject": "Back to attract mode",
-  "nowPlaying": "NOW LOADING",
   "pause": { "pause": "Pause attract mode", "play": "Play attract mode" },
   "bonus": {
     "title": "Bonus round",

@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { checkActions } from './actions';
-import { ask, guardrails, site, tours, visits, workshop } from './content';
+import { ask, guardrails, hurry, site, tours, visits, workshop } from './content';
 
 export type Project = CollectionEntry<'projects'>;
 
@@ -62,6 +62,7 @@ export async function assertContent(): Promise<void> {
       if (!parts.includes(a.part)) problems.push(`visits.json ${slug}: unknown X-Ray part "${a.part}"`);
     }
   }
+  for (const slug of slugs) if (!hurry.lines[slug]) problems.push(`hurry.json: no line for "${slug}"`);
   const refusals = new Set(guardrails.refusals.map((r) => r.id));
   for (const s of guardrails.screens) if (!refusals.has(s.refusal)) problems.push(`screen ${s.id}: unknown refusal "${s.refusal}"`);
   if (problems.length) throw new Error(`Invalid Wayfinder content:\n  ${problems.join('\n  ')}`);
