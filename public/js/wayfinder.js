@@ -14,7 +14,11 @@
   const rest = new WeakMap(); // the state a one-off returns to
   const turned = new WeakMap(); // cumulative needle rotation, so it takes the short way round
 
+  // Paused means still: no new state, no turning, until Play.
+  const paused = (el) => el.classList.contains('wf-paused');
+
   function set(el, state) {
+    if (paused(el)) return;
     clearTimeout(timers.get(el));
     if (ONCE[state]) {
       el.dataset.state = state;
@@ -27,6 +31,7 @@
 
   /** Point the needle at a screen bearing (degrees; 0 = east, 90 = south). */
   function aim(el, deg) {
+    if (paused(el)) return;
     const prev = turned.get(el) ?? 0;
     const target = deg - 45;
     const next = prev + ((((target - prev) % 360) + 540) % 360) - 180;
@@ -49,6 +54,7 @@
   }
 
   function nod(el) {
+    if (paused(el)) return;
     el.dataset.nod = el.dataset.nod === 'a' ? 'b' : 'a';
     clearTimeout(el._nodT);
     el._nodT = setTimeout(() => delete el.dataset.nod, 850);
@@ -95,6 +101,7 @@
     if (asleep) {
       asleep = false;
       marks.forEach((m) => {
+        if (paused(m)) return;
         const b = beforeSleep.get(m);
         if (b) { m.style.setProperty('--wf-aim', b.aim); turned.set(m, b.turned); }
         set(m, b ? b.state : 'idle');
@@ -156,17 +163,40 @@
     if (!pending) { pending = true; requestAnimationFrame(checkCircling); }
   }, { passive: true });
 
-  // ---- Pause controls for the continuous loops (WCAG 2.2.2) ----
-  for (const btn of document.querySelectorAll('[data-wf-pause]')) {
-    const mark = document.getElementById(btn.getAttribute('aria-controls') || '');
-    if (!mark) continue;
+  // ---- Pause (WCAG 2.2.2): one button stops every Wayfinder on the page, the companion included ----
+  // The companion's own movement and visits stop in src/islands/wayfinder/ (it reads data-wf-paused).
+  function freeze(m, on) {
+    const needle = m.querySelector('.needle');
+    const own = !m.closest('[data-wf-companion]'); // the companion's needle is turned elsewhere
+    if (on) {
+      // Stop where it is: finish any one-off first, then hold the needle even if it's mid-turn.
+      clearTimeout(timers.get(m));
+      m.dataset.state = rest.get(m) || 'idle';
+      if (own) {
+        for (const a of m.getAnimations({ subtree: true })) {
+          if (a.effect.getComputedTiming().iterations !== Infinity && !(a instanceof CSSTransition)) a.finish();
+        }
+      }
+    }
+    if (own) {
+      needle.style.transform = on ? getComputedStyle(needle).transform : '';
+      needle.style.transition = on ? 'none' : '';
+    }
+    m.classList.toggle('wf-paused', on);
+  }
+  const pauses = [...document.querySelectorAll('[data-wf-pause]')];
+  for (const btn of pauses) {
     const sync = () => { btn.hidden = reduced.matches; };
     sync();
     reduced.addEventListener('change', sync);
     btn.addEventListener('click', () => {
-      const paused = mark.classList.toggle('wf-paused');
-      btn.setAttribute('aria-pressed', String(paused));
-      btn.textContent = paused ? btn.dataset.labelPlay : btn.dataset.labelPause;
+      const on = document.documentElement.toggleAttribute('data-wf-paused');
+      marks.forEach((m) => freeze(m, on));
+      for (const b of pauses) {
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? b.dataset.labelPlay : b.dataset.labelPause;
+      }
+      document.dispatchEvent(new CustomEvent('oq:pause'));
     });
   }
 

@@ -21,6 +21,7 @@ export function untracedNumbers() {
     ...read('src/content/wayfinder/answers.json').map((a) => [`answer ${a.id}`, a.answer]),
     ...read('src/content/wayfinder/lines.json').map((l) => [`lines ${l.id}`, l.lines.join(' ')]),
     ...read('src/content/wayfinder/glossary.json').map((g) => [`glossary ${g.id}`, g.definition]),
+    ...Object.entries(read('src/content/wayfinder/visits.json').projects).map(([slug, v]) => [`lead-in ${slug}`, v.line]),
     ...read('src/content/wayfinder/tours.json').tours.map((t) => [`tour ${t.id}`, t.stops.map((s) => s.line).join(' ')]),
   ];
   return said.flatMap(([where, text]) => numbers(text).filter((n) => !known.has(n)).map((n) => `${where}: ${n}`));

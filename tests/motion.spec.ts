@@ -86,6 +86,30 @@ test.describe('hero Wayfinder', () => {
     expect(running).toBe(0);
   });
 
+  test('paused is still: the needle ignores the cursor, the chips and sleep, until Play', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'mouse');
+    await page.goto('/');
+    await page.mouse.move(300, 300);
+    await page.getByRole('button', { name: site.hero.pause.pause }).click();
+    const look = () => mark(page).evaluate((el) => JSON.stringify([
+      el.getAttribute('data-state'),
+      ...[...el.querySelectorAll('g')].map((g) => getComputedStyle(g).transform),
+    ]));
+    const before = await look();
+    for (const [x, y] of [[200, 300], [1000, 200], [700, 700]] as const) {
+      await page.mouse.move(x, y, { steps: 6 });
+      await page.waitForTimeout(400);
+      expect(await look()).toBe(before);
+    }
+    await page.locator('[data-north]').hover();
+    await page.evaluate(() => document.dispatchEvent(new CustomEvent('oq:wayfinder', { detail: { state: 'excited', nod: true } })));
+    await page.waitForTimeout(500);
+    expect(await look()).toBe(before);
+    await page.getByRole('button', { name: site.hero.pause.play }).click();
+    await page.mouse.move(200, 300, { steps: 6 });
+    await expect.poll(look).not.toBe(before);
+  });
+
   test('axe: hero', async ({ page }) => {
     await page.goto('/');
     await settle(page);

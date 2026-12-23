@@ -10,6 +10,7 @@
  *   .wf-ringg   the Q ring (spins while thinking)
  *   .needle     where it points: `angle`, or --wf-aim from /js/wayfinder.js. The Work dial
  *               drives this element directly, so state animations live one layer down.
+ *   .wf-point   the needle's own size, for the companion drawing itself (src/islands/wayfinder/body.ts)
  *   .wf-anim    state animations: finds north, drift, search, spin, snap, nod
  *
  * `live` marks get a data-state (idle, curious, exploring, excited, sarcastic, thinking,
@@ -24,12 +25,14 @@ interface Props {
   angle?: number;
   /** Driven by /js/wayfinder.js (states, pointing). */
   live?: boolean;
+  /** A disc in the background color behind the ring, so the companion reads over text. */
+  disc?: boolean;
   id?: string;
   /** Extra attributes for the svg, e.g. data-wf-hero. */
   [key: `data-${string}`]: string | boolean | undefined;
 }
 
-const { size = 200, label, findNorth = false, angle = 45, live = false, id, ...data } = Astro.props;
+const { size = 200, label, findNorth = false, angle = 45, live = false, disc = false, id, ...data } = Astro.props;
 const decorative = label === undefined;
 const aim = angle - 45;
 ---
@@ -56,11 +59,14 @@ const aim = angle - 45;
       <g class="wf-gimbal wf-g2"><circle cx="92" cy="92" r="70" /></g>
       </>
     )}
+    {disc && <circle class="wf-disc" cx="92" cy="92" r="67" />}
     <g class="wf-ringg"><path class="ring" d="M 121 142.2 A 58 58 0 1 1 142.2 121" /></g>
     <g class="needle">
       <g class:list={['wf-anim', { 'find-north': findNorth }]}>
-        <polygon class="needle-body" points="74,74 123,97 184,184 101,119" />
-        <polygon class="needle-facet" points="74,74 123,97 184,184" />
+        <g class="wf-point">
+          <polygon class="needle-body" points="74,74 123,97 184,184 101,119" />
+          <polygon class="needle-facet" points="74,74 123,97 184,184" />
+        </g>
       </g>
     </g>
     <circle class="hub" cx="92" cy="92" r="7" />
@@ -76,10 +82,11 @@ const aim = angle - 45;
     height: auto;
     overflow: visible;
   }
-  .wayfinder g {
+  .wayfinder :is(g, circle) {
     transform-box: view-box;
     transform-origin: 92px 92px;
   }
+  .wayfinder .wf-disc { fill: var(--wf-bg); }
   .wayfinder .ring { fill: none; stroke: var(--wf-ink); stroke-width: 14; }
   .wayfinder .needle { transform: rotate(var(--wf-aim, 0deg)); }
   .wayfinder .needle-body {
@@ -124,7 +131,7 @@ const aim = angle - 45;
     .wf-live[data-nod='a'] .wf-anim.wf-anim { animation: wf-nodA 0.8s ease-out; }
     .wf-live[data-nod='b'] .wf-anim.wf-anim { animation: wf-nodB 0.8s ease-out; }
 
-    /* Pause control (WCAG 2.2.2): stop the continuous loops, keep pointing. */
+    /* Pause control (WCAG 2.2.2): stop the loops. /js/wayfinder.js holds the state and the needle. */
     .wf-live.wf-paused .wf-body,
     .wf-live.wf-paused .wf-orbit,
     .wf-live.wf-paused .wf-gimbal,

@@ -82,7 +82,7 @@ Checked by 65 test questions on every change. 10 of them are attempts to break t
 
 ## Behavior system
 
-The Wayfinder reacts in two volumes: movement is unlimited and never interrupts, while speech bubbles are rationed so every line lands.
+The Wayfinder reacts in two volumes: small movements are free, while its visits and their lines are rationed so every one lands.
 
 **Emotional states (shown through motion only, no face)**
 
@@ -101,9 +101,17 @@ The Wayfinder reacts in two volumes: movement is unlimited and never interrupts,
 
 - At most 6 unprompted bubbles per visit, at least 40 seconds apart.
 - No line repeats in a visit. Priority: errors > X-Ray and demos > hovers > idle chatter.
-- Quiet mode stops bubbles but keeps movement. It is remembered on later visits.
-- On phones: no bubbles while scrolling, and no hover triggers.
+- A project’s lead-in counts as one of the 6.
+- Quiet mode stops the talking and the visits. It stays in its corner until someone asks it something. The switch is beside the dock, and the choice is remembered on later visits.
+- On phones: no visits while scrolling, and no hover triggers.
 - Answers to typed questions are never capped.
+
+**Visits**
+
+- **Arrives** by compass flick (a dot, the ring draws itself, the needle settles), by peeking in from the edge, or already sitting on a heading.
+- **Floats** near what it’s talking about, with the needle pointing at it. It avoids buttons and links first, then text.
+- **Leaves** by snapping shut, or by diving home into the dock. Scroll away and it snaps shut, but never while a question is being typed.
+- **Surprises**, each once a visit at most: it dodges the first mouse click, leans in after 45 seconds idle, and rarely glitches to a blueprint of itself.
 
 **Triggers the engine listens for**
 
@@ -114,6 +122,8 @@ The Wayfinder reacts in two volumes: movement is unlimited and never interrupts,
 | X-Ray opened | Toggle event |
 | Rage click | Same element clicked 4+ times in 2 seconds |
 | Cursor circling the Wayfinder | Pointer stays within 120 px of it for 3+ seconds |
+| A project on screen | Its result in view for a moment |
+| Idle | Nothing happens for 45 seconds (once) |
 | Long reading | Same section in view for 45+ seconds with scrolling |
 | Several projects opened | 3+ cards or X-Rays opened in one visit |
 | Return from another tab | Page becomes visible again |
@@ -154,6 +164,25 @@ Every scripted line lives here, grouped by trigger; the engine picks one at rand
 | End of page | Charming Host | “And there we have it. You’ve seen the whole adventure.” · “Well explored. You have excellent taste.” · “That’s everything. For now.” |
 | Email copied | Excited | “Copied. Say hi to Jason.” · “Excellent. We do love competence.” |
 | Quiet mode on | Sarcastic | “Understood. I’ll just be here, contemplating the architecture.” |
+| “Not now” | Charming Host | “Suit yourself. It’ll still be fascinating later.” |
+| “That’s all” | Charming Host | “Excellent. If you need me, I’ll be in the corner. Looking busy.” |
+| “Ask my own” | Curious | “Go on, then. What would you like to know?” |
+| Dodging the first mouse click | Sarcastic | “Are you trying to catch me?” |
+| Caught after the dodge | Sarcastic | “Fine. You caught me. What would you like to know?” |
+| Idle 45 seconds (once) | Curious | “Still there? Take your time. I’m told I have plenty of it.” |
+| After a glitch (rare, once) | Surprised | “You didn’t see that.” |
+| Quiet mode off | Excited | “Oh, good. I had so much saved up.” |
+
+**Lead-ins (one per project; the first question is what “Go on” answers)**
+
+| Project | Lead-in | Questions (X-Ray part) |
+| --- | --- | --- |
+| Georgia Data Explorer | “Interesting, huh? Want to know a fascinating detail about how it was built?” | How is it free to host? (data) · Can Georgia’s AI invent data? (search) · Is it accessible? (checks) |
+| Thanh Việt | “This one used to fail native speakers. At their own language. Want to hear how he fixed it?” | What was the hardest problem? (score) · How does the needle work? (tracker) · What speech models does Thanh Việt use? (score) |
+| Wyrd Engine | “It checks every claim it makes. Then it asks for a second opinion. Shall I show you?” | How does the fact-checking work? (dossiers) · What if I don’t approve Wyrd’s plan? (chat) · How does it pick which AI model to use? (runner) |
+| InterpHQ | “Something in here decides exactly when each card comes back. Want to meet it?” | How does InterpHQ decide what to show next? (fsrs) · Does InterpHQ work offline? (offline) · Who uses InterpHQ? (app) |
+| touch grass (almost) | “Cheating at this one is harder than it looks. I’ve looked into it. Want to know why?” | How does it stop cheaters? (replay) · Was it load-tested? (replay) · How did touch grass start? (game) |
+| GoodCompany&Ette | “When the game ends, the room gets rid of the evidence. Curious?” | What happens to our game when we finish? (rooms) · How do the phones connect? (screens) · What games are in GoodCompany&Ette? (kart) |
 
 **Glossary (shown when a visitor highlights a term)**
 
@@ -301,7 +330,7 @@ Each answer is matched by meaning, so one written question covers many phrasings
 | You remind me of someone. | I get that a lot. I’m an original: one ring, one needle, far too many opinions. | none |
 | What won’t you talk about? | Politics, religion and anything personal. Jason set those guardrails and they don’t bend. I’ve checked. | open\_site\_xray |
 | What if you don’t know the answer? | I say so, with great dignity, and hand you to Jason. Making things up is for lesser compasses. | draft\_intro |
-| Can you be quiet? | Of course. Quiet mode stops the talking and keeps the movement. I’ll just be here, contemplating the architecture. | none |
+| Can you be quiet? | Of course. One tap and I stay in my corner until you need me. I’ll just be here, contemplating the architecture. | none |
 | Do you track me? | No cookies, and no idea who you are. Your questions never leave your browser. | none |
 
 **Hiring Jason**

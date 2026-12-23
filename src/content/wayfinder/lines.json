@@ -191,5 +191,69 @@
     "lines": [
       "Understood. I’ll just be here, contemplating the architecture."
     ]
+  },
+  {
+    "id": "not-now",
+    "trigger": "“Not now”",
+    "state": "Charming Host",
+    "lines": [
+      "Suit yourself. It’ll still be fascinating later."
+    ]
+  },
+  {
+    "id": "thats-all",
+    "trigger": "“That’s all”",
+    "state": "Charming Host",
+    "lines": [
+      "Excellent. If you need me, I’ll be in the corner. Looking busy."
+    ]
+  },
+  {
+    "id": "ask-my-own",
+    "trigger": "“Ask my own”",
+    "state": "Curious",
+    "lines": [
+      "Go on, then. What would you like to know?"
+    ]
+  },
+  {
+    "id": "dodge",
+    "trigger": "Dodging the first mouse click",
+    "state": "Sarcastic",
+    "lines": [
+      "Are you trying to catch me?"
+    ]
+  },
+  {
+    "id": "caught",
+    "trigger": "Caught after the dodge",
+    "state": "Sarcastic",
+    "lines": [
+      "Fine. You caught me. What would you like to know?"
+    ]
+  },
+  {
+    "id": "idle-lean",
+    "trigger": "Idle 45 seconds (once)",
+    "state": "Curious",
+    "lines": [
+      "Still there? Take your time. I’m told I have plenty of it."
+    ]
+  },
+  {
+    "id": "glitch",
+    "trigger": "After a glitch (rare, once)",
+    "state": "Surprised",
+    "lines": [
+      "You didn’t see that."
+    ]
+  },
+  {
+    "id": "quiet-mode-off",
+    "trigger": "Quiet mode off",
+    "state": "Excited",
+    "lines": [
+      "Oh, good. I had so much saved up."
+    ]
   }
 ]

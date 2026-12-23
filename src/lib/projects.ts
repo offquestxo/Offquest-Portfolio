@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { checkActions } from './actions';
-import { ask, guardrails, site, tours, workshop } from './content';
+import { ask, guardrails, site, tours, visits, workshop } from './content';
 
 export type Project = CollectionEntry<'projects'>;
 
@@ -53,6 +53,15 @@ export async function assertContent(): Promise<void> {
   );
   const live = new Set(answers.filter((a) => !a.data.hold).map((a) => a.id));
   for (const id of ask.suggestions) if (!live.has(id)) problems.push(`suggestion "${id}" isn't a live answer`);
+  for (const slug of slugs) if (!visits.projects[slug]) problems.push(`visits.json: no lead-in for "${slug}"`);
+  for (const [slug, v] of Object.entries(visits.projects)) {
+    const parts = xrays.find((x) => x.id === slug)?.data.parts.map((p) => p.id);
+    if (!parts) { problems.push(`visits.json: unknown project "${slug}"`); continue; }
+    for (const a of v.asks) {
+      if (!live.has(a.answer)) problems.push(`visits.json ${slug}: "${a.answer}" isn't a live answer`);
+      if (!parts.includes(a.part)) problems.push(`visits.json ${slug}: unknown X-Ray part "${a.part}"`);
+    }
+  }
   const refusals = new Set(guardrails.refusals.map((r) => r.id));
   for (const s of guardrails.screens) if (!refusals.has(s.refusal)) problems.push(`screen ${s.id}: unknown refusal "${s.refusal}"`);
   if (problems.length) throw new Error(`Invalid Wayfinder content:\n  ${problems.join('\n  ')}`);

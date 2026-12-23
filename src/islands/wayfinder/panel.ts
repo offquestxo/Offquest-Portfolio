@@ -1,10 +1,9 @@
 // The Ask panel: typed questions, answers and their actions, suggestion chips, tours.
-import { countsAsRefusal, decideWithoutModel, escalate, HANDOFF } from '../../lib/wayfinder/decide.ts';
-import { normalize } from '../../lib/wayfinder/text.ts';
-import type { SiteBank, Verdict } from '../../lib/wayfinder/types.ts';
+import type { SiteBank } from '../../lib/wayfinder/types.ts';
 import { h, must } from './dom.ts';
+import { reply } from './replies.ts';
 import { draftHref, perform } from './site-actions.ts';
-import { getBank, save, visit } from './store.ts';
+import { getBank } from './store.ts';
 
 const dock = must<HTMLElement>(document, '[data-wf-dock]');
 const panel = must<HTMLElement>(dock, '[data-wf-panel]');
@@ -43,30 +42,6 @@ export function close(): void {
   if (inside) (returnTo?.isConnected ? returnTo : opener).focus({ preventScroll: true });
 }
 
-// ---- the matcher's worker ----
-let worker: Worker | undefined;
-const waiting = new Map<number, { resolve(v: Verdict): void; reject(e: Error): void }>();
-function match(question: string, n: number): Promise<Verdict> {
-  if (!worker) {
-    const w = new Worker('/wayfinder/matcher.js', { type: 'module' });
-    w.addEventListener('message', (e: MessageEvent<{ n: number; verdict?: Verdict; error?: string }>) => {
-      const p = waiting.get(e.data.n);
-      waiting.delete(e.data.n);
-      if (e.data.verdict) p?.resolve(e.data.verdict);
-      else p?.reject(new Error(e.data.error));
-    });
-    w.addEventListener('error', () => {
-      waiting.forEach((p) => p.reject(new Error('The matcher failed to start')));
-      waiting.clear();
-      w.terminate();
-      worker = undefined;
-    });
-    worker = w;
-  }
-  worker.postMessage({ n, question });
-  return new Promise((resolve, reject) => waiting.set(n, { resolve, reject }));
-}
-
 // ---- showing things ----
 function chips(heading: string, ids: string[], bank: SiteBank): Node[] {
   const list = ids.flatMap((id) => {
@@ -84,7 +59,7 @@ async function suggest(): Promise<void> {
   if (!result.childElementCount) result.replaceChildren(...chips(bank.ui.suggestHeading, bank.ui.suggestions, bank));
 }
 
-function draftLink(bank: SiteBank): Node {
+export function draftLink(bank: SiteBank): HTMLElement {
   return h('p', { className: 'wf-buttons' }, h('a', { className: 'btn btn-dark', href: draftHref(bank) }, bank.ui.draft));
 }
 
@@ -95,16 +70,15 @@ function show(question: string | null, bank: SiteBank, ...body: Node[]): void {
   result.scrollTop = 0;
 }
 
-/** One prepared answer, then its action. */
-function answer(id: string, bank: SiteBank, question: string | null = null, near: string[] = []): void {
+/** One prepared answer, then its action. A chip shows its own question; a typed one says what it was matched to. */
+export function answer(id: string, bank: SiteBank, question: string | null = null, near: string[] = [], matched: string | null = null): void {
   const a = bank.answers.find((x) => x.id === id);
   if (!a) return;
   mood('excited');
+  const over = question === null ? a.question : matched && `${bank.ui.matched} ${matched}`;
   show(
     question, bank,
-    // A chip shows its own question; a typed one says which question it was matched to.
-    ...(question === null ? [h('p', { className: 'wf-small' }, a.question)]
-      : normalize(question) !== normalize(a.question) ? [h('p', { className: 'wf-small' }, `${bank.ui.matched} ${a.question}`)] : []),
+    ...(over ? [h('p', { className: 'wf-small' }, over)] : []),
     h('p', { className: 'wf-answer' }, a.answer),
     ...(a.action === 'draft_intro' ? [draftLink(bank)] : []),
     ...chips(bank.ui.nearHeading, near, bank),
@@ -112,55 +86,30 @@ function answer(id: string, bank: SiteBank, question: string | null = null, near
   if (a.action) perform(a.action, (role) => startTour(role, bank));
 }
 
-function refuse(id: string, bank: SiteBank, question: string, near: string[] = [], lead = ''): void {
-  const r = bank.refusals.find((x) => x.id === id);
-  if (!r) return;
-  if (countsAsRefusal(id)) { visit.refusals++; save(); }
-  show(
-    question, bank,
-    ...(lead ? [h('p', {}, lead)] : []),
-    h('p', { className: 'wf-answer' }, r.line),
-    ...(r.action === 'draft_intro' ? [draftLink(bank)] : []),
-    ...(id === 'crisis' ? [] : near.length ? chips(bank.ui.nearHeading, near, bank) : chips(bank.ui.suggestHeading, bank.ui.suggestions, bank)),
-  );
-}
-
 export async function ask(question: string): Promise<void> {
   const n = ++asked;
-  const pick = (lines: string[] | undefined): string => lines?.[Math.floor(Math.random() * lines.length)] ?? '';
-  let slow = 0;
   try {
     const bank = await getBank();
     if (n !== asked) return;
-    const early = decideWithoutModel(question, bank);
-    let v: Verdict;
-    if (early) v = early;
-    else {
-      mood('thinking');
-      show(question, bank, h('p', { className: 'wf-thinking' }, `${bank.ui.thinking}…`));
-      slow = window.setTimeout(() => {
-        if (n === asked) result.append(h('p', {}, pick(bank.lines['slow-load'])));
-      }, 3000);
-      try {
-        v = await match(question, n);
-      } catch {
-        if (n !== asked) return;
-        mood('surprised');
-        refuse(HANDOFF, bank, question, [], pick(bank.lines['error']));
-        return;
-      }
-      if (n !== asked) return;
-    }
-    v = escalate(v, visit.refusals, bank.refusalsBeforeRepeated);
-    mood('idle');
-    if (v.kind === 'answer') answer(v.id, bank, question, v.near);
-    else refuse(v.id, bank, question, v.near);
+    const r = await reply(question, bank, {
+      current: () => n === asked,
+      thinking: () => { mood('thinking'); show(question, bank, h('p', { className: 'wf-thinking' }, `${bank.ui.thinking}…`)); },
+      slow: (line) => result.append(h('p', {}, line)),
+    });
+    if (!r) return;
+    mood(r.failed ? 'surprised' : 'idle');
+    if (r.kind === 'answer') { answer(r.id, bank, question, r.near, r.matched); return; }
+    show(
+      question, bank,
+      ...(r.lead ? [h('p', {}, r.lead)] : []),
+      h('p', { className: 'wf-answer' }, r.text),
+      ...(r.action === 'draft_intro' ? [draftLink(bank)] : []),
+      ...(r.id === 'crisis' ? [] : r.near.length ? chips(bank.ui.nearHeading, r.near, bank) : chips(bank.ui.suggestHeading, bank.ui.suggestions, bank)),
+    );
   } catch {
     // The bank itself didn't load, so there are no prepared words: offer the plain email link instead.
     mood('surprised');
     result.replaceChildren(h('p', {}, dock.dataset['offline'] ?? ''));
-  } finally {
-    clearTimeout(slow);
   }
 }
 
@@ -233,6 +182,8 @@ export function setup(): void {
   document.addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
     e.preventDefault();
+    // The companion's bubble takes it first if it's waiting for an answer (visits.ts).
+    if (panel.hidden && !document.dispatchEvent(new CustomEvent('oq:ask-shortcut', { cancelable: true }))) return;
     if (dock.classList.contains('touring')) void getBank().then((bank) => { show(null, bank, ...chips(bank.ui.suggestHeading, bank.ui.suggestions, bank)); open(); });
     else open();
   });

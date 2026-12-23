@@ -125,9 +125,13 @@ The Wayfinder only says things that are already written. Nothing generates text 
 - **Ask agent:** typed questions only. A small model in the browser picks which prepared answer fits; if none does, the question is handed to Jason.
 
 ### 8.2 Companion engine
-- Event listeners: first/return visit, project hover, X-Ray open, rage click (4+ clicks in 2 s), cursor circling the Wayfinder (within 120 px for 3+ s), long reading (45+ s in one section), 3+ projects opened, tab return, desktop exit intent (once), end of page, error, slow load (3+ s), glossary term selected, 60 s idle.
+- Event listeners: first/return visit, project hover, X-Ray open, rage click (4+ clicks in 2 s), cursor circling the Wayfinder (within 120 px for 3+ s), long reading (45+ s in one section), 3+ projects opened, tab return, desktop exit intent (once), end of page, error, slow load (3+ s), glossary term selected, 45 s idle (it leans in, once), 60 s idle (it sleeps), a project on screen for a moment.
 - States (motion only, no face): idle, curious, exploring, excited, sarcastic, thinking, surprised, sleeping. Motion specs in `docs/reference/wayfinder-states.dc.html`.
-- Speech caps: max 6 unprompted bubbles per visit, ≥ 40 s apart, no repeats, priority errors > X-Ray/demos > hovers > idle. Quiet mode stops bubbles, keeps motion, persists in `localStorage`. No bubbles on phones while scrolling.
+- One companion, the plain mark. It lives in the corner dock and goes out from it; while it's out, its spot is an empty dashed ring that says "Ask" and still works. The hero's and the Work dial's marks are separate and stay put.
+- Visits (decision 017): it arrives (compass flick, peek, or already sitting on a heading), floats near its subject with the needle pointing at it, and leaves (snap shut, or dive home). Scrolling away snaps it shut, except while a question is being typed. On a project it offers a lead-in; "Go on" gives the prepared answer and opens the matching X-Ray part. Lead-ins live in `src/content/wayfinder/visits.json`.
+- Surprises, each at most once a visit: it dodges the first mouse click (never keyboard or touch), leans in after 45 s idle, and rarely glitches to a blueprint.
+- An unprompted visit never takes keyboard focus. Escape closes it. Reduced motion: it fades in and out in place.
+- Speech caps: max 6 unprompted lines per visit, a project's lead-in included, ≥ 40 s apart, no repeats, priority errors > X-Ray/demos > hovers > idle. Quiet mode stops the lines and the visits: it stays in the dock until someone asks it something. It has a visible switch beside the dock, persists in `localStorage`, and is the pause control for the moving companion (WCAG 2.2.2). The hero's "Pause the Wayfinder" stops all of it too, until Play or a reload. No visits on phones while scrolling.
 - Tours: scripted routes per role (recruiter, engineer, designer) built from site actions.
 
 ### 8.3 Ask agent flow

@@ -26,6 +26,29 @@ function openXray(slug: string, part?: string): void {
   go(`#work/${slug}/xray${part ? `/${part}` : ''}`);
 }
 
+/** Open a project's X-Ray at a part, without scrolling. Resolves with that part's button, or null if it didn't load. */
+export function openPart(slug: string, part?: string): Promise<HTMLElement | null> {
+  const slot = document.querySelector<HTMLElement>(`[data-xray-slot="${slug}"]`);
+  const find = (): HTMLElement | null => slot?.querySelector<HTMLElement>(part ? `[data-part="${part}"]` : '[data-part][aria-pressed="true"]') ?? null;
+  if (slot && !slot.hidden && slot.querySelector('[data-xray]')) {
+    go(`#work/${slug}/xray${part ? `/${part}` : ''}`);
+    return Promise.resolve(find());
+  }
+  return new Promise((resolve) => {
+    const done = (e?: Event): void => {
+      if (e?.type === 'oq:explore' && (e as CustomEvent<{ id?: string }>).detail?.id !== 'deeper') return;
+      document.removeEventListener('oq:explore', done);
+      document.removeEventListener('oq:error', done);
+      clearTimeout(late);
+      resolve(find());
+    };
+    const late = setTimeout(done, 5000);
+    document.addEventListener('oq:explore', done);
+    document.addEventListener('oq:error', done);
+    go(`#work/${slug}/xray${part ? `/${part}` : ''}`);
+  });
+}
+
 function openCard(slug: string): void {
   go(`#work/${slug}`);
   // Phones stack the dial above the project, so go to the project itself.

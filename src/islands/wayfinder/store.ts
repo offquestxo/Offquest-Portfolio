@@ -9,6 +9,10 @@ export interface Visit {
   used: string[];
   projects: string[];
   xrays: string[];
+  /** Projects whose lead-in has been said. */
+  leads: string[];
+  /** Surprises already used: each happens at most once a visit. */
+  once: string[];
 }
 
 const VISIT = 'offquest:wayfinder';
@@ -22,7 +26,7 @@ function put(store: () => Storage, key: string, value: string): void {
   try { store().setItem(key, value); } catch { /* storage blocked: remembered until the page closes */ }
 }
 
-const fresh: Visit = { refusals: 0, bubbles: 0, lastBubble: 0, used: [], projects: [], xrays: [] };
+const fresh: Visit = { refusals: 0, bubbles: 0, lastBubble: 0, used: [], projects: [], xrays: [], leads: [], once: [] };
 function load(): { visit: Visit; isNew: boolean } {
   try {
     const raw = get(() => sessionStorage, VISIT);
@@ -61,3 +65,8 @@ export function getBank(): Promise<SiteBank> {
 }
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+/** "Pause the Wayfinder" (public/js/wayfinder.js). Lasts until Play or the next page. */
+export const isPaused = (): boolean => document.documentElement.hasAttribute('data-wf-paused');
+/** No movement: reduced motion, or paused. It appears and disappears in place. */
+export const motionless = (): boolean => reduced.matches || isPaused();

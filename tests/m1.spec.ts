@@ -114,7 +114,7 @@ test('keyboard walkthrough reaches every control with a visible focus ring', asy
   const expected = await page.evaluate(() =>
     // Roving tabindex (the Work dial) leaves only the selected tab in the Tab order.
     [...document.querySelectorAll<HTMLElement>('a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), summary, input, [tabindex="0"], video[controls]')]
-      .filter((el) => !el.closest('[hidden]') && !el.closest('details:not([open]) > :not(summary)') && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden').length,
+      .filter((el) => !el.closest('[hidden], [inert]') && !el.closest('details:not([open]) > :not(summary)') && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden').length,
   );
   const seen: string[] = [];
   // A video's native controls take several Tab presses while the video stays the active element.
