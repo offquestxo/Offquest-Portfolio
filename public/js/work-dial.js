@@ -21,6 +21,7 @@
   let current = 0; // set to the default project below, once indexOf exists
   let rot = null; // cumulative needle rotation, so it always takes the short way round
   let mode = null;
+  let goal = null; // deck: the panel we're scrolling to ourselves; the ones it passes don't count as chosen
 
   const slugAt = (i) => tabs[i].dataset.dialTab;
   const indexOf = (slug) => tabs.findIndex((t) => t.dataset.dialTab === slug);
@@ -71,6 +72,7 @@
     } else {
       if (count) count.textContent = `${current + 1} / ${n}`;
       if (scroll) {
+        goal = current;
         track.scrollTo({ left: panels[current].offsetLeft, behavior: reduced.matches ? 'auto' : 'smooth' });
       }
     }
@@ -114,12 +116,15 @@
 
   // ---- deck mode ----
   let io = null;
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown']) track.addEventListener(type, () => { goal = null; }, { passive: true });
   function startDeck() {
     io = new IntersectionObserver(
       (entries) => {
         for (const en of entries) {
           if (en.isIntersecting && en.intersectionRatio >= 0.6) {
             const i = panels.indexOf(en.target);
+            if (goal !== null && i !== goal) continue;
+            goal = null;
             if (i !== current) select(i, { scroll: false });
           }
         }

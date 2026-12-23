@@ -15,6 +15,8 @@ export default defineConfig({
   use: {
     baseURL: remoteBaseURL ?? `http://127.0.0.1:${PORT}`,
     trace: 'retain-on-failure',
+    // Sound goes to a silent output with its own clock, so audio tests don't depend on (or play from) the machine.
+    launchOptions: { args: ['--disable-audio-output'] },
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
