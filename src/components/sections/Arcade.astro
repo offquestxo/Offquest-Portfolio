@@ -6,6 +6,7 @@
  */
 import Media from '../Media.astro';
 import Facts from '../Facts.astro';
+import DemoSlot from '../DemoSlot.astro';
 import Bonus from '../Bonus.astro';
 import { arcade, section } from '../../lib/content';
 import type { Project } from '../../lib/projects';
@@ -35,13 +36,6 @@ const games = projects.filter((p) => p.data.group === 'arcade');
             <div class="screen">
               <Media ratio="16 / 10" poster={g.data.poster} tone="night" clip={g.data.clip}>
                 <span class="attract mono" aria-hidden="true">{arcade.attract}</span>
-                {!g.data.link && (
-                  <div class="now-playing" data-now-playing hidden>
-                    <span class="mono np-label">{arcade.nowPlaying}</span>
-                    <span class="np-status">{g.data.status}</span>
-                    {!g.data.clip && <span class="todo">{g.data.preview.label}</span>}
-                  </div>
-                )}
                 <span class="scan" aria-hidden="true"></span>
               </Media>
             </div>
@@ -56,11 +50,11 @@ const games = projects.filter((p) => p.data.group === 'arcade');
               ) : (
                 <>
                   <span class="pill" data-no-js>{g.data.status}</span>
-                  <button type="button" class="coin" data-insert-coin aria-pressed="false" hidden
+                  <button type="button" class="coin js-only" aria-controls={`demo-${g.id}`} aria-expanded="false" data-demo-open={g.id}
                     data-label-on={arcade.eject} data-label-off={arcade.insertCoin}>
                     <span class="shine" aria-hidden="true"></span>
                     <span class="coin-dot" aria-hidden="true"></span>
-                    <span data-coin-text>{arcade.insertCoin}</span><span class="visually-hidden"> · {g.data.title}</span>
+                    <span data-demo-label>{arcade.insertCoin}</span><span class="visually-hidden"> · {g.data.title}</span>
                   </button>
                 </>
               )}
@@ -81,6 +75,7 @@ const games = projects.filter((p) => p.data.group === 'arcade');
         </article>
       ))}
     </div>
+    <DemoSlot slug="goodcompany" />
     <Bonus />
   </div>
   <script is:inline src="/js/arcade.js" defer></script>
@@ -225,23 +220,6 @@ const games = projects.filter((p) => p.data.group === 'arcade');
   @keyframes blink { 50% { opacity: 0; } }
   @keyframes sweep { to { background-position: 0 140%; } }
   .cabinet.playing .attract { display: none; }
-  .now-playing {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 20px;
-    text-align: center;
-    background: var(--night);
-  }
-  .now-playing[hidden] { display: none; }
-  .np-label { font-size: 12px; letter-spacing: 0.16em; color: var(--orange-night-text); }
-  .np-status { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 4cqi, 32px); color: var(--on-dark); }
-
   .deck { display: flex; align-items: center; gap: 12px; padding: 2px 4px 0; }
   .slot {
     flex: 0 0 auto;

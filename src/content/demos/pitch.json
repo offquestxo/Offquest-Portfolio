@@ -1,0 +1,26 @@
+{
+  "pick": "Pick a tone of “ma”",
+  "tones": [
+    { "id": "ngang", "word": "ma", "vi": "ngang", "en": "level", "left": "Drifting down", "right": "Drifting up" },
+    { "id": "huyen", "word": "mà", "vi": "huyền", "en": "falling", "left": "Fall more", "right": "Too much" },
+    { "id": "sac", "word": "má", "vi": "sắc", "en": "rising", "left": "Rise more", "right": "Too much" },
+    { "id": "hoi", "word": "mả", "vi": "hỏi", "en": "dipping", "left": "Dip more", "right": "Too much" },
+    { "id": "nga", "word": "mã", "vi": "ngã", "en": "broken rising", "left": "Add the break", "right": "Too much" },
+    { "id": "nang", "word": "mạ", "vi": "nặng", "en": "heavy", "left": "Drop and cut", "right": "Too long" }
+  ],
+  "centre": "About right",
+  "mic": "Use the microphone",
+  "stop": "Stop",
+  "hear": "Hear the shape",
+  "hearNote": "Synthesized hum, not a native speaker.",
+  "hint": "The needle is a hint, not a score.",
+  "ready": "Press the microphone and say the word, or hear its shape first.",
+  "asking": "Waiting for microphone permission…",
+  "listening": "Listening…",
+  "humming": "Humming…",
+  "noVoice": "No clear pitch heard. Try again, a little closer.",
+  "denied": "The microphone is blocked, so the needle can’t hear you. “Hear the shape” still works.",
+  "missing": "No microphone found. “Hear the shape” still works.",
+  "unsupported": "This browser can’t use a microphone here. “Hear the shape” still works.",
+  "noAudio": "This browser can’t play the hum, so the needle shows the shape silently."
+}

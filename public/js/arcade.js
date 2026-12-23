@@ -1,4 +1,4 @@
-// Arcade (M1.5, decision 013): attract-mode pause, INSERT COIN, and the Bonus round.
+// Arcade (M1.5, decision 013): attract-mode pause and the Bonus round.
 // Coins are earned by exploring the page and kept in localStorage only: no network, no sound.
 (() => {
   const root = document.querySelector('[data-arcade]');
@@ -22,28 +22,8 @@
     });
   }
 
-  // ---- INSERT COIN on cabinets without a live game: play its clip; with no clip (or a browser
-  // that can't play it), show what's coming instead ----
+  // INSERT COIN on GoodCompany&Ette opens its demo: /js/demos.js.
   root.querySelectorAll('[data-no-js]').forEach((el) => (el.hidden = true));
-  root.querySelectorAll('[data-insert-coin]').forEach((btn) => {
-    const cab = btn.closest('[data-cabinet]');
-    const screen = cab && cab.querySelector('[data-now-playing]');
-    const video = cab && cab.querySelector('video');
-    const text = btn.querySelector('[data-coin-text]');
-    btn.hidden = false;
-    btn.addEventListener('click', () => {
-      const on = btn.getAttribute('aria-pressed') !== 'true';
-      btn.setAttribute('aria-pressed', String(on));
-      if (text) text.textContent = on ? btn.dataset.labelOn : btn.dataset.labelOff;
-      cab.classList.toggle('playing', on);
-      if (video) {
-        if (on) video.play().catch(() => { if (screen) screen.hidden = false; });
-        else { video.pause(); if (screen) screen.hidden = true; }
-      } else if (screen) {
-        screen.hidden = !on;
-      }
-    });
-  });
 
   // ---- Bonus round ----
   const bonus = root.querySelector('[data-bonus]');

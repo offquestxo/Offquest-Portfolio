@@ -1,0 +1,89 @@
+---
+// "In a hurry?" and "X-Ray this site" (SPEC 5, M5, decision 018). Both sit at the top of <main> and show on their
+// address: <html data-view> with JavaScript (theme.js before first paint, then views.js), :target without.
+import Governed from './Governed.astro';
+import { hurry, site, siteXray as x } from '../lib/content';
+import type { Project } from '../lib/projects';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+
+<section id="hurry" class="view wrap" aria-labelledby="hurry-title">
+  <h1 id="hurry-title" tabindex="-1" data-view-title>{hurry.headline}</h1>
+  <ul>
+    {projects.map((p) => (
+      <li><a href={`#work/${p.id}`} lang={p.id === 'thanh-viet' ? 'vi' : undefined}>{p.data.title}</a><span>{hurry.lines[p.id]}</span></li>
+    ))}
+  </ul>
+  <div class="out">
+    <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.contact.emailLabel}</a>
+    <a class="btn btn-ghost" href="#top">{hurry.all}</a>
+  </div>
+</section>
+
+<section id="xray-site" class="view wrap" aria-labelledby="xray-site-title" data-none={x.noValue}>
+  <div class="sheet">
+    <div class="head">
+      <h2 id="xray-site-title" class="mono" tabindex="-1" data-view-title>{x.title}</h2>
+      <button type="button" class="close js-only" data-view-close>{x.close}</button>
+    </div>
+    <p class="js-only">{x.intro}</p>
+    <noscript><p>{x.noJs}</p></noscript>
+    <dl>
+      {x.measures.map((m) => <div><dt>{m.label}</dt><dd data-measure={m.id}>{x.noValue}</dd></div>)}
+      <div><dt>{x.cost.label}</dt><dd>{x.cost.value}</dd></div>
+    </dl>
+    <p class="notes">
+      <span data-note="cached" data-text={x.cached} hidden></span>
+      <span data-note="hidden" data-text={x.hidden} hidden></span>
+      <span data-note-blocked hidden>{x.blocked}</span>
+    </p>
+    <ol>
+      {x.path.map((p) => <li><span class="mono">{p.tech}</span><strong>{p.title}</strong></li>)}
+    </ol>
+  </div>
+  <Governed />
+</section>
+<script is:inline src="/js/views.js" defer></script>
+
+<style is:global>
+  .view { display: none; }
+  html[data-view='hurry'] #hurry, html[data-view='xray-site'] #xray-site,
+  html:not(.js) .view:target { display: block; }
+  html[data-view='hurry'] main > :not(#hurry), html[data-view='hurry'] main ~ footer,
+  html:not(.js):has(#hurry:target) main > :not(#hurry), html:not(.js):has(#hurry:target) main ~ footer { display: none; }
+  html[data-view='hurry'] .odo { visibility: hidden; } /* no section to point at */
+</style>
+<style>
+  .view { padding-block: 32px 48px; }
+  [tabindex='-1']:focus { outline: none; }
+  h1 { max-width: 18ch; font-size: clamp(34px, 5vw, 60px); line-height: 1.02; letter-spacing: -0.035em; }
+  ul { margin: 28px 0; padding: 0; list-style: none; border-top: 1px solid var(--line-2); }
+  ul li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; padding: 6px 0 10px; border-bottom: 1px solid var(--line); }
+  ul a { flex: 0 0 min(260px, 100%); min-height: 44px; display: inline-flex; align-items: center; font: 600 20px var(--font-display); }
+  ul span { flex: 1 1 300px; color: var(--ink-2); }
+  .out { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .sheet {
+    padding: clamp(18px, 3vw, 28px);
+    border-radius: var(--radius-lg);
+    color: var(--on-dark);
+    background-color: var(--night);
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--orange-night) 8%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--orange-night) 8%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  h2 { color: var(--orange-night-text); font-weight: 500; }
+  .close { min-height: 44px; padding: 0 16px; border: 1px solid var(--night-line-2); border-radius: 999px; background: var(--night); color: var(--night-text); font: 600 14px var(--font-body); cursor: pointer; }
+  .close:hover { border-color: var(--night-muted); color: var(--on-dark); }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 20px 0 12px; }
+  dl div { display: flex; flex-direction: column-reverse; }
+  dt { color: var(--night-muted); font-size: 14px; }
+  dd { margin: 0; font: 600 clamp(26px, 3.4vw, 36px) / 1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+  .notes { display: flex; flex-wrap: wrap; gap: 0 16px; min-height: 1.55em; color: var(--night-muted); font-size: 14px; }
+  ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+  ol li { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--night-line-2); border-radius: var(--radius); background: var(--night-2); }
+  ol .mono { font-size: 12px; color: var(--orange-night-text); }
+</style>

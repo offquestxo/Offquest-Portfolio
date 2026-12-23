@@ -1,0 +1,35 @@
+{
+  "loading": "Loading the demo…",
+  "failed": "The demo didn’t load.",
+  "retry": "Try again",
+  "close": "Close the demo",
+  "demos": {
+    "thanh-viet": {
+      "file": "pitch",
+      "open": "Try the pitch needle",
+      "title": "Pitch needle",
+      "notes": [
+        "Pitch only; full scoring in the app.",
+        "Your voice stays in this browser. Nothing is recorded or sent."
+      ],
+      "links": []
+    },
+    "wyrd": {
+      "file": "replay",
+      "open": "Watch a run",
+      "title": "Circuit City, run #10",
+      "notes": ["Replay of a real run, retold from the public decision log. Sped up."],
+      "links": [
+        { "label": "The decision log", "href": "https://github.com/offquestxo/Wyrd-Engine/blob/main/docs/decisions.md" },
+        { "label": "The finished dossier", "href": "https://github.com/offquestxo/Wyrd-Engine/blob/main/research/circuit-city/dossier.md" }
+      ]
+    },
+    "goodcompany": {
+      "file": "trivia",
+      "open": "Play a round",
+      "title": "Family Trivia",
+      "notes": ["One round, one player. The full game launches spring 2027."],
+      "links": []
+    }
+  }
+}

@@ -10,6 +10,10 @@ import toursJson from '../content/wayfinder/tours.json';
 import governanceJson from '../content/wayfinder/governance.json';
 import evalsJson from '../content/wayfinder/evals.json';
 import arcadeJson from '../content/arcade.json';
+import hurryJson from '../content/hurry.json';
+import siteXrayJson from '../content/site-xray.json';
+import demosJson from '../content/demos/demos.json';
+import { DEMO_SLUGS } from './actions';
 
 const sectionSchema = z.object({
   id: z.enum(['top', 'work', 'arcade', 'workshop', 'contact']),
@@ -187,7 +191,6 @@ const arcadeSchema = z.object({
   attract: z.string(),
   insertCoin: z.string(),
   eject: z.string(),
-  nowPlaying: z.string(),
   pause: z.object({ pause: z.string(), play: z.string() }),
   bonus: z.object({
     title: z.string(),
@@ -218,6 +221,31 @@ const arcadeSchema = z.object({
   }),
 });
 
+const hurrySchema = z.object({
+  open: z.string(), headline: z.string(), all: z.string(),
+  /** One line per project; projects.ts checks that none is missing. */
+  lines: z.record(z.string(), z.string()),
+});
+
+const siteXraySchema = z.object({
+  open: z.string(), title: z.string(), intro: z.string(), close: z.string(), noValue: z.string(),
+  noJs: z.string(), blocked: z.string(), cached: z.string(), hidden: z.string(),
+  measures: z.array(z.object({ id: z.enum(['kb', 'requests', 'elements', 'interactive']), label: z.string() })).length(4),
+  cost: z.object({ value: z.string(), label: z.string() }),
+  path: z.array(z.object({ tech: z.string(), title: z.string() })).min(1),
+});
+
+/** The frame around each mini demo. A demo's own words are in content/demos/, bundled with it. */
+const demosSchema = z.object({
+  loading: z.string(), failed: z.string(), retry: z.string(), close: z.string(),
+  demos: z.record(z.enum(DEMO_SLUGS), z.object({
+    file: z.enum(['pitch', 'replay', 'trivia']),
+    open: z.string(), title: z.string(),
+    notes: z.array(z.string()).min(1),
+    links: z.array(z.object({ label: z.string(), href: z.url() })),
+  })),
+});
+
 export const site = siteSchema.parse(siteJson);
 export const workshop = workshopSchema.parse(workshopJson);
 export const guardrails = guardrailsSchema.parse(guardrailsJson);
@@ -227,6 +255,10 @@ export const tours = toursSchema.parse(toursJson);
 export const governance = governanceSchema.parse(governanceJson);
 export const evals = evalsSchema.parse(evalsJson);
 export const arcade = arcadeSchema.parse(arcadeJson);
+export const hurry = hurrySchema.parse(hurryJson);
+export const siteXray = siteXraySchema.parse(siteXrayJson);
+export const demos = demosSchema.parse(demosJson);
+export const isDemo = (slug: string): slug is (typeof DEMO_SLUGS)[number] => (DEMO_SLUGS as readonly string[]).includes(slug);
 
 export type Site = typeof site;
 export type SectionId = Site['sections'][number]['id'];

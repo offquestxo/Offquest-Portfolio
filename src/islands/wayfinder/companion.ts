@@ -27,7 +27,8 @@ let lastActive = Date.now();
 
 /** Milliseconds until it may turn up: the budget, plus "never while scrolling" on phones. */
 const wait = (): number => Math.max(budget(), phone.matches ? lastScroll + 1000 - Date.now() : 0);
-const busy = (): boolean => isQuiet() || isPaused() || isOpen() || isOut();
+/** The 30-second version is for someone in a hurry, so nothing turns up over it. */
+const busy = (): boolean => document.documentElement.dataset['view'] === 'hurry' || isQuiet() || isPaused() || isOpen() || isOut();
 
 // ---- lines about what just happened ----
 interface Wish { trigger: string; priority: number; until: number; about: Element | null; action: (() => void) | null }

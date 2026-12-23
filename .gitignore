@@ -12,3 +12,6 @@ playwright-report/
 # built by scripts/build-wayfinder.mjs
 public/wayfinder/
 public/models/
+
+# built by scripts/build-demos.mjs
+public/demos/

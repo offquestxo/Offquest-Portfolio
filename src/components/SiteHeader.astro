@@ -1,6 +1,6 @@
 ---
 import WayfinderMark from './WayfinderMark.astro';
-import { site, section } from '../lib/content';
+import { hurry, site, siteXray, section } from '../lib/content';
 
 const nav = site.sections.filter((s) => s.id !== 'top');
 const first = section('top');
@@ -31,9 +31,13 @@ const odo = site.sections.map((s) => ({ id: s.id, bearing: s.bearing.replace('°
         ))}
       </ul>
     </nav>
+    <div class="extras">
+      <a href="/#hurry" data-view-link="hurry">{hurry.open}</a>
+      <a href="/#xray-site" data-view-link="xray-site">{siteXray.open}</a>
+    </div>
     <button type="button" class="theme-switch oq-switch" role="switch" aria-checked="false" data-theme-toggle>
       <span class="track" aria-hidden="true"><span class="knob"></span></span>
-      <span>{site.theme.label}</span>
+      <span class="theme-label">{site.theme.label}</span>
     </button>
   </div>
 </header>
@@ -77,6 +81,9 @@ const odo = site.sections.map((s) => ({ id: s.id, bearing: s.bearing.replace('°
     cursor: pointer;
   }
   .theme-switch:hover { color: var(--ink); background: var(--ivory-2); }
+  .extras { display: flex; flex-wrap: wrap; margin-inline: -10px; }
+  .extras a { color: var(--orange-text); }
+  .extras a[aria-expanded='true'] { background: var(--ivory-2); color: var(--ink); }
   .digits { display: flex; height: 1.3em; line-height: 1.3em; overflow: hidden; color: var(--ink); font-weight: 500; }
   .col { display: flex; flex-direction: column; transform: translateY(calc(var(--d) * -1.3em)); }
   @media (prefers-reduced-motion: no-preference) {
@@ -112,7 +119,7 @@ const odo = site.sections.map((s) => ({ id: s.id, bearing: s.bearing.replace('°
     padding: 0;
     list-style: none;
   }
-  nav a {
+  nav a, .extras a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -123,5 +130,15 @@ const odo = site.sections.map((s) => ({ id: s.id, bearing: s.bearing.replace('°
     text-decoration: none;
     border-radius: var(--radius-sm);
   }
-  nav a:hover { color: var(--ink); background: var(--ivory-2); }
+  nav a:hover, .extras a:hover { color: var(--ink); background: var(--ivory-2); }
+  /* One row from 760 px up: the odometer goes first, then the theme switch's words (still read aloud). */
+  @media (min-width: 760px) and (max-width: 1239px) {
+    .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  @media (min-width: 760px) and (max-width: 859px) {
+    .bar { column-gap: 8px; }
+    nav a, .extras a { padding-inline: 7px; font-size: 14px; }
+    ul, .extras { flex-wrap: nowrap; gap: 0; margin-inline: 0; }
+  }
+  @media (min-width: 760px) and (max-width: 1099px) { .site-header .odo { display: none; } }
 </style>

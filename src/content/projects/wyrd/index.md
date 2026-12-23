@@ -29,7 +29,7 @@ tests:
     label: tests in the public repo
 facts:
   - value: 41/41
-    label: claims verified in a full dossier run
+    label: claims verified in the Circuit City dossier
   - value: "212"
     label: tests in the public repo
   - value: "27"

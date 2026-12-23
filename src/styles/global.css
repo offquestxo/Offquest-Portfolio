@@ -29,6 +29,8 @@ body {
 img, svg, video { max-width: 100%; }
 
 [hidden] { display: none !important; }
+/* Controls that only work with JavaScript (theme.js sets html.js before first paint). */
+html:not(.js) .js-only { display: none !important; }
 
 h1, h2, h3 {
   font-family: var(--font-display);

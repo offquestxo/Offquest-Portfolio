@@ -1,0 +1,71 @@
+{
+  "source": "Wyrd-Engine docs/decisions.md at 46948c152022bab4ed90c3a466361338387aac82",
+  "date": "October 6, 2026",
+  "approve": "Approve the plan",
+  "approved": "Plan approved.",
+  "next": "Next step",
+  "pause": "Pause",
+  "play": "Play",
+  "restart": "Restart",
+  "skip": "Skip to the end",
+  "stepOf": "Step {n} of {total}",
+  "waiting": "Nothing runs until the owner approves.",
+  "steps": [
+    {
+      "id": "chat",
+      "title": "Chat message",
+      "code": "@researcher Circuit City, standard depth",
+      "lines": []
+    },
+    {
+      "id": "plan",
+      "title": "Plan card",
+      "lines": ["Depth: standard", "Turn budget: 40", "The card also lists the sources. Making it took no Claude call."],
+      "gate": true
+    },
+    {
+      "id": "agent",
+      "title": "The researcher works",
+      "lines": ["34 of 40 turns, 393 seconds"],
+      "counts": [
+        ["Extractions", 13], ["EDGAR", 9], ["News", 3], ["Wikipedia", 2], ["CourtListener", 1],
+        ["Internet Archive", 1], ["Wayback", 1], ["Yahoo", 1], ["Second opinion", 1], ["Save", 1]
+      ]
+    },
+    {
+      "id": "second-opinion",
+      "title": "Second opinion",
+      "lines": ["7 flags, 0 high", "4 softened, 1 removed, 1 rewritten, 1 fixed"]
+    },
+    {
+      "id": "excerpts",
+      "title": "Excerpt check on save",
+      "lines": [
+        "Every quote must be in its cited source, word for word.",
+        "The Blockbuster bid row had wording that isn’t literally on the page, so the check moved it to Open Questions."
+      ],
+      "result": { "value": "31 passed", "label": "1 moved to Open Questions" }
+    },
+    {
+      "id": "v1",
+      "title": "Dossier v1",
+      "lines": ["17 timeline items, 8 key numbers, 5 key people", "5 sources, 4 of them primary"]
+    },
+    {
+      "id": "fixes",
+      "title": "Jason’s fixes",
+      "lines": [
+        "Built from v1, each fix sourced.",
+        "The Blockbuster bid came back in Wikipedia’s wording.",
+        "“Best Buy drove Circuit City into bankruptcy” got labelled as interpretation.",
+        "Two unsourced claims moved to Open Questions."
+      ]
+    },
+    {
+      "id": "v2",
+      "title": "Dossier v2",
+      "lines": ["The support check made 0 trims and 0 moves."],
+      "result": { "value": "41/41", "label": "claims pass the excerpt check" }
+    }
+  ]
+}
