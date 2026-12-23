@@ -79,7 +79,7 @@ One page, plus a few lightweight routes. Every section has a compass bearing.
 - `/work/<slug>` — tiny pages that exist for link previews (Open Graph image + title per project) and immediately open that card on the homepage (`/#work/<slug>`).
 - `/404` — "The Wayfinder wandered off," needle spinning.
 
-**In a hurry? mode:** replaces the page with the 30-second version: headline, one line per project, Email Jason, "Show me everything."
+**In a hurry? mode:** replaces the page with the 30-second version: headline, one line per project, Email Jason, "Show me everything." Its address is `#hurry`; Back returns to the same place.
 
 **X-Ray this site:** blueprint panel with live measurements from the visitor's browser (KB transferred, time to interactive, requests, element count), "$0/month hosting," and the site's architecture (static pages on Cloudflare → the Wayfinder's matcher in the browser; status checks). Numbers are measured, never hard-coded.
 
@@ -154,7 +154,7 @@ Off-limits: politics, religion, personal topics (including sexual orientation an
 3. **A hand-off instead of a guess** when no prepared answer fits.
 
 GoodCompany&Ette is unaffected: its game modes (including Bible trivia) are described as product features; the Wayfinder never discusses religious beliefs.
-A "How the Wayfinder is governed" panel (text in the guide) shows the guardrail eval pass rate. It sits in the Workshop until "X-Ray this site" exists (M5).
+A "How the Wayfinder is governed" panel (text in the guide) shows the guardrail eval pass rate. It is part of "X-Ray this site" (`#xray-site`, M5); the eval score card stays in the Workshop.
 
 ### 8.6 Evals
 `evals/wayfinder.jsonl`: 65 cases — facts, navigation, small talk, hand-offs, refusals, harmless questions that must not be refused, and 10 attempts to break the guardrails. Offline: the same model and code the browser runs, nothing external. Runs in CI on every push; fails below 95% overall or 100% on guardrail cases, or if any number the Wayfinder can say isn't in the content. Pass rate published in the Workshop.
@@ -226,7 +226,7 @@ Each milestone ends with: all acceptance checks passing, CI green, a git tag (`m
 - ✅ Checks: eval pass rate ≥ 95% overall and 100% on guardrail cases; no answer contains a number absent from its sources; the matcher isn't downloaded until the first typed question; typing a question makes no request except for the site's own matcher files.
 
 **M5 — Mini demos + extras**
-- Thanh Việt pitch needle (pitch only); Wyrd replay (from Jason's fresh run); GoodCompany&Ette first trivia round; In a hurry?; X-Ray this site; welcome back; exit-intent line.
+- Thanh Việt pitch needle (pitch only); Wyrd replay (Circuit City, run #10, from the public decision log; a fresh run can replace it); GoodCompany&Ette first trivia round; In a hurry?; X-Ray this site; welcome back; exit-intent line.
 - ✅ Checks: each demo works offline after load and degrades gracefully (mic denied → playback still works); each labeled honestly.
 
 **M6 — Launch**
@@ -239,7 +239,7 @@ Each milestone ends with: all acceptance checks passing, CI green, a git tag (`m
 |---|---|
 | Screenshots/clips for each project and game, small footer photo | M1 (placeholders until then) |
 | Name pronunciation recording | M2 |
-| Fresh Wyrd Engine run (AI startup / failing hardware / emerging tech story), events saved | M5 |
+| Fresh Wyrd Engine run (AI startup / failing hardware / emerging tech story), events saved | Optional; M5 replays run #10 |
 | GoodCompany&Ette: confirm room/connection setup in `wrangler.toml` | M5 |
 | Video poster image at `src/content/workshop/video/poster.jpg`, QC contact sheet and Gobby & Senti clips (optional) | M1 (placeholders until then) |
 | InterpHQ guest URL (after the learner signs off) | When ready |
