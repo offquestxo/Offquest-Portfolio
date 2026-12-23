@@ -9,8 +9,9 @@ itself comes out, offers a detail about the project on screen, answers questions
 ## Decisions
 1. **One companion.** The dock's mark is the thing that moves; its button stays behind as an empty ring that opens the Ask panel.
 2. **Quiet stops visits too**, not just words, and has a visible switch beside the dock. It is the pause control for this
-   movement (WCAG 2.2.2). The hero keeps its own Pause, which now really holds still: it used to stop the loops and leave the
-   needle following the cursor.
+   movement (WCAG 2.2.2), and is remembered. The hero's "Pause the Wayfinder" stops every mark on the page, the companion and its
+   visits included, until Play or a reload (Jason, 2026-12-22: to a visitor there is one Wayfinder). It used to stop only the
+   hero's loops and leave the needle following the cursor.
 3. **Lead-ins come first.** Six lines a visit, 40 s apart, would mostly go to small talk. While a project on screen still has
    its lead-in to say, hover and chatter lines wait. Errors and X-Ray lines don't.
 4. **Someone who follows a link to a section or project gets no welcome**, so that project's lead-in can be the first thing they hear.

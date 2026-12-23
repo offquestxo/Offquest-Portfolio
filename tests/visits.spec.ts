@@ -186,6 +186,29 @@ test.describe('quiet', () => {
   });
 });
 
+test('"Pause the Wayfinder" stops the companion too: home, still and silent until Play', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/', { waitUntil: 'networkidle' });
+  if (page.viewportSize()!.width < 760) await page.evaluate(() => dispatchEvent(new Event('scroll')));
+  await expect.poll(async () => { await page.clock.runFor(500); return bubble(page).count(); }).toBe(1); // the welcome
+  await page.getByRole('button', { name: 'Pause the Wayfinder' }).click();
+  await page.clock.runFor(100);
+  await expect(bubble(page)).toHaveCount(0);
+  await expect(wf(page)).toHaveAttribute('data-mode', 'home');
+  const look = () => page.evaluate(() => [...document.querySelectorAll('.wf-live, .wf-live g, [data-wf-companion], [data-wf-tilt]')].map((e) => getComputedStyle(e).transform).join());
+  const before = await look();
+  for (let i = 0; i < 30; i++) {
+    await page.mouse.move(200 + ((i * 97) % 150), 150 + ((i * 61) % 400));
+    await page.evaluate((e) => document.dispatchEvent(new CustomEvent(e)), i % 2 ? 'oq:error' : 'oq:circling');
+    await page.clock.runFor(3000);
+    expect(await look()).toBe(before);
+  }
+  expect(await page.evaluate(() => document.querySelectorAll('.wf-live:not(.wf-paused)').length)).toBe(0);
+  await page.getByRole('button', { name: 'Play the Wayfinder' }).click();
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('oq:error')));
+  await expect.poll(async () => { await page.clock.runFor(500); return bubble(page).count(); }).toBe(1);
+});
+
 test.describe('surprises', () => {
   test('it dodges the first mouse click, then gives in', async ({ page, isMobile }) => {
     test.skip(isMobile, 'mouse');

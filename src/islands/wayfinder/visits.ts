@@ -10,7 +10,7 @@ import { answer as answerInPanel, draftLink, isOpen as panelOpen, open as openPa
 import { ceiling, findSpot } from './place.ts';
 import { reply, type Reply } from './replies.ts';
 import { openPart, perform } from './site-actions.ts';
-import { getBank, isQuiet, reduced, save, setQuiet, visit } from './store.ts';
+import { getBank, isPaused, isQuiet, save, setQuiet, motionless, visit } from './store.ts';
 
 const { W, el, home } = body;
 const dock = must<HTMLElement>(document, '[data-wf-dock]');
@@ -124,7 +124,7 @@ function speak(words: string, s: Said = {}): Promise<void> {
   bubble.scrollTop = 0;
   stay = !!s.stay;
   const spot = settle();
-  const calm = reduced.matches;
+  const calm = motionless();
   const move = W.sit || stay ? 0 : Math.hypot(spot.x - W.x, spot.y - W.y);
 
   return run(async (wait) => {
@@ -168,7 +168,7 @@ export function snap(): void {
   if (W.mode !== 'out') return;
   void run(async (wait) => {
     body.drawOut();
-    await wait(reduced.matches ? 300 : body.OUT_MS);
+    await wait(motionless() ? 300 : body.OUT_MS);
     W.sit = null;
     body.setMode('away');
     body.clean();
@@ -182,7 +182,7 @@ export function dive(): void {
   W.sit = null;
   if (W.mode !== 'out') return;
   void run(async (wait) => {
-    if (reduced.matches) { body.drawOut(); await wait(300); body.toDock(); return; }
+    if (motionless()) { body.drawOut(); await wait(300); body.toDock(); return; }
     W.lean = 0;
     W.look = home;
     W.vy = -420; W.ts = 1.08;
@@ -201,7 +201,7 @@ function arrive(kind: Arrival, target: Element, next: () => void): void {
   W.sit = null; W.lean = 0;
   subject = target;
   from = scrollY;
-  const calm = reduced.matches;
+  const calm = motionless();
   if (kind === 'perch') {
     const r = target.getBoundingClientRect();
     if (r.top > ceiling() + body.size() * 0.8 && r.bottom < innerHeight) {
@@ -306,7 +306,7 @@ export function leadIn(bank: SiteBank, id: string, result: Element): void {
 }
 
 export function leanIn(words: string): void {
-  if (reduced.matches) { chat(words, here(), 'flick', snap); return; }
+  if (motionless()) { chat(words, here(), 'flick', snap); return; }
   slug = '';
   arrive('flick', here(), () => void run(async (wait) => {
     W.look = 'pointer';
@@ -342,7 +342,7 @@ async function reveal(target: Element, wait: Wait): Promise<void> {
   const r = target.getBoundingClientRect();
   if (r.top >= ceiling() + 20 && r.bottom <= innerHeight - 20) return;
   moving = true;
-  target.scrollIntoView({ block: 'center', behavior: reduced.matches ? 'auto' : 'smooth' });
+  target.scrollIntoView({ block: 'center', behavior: motionless() ? 'auto' : 'smooth' });
   await pageStill(wait);
 }
 async function pageStill(wait: Wait): Promise<void> {
@@ -414,7 +414,7 @@ async function answer(bank: SiteBank, question: string): Promise<void> {
   });
   if (!r) { mood('idle'); return; }
   void run(async (wait) => {
-    await wait(reduced.matches ? 0 : Math.max(0, 750 - (performance.now() - since)));
+    await wait(motionless() ? 0 : Math.max(0, 750 - (performance.now() - since)));
     mood(r.failed ? 'surprised' : 'idle');
     const q = [`${bank.ui.youAsked} ${question}`, ...(r.matched ? [`${bank.ui.matched} ${r.matched}`] : [])].join('\n');
     if (r.kind === 'answer') void give(bank, r.id, q, r.near, question);
@@ -538,12 +538,19 @@ export function setup(): void {
     mouse = false;
     void getBank().then((bank) => {
       if (W.mode !== 'out') return;
-      if (byMouse && !typing && !reduced.matches && !visit.once.includes('dodge')) dodge(bank); else caught(bank);
+      if (byMouse && !typing && !motionless() && !visit.once.includes('dodge')) dodge(bank); else caught(bank);
     });
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !e.defaultPrevented && isOut()) { e.preventDefault(); dive(); }
+  });
+  // Paused: whatever it was doing, it's back in the dock and still.
+  document.addEventListener('oq:pause', () => {
+    if (!isPaused()) { body.kick(); return; }
+    hush();
+    scene++;
+    body.toDock({ draw: false });
   });
   document.addEventListener('oq:ask-open', () => { if (isOut()) dive(); });
   // The Ask shortcut goes to the bubble first, if it has something to press.

@@ -1,7 +1,7 @@
 // The companion's body: one mark, moved by springs. This file only knows how to move; when and why
 // is visits.ts. The loop runs while it's out, and stops when it's docked and still.
 import { must } from './dom.ts';
-import { reduced } from './store.ts';
+import { motionless } from './store.ts';
 
 export type Mode = 'home' | 'out' | 'away';
 
@@ -78,7 +78,7 @@ function tick(now: number): void {
   raf = 0;
   const dt = Math.min(0.032, (now - last) / 1000) || 0.016;
   last = now;
-  const calm = reduced.matches;
+  const calm = motionless();
 
   if (W.mode === 'home') {
     const h = homeAt();
@@ -134,7 +134,7 @@ export function clean(): void {
 const SCALE_IN = [{ transform: 'scale(0)' }, { transform: 'scale(1)' }];
 export function drawIn(): void {
   clean();
-  if (reduced.matches) { el.animate([{ opacity: 0 }, { opacity: 1 }], 300); return; }
+  if (motionless()) { el.animate([{ opacity: 0 }, { opacity: 1 }], 300); return; }
   play(drawn.disc, SCALE_IN, { duration: 420, delay: 130, easing: 'cubic-bezier(.2,.7,.2,1)' });
   play(drawn.ring, [{ strokeDasharray: '0 100' }, { strokeDasharray: '100 0' }], { duration: 480, delay: 130, easing: 'cubic-bezier(.5,0,.2,1)' });
   play(drawn.needle, SCALE_IN, { duration: 420, delay: 330, easing: 'cubic-bezier(.3,1.8,.5,1)' });
@@ -144,7 +144,7 @@ export function drawIn(): void {
 /** Close to a dot. Resolves on its own time: see OUT_MS. */
 export const OUT_MS = 440;
 export function drawOut(): void {
-  if (reduced.matches) { el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'both' }); return; }
+  if (motionless()) { el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'both' }); return; }
   play(drawn.needle, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)', offset: 0.3 }, { transform: 'scale(0)' }], { duration: 210, fill: 'both' });
   play(drawn.ring, [{ strokeDasharray: '100 0' }, { strokeDasharray: '0 100' }], { duration: 240, delay: 90, fill: 'both' });
   play(drawn.disc, [{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 230, delay: 110, fill: 'both' });
@@ -165,7 +165,7 @@ export function toDock({ draw = true } = {}): void {
   place(h.x + 1.5, h.y + 1.5, HOME_SCALE);
   setMode('home');
   clean();
-  if (draw && !reduced.matches) drawIn();
+  if (draw && !motionless()) drawIn();
 }
 /** Head for the dock; the caller docks it when it gets there. */
 export function towardsDock(): void {
@@ -174,6 +174,6 @@ export function towardsDock(): void {
   W.tx = h.x; W.ty = h.y; W.ts = HOME_SCALE;
 }
 export function dockSquash(): void {
-  if (reduced.matches) return;
+  if (motionless()) return;
   home.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16, .86)' }, { transform: 'scale(.95, 1.06)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
 }

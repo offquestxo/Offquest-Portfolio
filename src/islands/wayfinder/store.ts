@@ -65,3 +65,8 @@ export function getBank(): Promise<SiteBank> {
 }
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+/** "Pause the Wayfinder" (public/js/wayfinder.js). Lasts until Play or the next page. */
+export const isPaused = (): boolean => document.documentElement.hasAttribute('data-wf-paused');
+/** No movement: reduced motion, or paused. It appears and disappears in place. */
+export const motionless = (): boolean => reduced.matches || isPaused();

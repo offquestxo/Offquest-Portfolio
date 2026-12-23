@@ -163,33 +163,40 @@
     if (!pending) { pending = true; requestAnimationFrame(checkCircling); }
   }, { passive: true });
 
-  // ---- Pause controls for the continuous loops (WCAG 2.2.2) ----
-  for (const btn of document.querySelectorAll('[data-wf-pause]')) {
-    const mark = document.getElementById(btn.getAttribute('aria-controls') || '');
-    if (!mark) continue;
+  // ---- Pause (WCAG 2.2.2): one button stops every Wayfinder on the page, the companion included ----
+  // The companion's own movement and visits stop in src/islands/wayfinder/ (it reads data-wf-paused).
+  function freeze(m, on) {
+    const needle = m.querySelector('.needle');
+    const own = !m.closest('[data-wf-companion]'); // the companion's needle is turned elsewhere
+    if (on) {
+      // Stop where it is: finish any one-off first, then hold the needle even if it's mid-turn.
+      clearTimeout(timers.get(m));
+      m.dataset.state = rest.get(m) || 'idle';
+      if (own) {
+        for (const a of m.getAnimations({ subtree: true })) {
+          if (a.effect.getComputedTiming().iterations !== Infinity && !(a instanceof CSSTransition)) a.finish();
+        }
+      }
+    }
+    if (own) {
+      needle.style.transform = on ? getComputedStyle(needle).transform : '';
+      needle.style.transition = on ? 'none' : '';
+    }
+    m.classList.toggle('wf-paused', on);
+  }
+  const pauses = [...document.querySelectorAll('[data-wf-pause]')];
+  for (const btn of pauses) {
     const sync = () => { btn.hidden = reduced.matches; };
     sync();
     reduced.addEventListener('change', sync);
     btn.addEventListener('click', () => {
-      const on = !paused(mark);
-      if (on) {
-        // Stop where it is: finish any one-off first, then freeze the needle mid-turn if it's turning.
-        clearTimeout(timers.get(mark));
-        mark.dataset.state = rest.get(mark) || 'idle';
-        for (const a of mark.getAnimations({ subtree: true })) {
-          if (a.effect.getComputedTiming().iterations !== Infinity && !(a instanceof CSSTransition)) a.finish();
-        }
-        const needle = mark.querySelector('.needle');
-        needle.style.transform = getComputedStyle(needle).transform;
-        needle.style.transition = 'none';
-      } else {
-        const needle = mark.querySelector('.needle');
-        needle.style.transform = '';
-        needle.style.transition = '';
+      const on = document.documentElement.toggleAttribute('data-wf-paused');
+      marks.forEach((m) => freeze(m, on));
+      for (const b of pauses) {
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? b.dataset.labelPlay : b.dataset.labelPause;
       }
-      mark.classList.toggle('wf-paused', on);
-      btn.setAttribute('aria-pressed', String(on));
-      btn.textContent = on ? btn.dataset.labelPlay : btn.dataset.labelPause;
+      document.dispatchEvent(new CustomEvent('oq:pause'));
     });
   }
 

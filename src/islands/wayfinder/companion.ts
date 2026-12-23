@@ -7,7 +7,7 @@ import { pick, wait as budget } from './budget.ts';
 import { h, must } from './dom.ts';
 import { isOpen } from './panel.ts';
 import { perform } from './site-actions.ts';
-import { getBank, isNewVisit, isQuiet, isReturning, reduced, save, visit } from './store.ts';
+import { getBank, isNewVisit, isPaused, isQuiet, isReturning, reduced, save, visit } from './store.ts';
 import { chat, dive, glitch, here, isOut, leadIn, leanIn, nextArrival, projectOnScreen, setup as visits, snap, tellNow } from './visits.ts';
 
 /** A line about what just happened is dropped if it can't be said within this. */
@@ -27,7 +27,7 @@ let lastActive = Date.now();
 
 /** Milliseconds until it may turn up: the budget, plus "never while scrolling" on phones. */
 const wait = (): number => Math.max(budget(), phone.matches ? lastScroll + 1000 - Date.now() : 0);
-const busy = (): boolean => isQuiet() || isOpen() || isOut();
+const busy = (): boolean => isQuiet() || isPaused() || isOpen() || isOut();
 
 // ---- lines about what just happened ----
 interface Wish { trigger: string; priority: number; until: number; about: Element | null; action: (() => void) | null }
@@ -219,6 +219,7 @@ export function setup(): void {
     });
   });
 
+  document.addEventListener('oq:pause', () => { wish = null; lookAgain(); });
   // Projects: look again after each scroll and each turn of the dial.
   addEventListener('scroll', () => lookAgain(), { passive: true });
   document.addEventListener('oq:explore', () => lookAgain());
