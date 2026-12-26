@@ -220,7 +220,12 @@
   const fromHash = hashSlug();
   if (fromHash && indexOf(fromHash) >= 0) current = indexOf(fromHash);
   enter(phone.matches ? 'deck' : 'tabs');
-  if (fromHash && indexOf(fromHash) >= 0) whenStyled(() => panels[current].scrollIntoView({ block: 'start', inline: 'nearest' }));
+  if (fromHash && indexOf(fromHash) >= 0) {
+    whenStyled(() => {
+      // If the wait was long enough for the linked X-Ray to open first, it has already scrolled to itself.
+      if (!root.querySelector('[data-xray-slot]:not([hidden]) [data-xray]')) panels[current].scrollIntoView({ block: 'start', inline: 'nearest' });
+    });
+  }
 
   phone.addEventListener('change', (e) => enter(e.matches ? 'deck' : 'tabs'));
   addEventListener('hashchange', () => {

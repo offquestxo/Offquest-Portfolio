@@ -194,6 +194,10 @@ test.describe('companion', () => {
     await page.goto('/#work/thanh-viet/xray/score');
     const term = page.locator('[data-xray="thanh-viet"] .gloss:visible').first();
     await term.focus();
+    // Focusing glides the page to the term; like a person, press once it has stopped.
+    let y = NaN;
+    let still = 0;
+    await expect.poll(async () => { const was = y; y = await page.evaluate(() => scrollY); still = y === was ? still + 1 : 0; return still; }, { intervals: [200] }).toBeGreaterThanOrEqual(4);
     await page.keyboard.press('Enter');
     await expect(page.locator('[data-wf-text]')).toContainText(': ');
     await expect(page.locator('[data-wf-live]')).not.toBeEmpty();

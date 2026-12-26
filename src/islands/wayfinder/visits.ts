@@ -344,6 +344,12 @@ async function reveal(target: Element, wait: Wait): Promise<void> {
   moving = true;
   target.scrollIntoView({ block: 'center', behavior: motionless() ? 'auto' : 'smooth' });
   await pageStill(wait);
+  // A smooth scroll can be cut short (Safari, when the page changes height under it): then just go there.
+  const now = target.getBoundingClientRect();
+  if (now.bottom < 0 || now.top > innerHeight) {
+    target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    from = scrollY;
+  }
 }
 async function pageStill(wait: Wait): Promise<void> {
   moving = true;

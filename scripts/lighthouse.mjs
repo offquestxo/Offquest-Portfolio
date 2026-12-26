@@ -4,9 +4,39 @@
 // A real regression misses every time.
 import { chromium } from '@playwright/test';
 import lighthouse from 'lighthouse';
-import { readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { request } from 'node:http';
+import { createSecureServer } from 'node:http2';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
-const base = process.env.LIGHTHOUSE_BASE_URL ?? 'http://127.0.0.1:8787';
+/**
+ * Production speaks HTTP/2; `wrangler dev` only HTTP/1.1, which Lighthouse's simulated phone network charges
+ * about a second for. So measure through a small HTTP/2 front door with a throwaway certificate.
+ */
+async function http2Front(target) {
+  const dir = mkdtempSync(join(tmpdir(), 'lighthouse-'));
+  const [key, cert] = ['key.pem', 'cert.pem'].map((f) => join(dir, f));
+  execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=127.0.0.1', '-keyout', key, '-out', cert], { stdio: 'ignore' });
+  const server = createSecureServer({ key: readFileSync(key), cert: readFileSync(cert) }, (req, res) => {
+    const headers = Object.fromEntries(Object.entries(req.headers).filter(([k]) => !k.startsWith(':')));
+    const up = request(target + req.url, { method: req.method, headers: { ...headers, host: new URL(target).host } }, (r) => {
+      const { connection, 'keep-alive': _, 'transfer-encoding': __, ...rest } = r.headers; // HTTP/1.1 only
+      res.writeHead(r.statusCode, rest);
+      r.pipe(res);
+    });
+    up.on('error', () => res.stream.destroyed || res.stream.close());
+    req.pipe(up);
+  });
+  rmSync(dir, { recursive: true });
+  await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
+  return { server, url: `https://127.0.0.1:${server.address().port}` };
+}
+
+const remote = process.env.LIGHTHOUSE_BASE_URL;
+const front = remote ? null : await http2Front('http://127.0.0.1:8787');
+const base = remote ?? front.url;
 const port = 9333;
 const slugs = readdirSync('src/content/projects');
 const pages = ['/', '/#hurry', '/#xray-site', ...slugs.map((s) => `/work/${s}/`)];
@@ -14,7 +44,7 @@ const pages = ['/', '/#hurry', '/#xray-site', ...slugs.map((s) => `/work/${s}/`)
 const atLeast = { performance: 95, accessibility: 100, 'best-practices': 95, seo: 95 };
 const atMost = { lcpMs: 2000, cls: 0.05, jsKB: 60 };
 
-const browser = await chromium.launch({ args: [`--remote-debugging-port=${port}`] });
+const browser = await chromium.launch({ args: [`--remote-debugging-port=${port}`, ...(front ? ['--ignore-certificate-errors'] : [])] });
 let failed = false;
 for (const path of pages) {
   let got, misses;
@@ -41,4 +71,5 @@ for (const path of pages) {
   console.log(`${misses.length ? 'FAIL' : 'ok  '} ${path} ${JSON.stringify(got)}`);
 }
 await browser.close();
+front?.server.close();
 process.exit(failed ? 1 : 0);

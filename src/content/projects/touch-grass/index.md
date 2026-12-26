@@ -19,7 +19,7 @@ poster:
   label: concurrent players, steady
 clip:
   mp4: /clips/touch-grass-almost.mp4
-  poster: /clips/touch-grass-almost-poster.jpg
+  poster: /clips/touch-grass-almost-poster.webp
   alt: "A blue goblin jumps between grassy pillars, falls short with a giant \"MISSED BY 3px\" while its phone roasts it, then respawns and sticks a landing \"SAVED BY 1px\"."
 # Automated test counts; the Workshop total is their sum (checked against workshop.json).
 tests:
