@@ -9,7 +9,7 @@ import replay from '../src/content/demos/wyrd-replay.json' with { type: 'json' }
 import trivia from '../src/content/demos/trivia.json' with { type: 'json' };
 import { needleFor, SHAPES, sideOf, type Tone, traceOf } from '../src/islands/demos/shapes';
 import { detectPitch } from '../src/islands/demos/vendor/thanhviet/pitch';
-import { settle } from './helpers';
+import { settle, tabKey } from './helpers';
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const slot = (page: Page, slug: string) => page.locator(`#demo-${slug}`);
@@ -159,7 +159,8 @@ test.describe('pitch needle', () => {
     const R = window.MediaRecorder;
     window.MediaRecorder = new Proxy(R, { construct(...a) { w.recorders++; return Reflect.construct(...a) as object; } });
     if (m === 'unsupported') { Object.defineProperty(navigator, 'mediaDevices', { value: undefined }); return; }
-    navigator.mediaDevices.getUserMedia = async () => {
+    // On the prototype: Safari can drop what's set on navigator.mediaDevices itself.
+    MediaDevices.prototype.getUserMedia = async () => {
       w.asked++;
       if (m !== 'tone') throw new DOMException('no', m);
       const ac = new AudioContext();
@@ -301,14 +302,14 @@ test.describe('trivia round', () => {
     await expect(s.locator('.tr-score strong')).toHaveText(String(got));
   });
 
-  test('playable by keyboard alone', async ({ page, isMobile }) => {
+  test('playable by keyboard alone', async ({ page, isMobile, browserName }) => {
     test.skip(isMobile, 'keyboard');
     await open(page, 'goodcompany');
     await playRound(page, async (name) => {
       for (let i = 0; i < 12; i++) {
         const on = await page.evaluate(() => (document.activeElement?.closest('.tr-phone') ? document.activeElement.textContent : ''));
         if (on?.endsWith(name)) { await page.keyboard.press('Enter'); return; }
-        await page.keyboard.press('Tab');
+        await page.keyboard.press(tabKey(browserName));
       }
       throw new Error(`Tab never reached "${name}"`);
     });

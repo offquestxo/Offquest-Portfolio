@@ -20,6 +20,12 @@ export function contentCorpus(dir = CONTENT_DIR): string {
 /** Hosts the site may contact: itself, plus Cloudflare Web Analytics (production only). */
 export const ALLOWED_THIRD_PARTY = ['static.cloudflareinsights.com', 'cloudflareinsights.com'];
 
+/** Safari on a Mac skips links and buttons on Tab unless Option is held (or a setting is on). */
+export const tabKey = (browserName: string) => (browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
+
+/** False for data: and blob: addresses, which never leave the browser. Safari draws its video controls from blobs. */
+export const isNetwork = (url: string) => /^(https?|wss?):/.test(url);
+
 /**
  * Wait until every finite CSS transition/animation has finished, so axe never
  * measures contrast halfway through a colour crossfade (e.g. the selected tab

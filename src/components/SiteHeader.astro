@@ -80,8 +80,11 @@ const odo = site.sections.map((s) => ({ id: s.id, bearing: s.bearing.replace('°
     font-weight: 600;
     cursor: pointer;
   }
+  @media (max-width: 759px) { :global(html.js) .theme-switch { margin-inline-start: -10px; } }
   .theme-switch:hover { color: var(--ink); background: var(--ivory-2); }
-  .extras { display: flex; flex-wrap: wrap; margin-inline: -10px; }
+  .extras { display: flex; flex-wrap: wrap; gap: 0 4px; margin-inline: -10px; }
+  /* In one row, the same 4px sits between every link, also from Contact to In a hurry?. */
+  @media (min-width: 860px) { .extras { margin-left: -2px; } }
   .extras a { color: var(--orange-text); }
   .extras a[aria-expanded='true'] { background: var(--ivory-2); color: var(--ink); }
   .digits { display: flex; height: 1.3em; line-height: 1.3em; overflow: hidden; color: var(--ink); font-weight: 500; }

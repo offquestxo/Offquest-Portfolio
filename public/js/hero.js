@@ -24,6 +24,7 @@
     spin.addEventListener('animationend', () => {
       spin.classList.remove('find-north');
       if (!north) return;
+      if (!inside && !pointing) wf.lookAt(mark, north); // the chip may have moved while the page was loading
       north.classList.add('ping');
       north.addEventListener('animationend', () => north.classList.remove('ping'), { once: true });
     }, { once: true });
@@ -81,11 +82,22 @@
   const greet = hero.querySelector('[data-greet]');
   if (greet && !reduced.matches) {
     const parts = greet.querySelectorAll('.g');
+    // Make room for a longer greeting by sliding what's beside it on the same line (no reflow).
+    const makeRoom = (k) => {
+      const by = parts[k].offsetWidth - parts[0].offsetWidth;
+      const line = greet.offsetTop + greet.offsetHeight / 2;
+      for (const el of greet.parentElement.children) {
+        if (el === greet) continue;
+        const beside = el.offsetTop <= line && el.offsetTop + el.offsetHeight >= line;
+        el.style.transform = by && beside ? `translateX(${by}px)` : '';
+      }
+    };
     let i = 0;
     const step = () => {
       i += 1;
       const k = i % parts.length;
       greet.dataset.greet = String(k);
+      makeRoom(k);
       parts[k].animate(
         [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
         { duration: 350, easing: 'ease-out' },

@@ -1,7 +1,10 @@
 name: CI
 
+# Pull requests, plus main after a merge. Other branches are covered by their pull request,
+# so nothing runs twice (decision 019).
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -11,41 +14,83 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  WRANGLER_SEND_METRICS: 'false'
+
 jobs:
-  check-build-test:
+  check:
+    name: Typecheck and evals
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      WRANGLER_SEND_METRICS: 'false'
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
-
       - run: npm ci
-
       - name: Typecheck
         run: npm run check
-
       - name: Wayfinder evals (offline)
         run: npm run eval
 
-      - name: Build
-        run: npm run build
-
-      - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
-
-      - name: Playwright smoke + axe
-        run: npm test
-
+  test:
+    name: Playwright (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: chromium, browser: chromium, script: test }
+          - { project: mobile, browser: chromium, script: test }
+          - { project: firefox, browser: firefox, script: test }
+          - { project: webkit, browser: webkit, script: 'test:webkit' }
+          - { project: iphone, browser: webkit, script: 'test:webkit' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install the browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      # Playwright starts `wrangler dev`, which builds the site first.
+      - name: Smoke, interactions and axe
+        run: npm run ${{ matrix.script }} -- --project=${{ matrix.project }}
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.project }}
           path: playwright-report/
           retention-days: 7
+
+  lighthouse:
+    name: Lighthouse budgets
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Serve the site and measure it
+        run: |
+          npx wrangler dev --port 8787 --ip 127.0.0.1 > wrangler.log 2>&1 &
+          curl --silent --fail --retry 60 --retry-delay 2 --retry-all-errors http://127.0.0.1:8787/api/health
+          npm run lighthouse
+
+  # One result to require before merging.
+  ci:
+    name: CI passed
+    if: always()
+    needs: [check, test, lighthouse]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "${{ needs.check.result }} ${{ needs.test.result }} ${{ needs.lighthouse.result }}" = "success success success"

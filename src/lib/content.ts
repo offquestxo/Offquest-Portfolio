@@ -50,6 +50,8 @@ const siteSchema = z.object({
     wayfinderLabel: z.string(),
     pause: z.object({ pause: z.string(), play: z.string() }),
   }),
+  /** One console message for whoever opens the developer tools (public/js/hello.js). */
+  console: z.array(z.string()).min(1),
   theme: z.object({ label: z.string() }),
   sections: z.array(sectionSchema).length(5),
   notFound: z.object({ title: z.string(), body: z.string(), back: z.string() }),

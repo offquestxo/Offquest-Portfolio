@@ -12,7 +12,9 @@
     "preview": "wrangler dev --port 8787",
     "check": "astro check && tsc --noEmit -p worker/tsconfig.json",
     "test": "playwright test",
+    "test:webkit": "WEBKIT=1 playwright test",
     "eval": "node evals/run.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
     "fonts": "node scripts/copy-fonts.mjs"
   },
   "devDependencies": {
@@ -28,6 +30,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.5.2",
     "esbuild": "0.28.2",
+    "lighthouse": "^13.9.1",
     "onnxruntime-web": "1.30.0",
     "satori": "^0.66.1",
     "typescript": "^6.0.3",
@@ -35,6 +38,6 @@
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
-    "workerd@1.20261210.1": true
+    "workerd@1.20261217.1": true
   }
 }

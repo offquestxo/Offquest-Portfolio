@@ -7,7 +7,7 @@ import { site } from '../lib/content';
 interface Props {
   title: string;
   description: string;
-  /** Path of this page, e.g. "/" or "/work/gis" (canonical + og:url). */
+  /** Path of this page, e.g. "/" or "/work/gis/" (canonical + og:url). */
   path: string;
   /** OG image path, e.g. "/og/home.png". */
   ogImage: string;
@@ -32,6 +32,7 @@ const { token, host } = site.analytics;
     <!-- Theme before first paint (blocking on purpose; tiny, same origin). -->
     <script src="/js/theme.js" is:inline></script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- The header's wordmark, nav, theme switch and odometer (M2): preloaded so a late font swap can't

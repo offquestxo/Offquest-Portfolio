@@ -16,6 +16,7 @@ const projects = await getProjects();
 ---
 
 <Base title={`${site.name} · ${site.studio}`} description={site.description} path="/" ogImage="/og/home.png">
+  <script is:inline slot="head" src="/js/hello.js" data-hello={site.console.join('\n')} defer></script>
   <Views projects={projects} />
   <Hero />
   <Work projects={projects} />

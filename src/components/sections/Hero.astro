@@ -12,8 +12,9 @@ const audio = existsSync('public/audio/name.mp3') ? '/audio/name.mp3' : null;
 <section id="top" class="wrap hero" aria-labelledby="hero-title" data-hero>
   <div class="copy">
     <p class="intro">
-      <!-- Greeting cycle (Hi → Xin chào → ASL), played once by /js/hero.js; all three share one
-           grid cell, so nothing shifts. Without JS or under reduced motion it stays on "Hi,". -->
+      <!-- Greeting cycle (Hi → Xin chào → ASL), played once by /js/hero.js. "Hi," sets the width; for the
+           longer two, hero.js slides the words beside it over with a transform, so nothing reflows.
+           Without JS or under reduced motion it stays on "Hi,". -->
       <span class="greet" data-greet="0">
         <span class="g">{site.greeting}</span>
         <span class="g" lang="vi">{site.greetingVi}</span>
@@ -83,13 +84,15 @@ const audio = existsSync('public/audio/name.mp3') ? '/audio/name.mp3' : null;
     letter-spacing: -0.01em;
   }
   .greet {
-    display: inline-grid;
-    justify-items: end;
-    align-items: center;
+    position: relative;
     color: var(--orange-text);
     font-weight: 600;
   }
-  .g { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; }
+  .g { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .g:not(:first-child) { position: absolute; left: 0; top: 0; bottom: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .greet ~ * { transition: transform 350ms var(--ease-out); }
+  }
   .greet:not([data-greet='0']) .g:nth-child(1),
   .greet:not([data-greet='1']) .g:nth-child(2),
   .greet:not([data-greet='2']) .g:nth-child(3) { visibility: hidden; }
