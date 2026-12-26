@@ -20,6 +20,18 @@ test('project addresses in the sitemap answer directly and name themselves as ca
   }
 });
 
+test('the homepage keeps its height when its fonts arrive', async ({ page }) => {
+  // Without the web fonts the greeting must take the same number of lines as with them.
+  const heroIntro = () => page.locator('.intro').evaluate((el) => el.getBoundingClientRect().height);
+  await page.route('**/fonts/**', (r) => r.abort());
+  await page.goto('/');
+  const before = await heroIntro();
+  await page.unroute('**/fonts/**');
+  await page.goto('/?fonts');
+  await page.evaluate(() => document.fonts.ready);
+  expect(Math.abs((await heroIntro()) - before)).toBeLessThanOrEqual(4);
+});
+
 test('following a project link moves nothing on screen (CLS 0.05 or less)', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'only Chromium reports layout shifts');
   await page.addInitScript(() => {
