@@ -10,6 +10,10 @@
   // An X-Ray deep link (#work/<slug>/xray…, M3): its blueprint arrives after first paint, so keep what's
   // below the Work section invisible until /js/xray.js has put it in (no visible shift, CLS 0).
   if (/^#work\/[\w-]+\/xray/.test(location.hash)) root.classList.add('xr-pending');
+  // A link to a project with a clip: its picture is the first big thing on screen, so fetch it first.
+  const posters = JSON.parse(document.currentScript.dataset.posters || '{}');
+  const poster = posters[/^#work\/([\w-]+)/.exec(location.hash)?.[1]];
+  if (poster) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href: poster, fetchPriority: 'high' }));
   // #hurry and #xray-site (M5, views.js): show them from the first paint too.
   const view = /^#(hurry|xray-site)$/.exec(location.hash);
   if (view && location.pathname === '/') root.dataset.view = view[1];

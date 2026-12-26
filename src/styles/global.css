@@ -151,7 +151,8 @@ a:hover { color: var(--orange-hover); }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    /* none, not a tiny duration: Safari would still fade every colour in from black as the page loads */
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

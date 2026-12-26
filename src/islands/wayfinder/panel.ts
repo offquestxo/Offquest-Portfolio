@@ -145,9 +145,11 @@ export function startTour(role: string, bank: SiteBank): void {
     line.textContent = s.line;
     extra.replaceChildren(...(s.offer === 'draft_intro' ? [draftLink(bank)] : []));
     if (document.activeElement === back && i === 0) next.focus();
+    // Read before hiding: browsers disagree on when a hidden button stops being the focused one.
+    const onNext = document.activeElement === next || document.activeElement === document.body;
     back.hidden = i === 0;
     next.hidden = i === tour.stops.length - 1;
-    if (next.hidden && document.activeElement === document.body) end.focus();
+    if (next.hidden && onNext) end.focus();
     perform(s.action, () => {});
   };
   back.addEventListener('click', () => { i--; stop(); });

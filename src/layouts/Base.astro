@@ -12,9 +12,11 @@ interface Props {
   /** OG image path, e.g. "/og/home.png". */
   ogImage: string;
   noindex?: boolean;
+  /** Homepage only: each project's clip picture, so theme.js can fetch the linked project's first. */
+  posters?: Record<string, string>;
 }
 
-const { title, description, path, ogImage, noindex = false } = Astro.props;
+const { title, description, path, ogImage, noindex = false, posters } = Astro.props;
 const canonical = new URL(path, site.url).href;
 const ogImageUrl = new URL(ogImage, site.url).href;
 const { token, host } = site.analytics;
@@ -30,7 +32,7 @@ const { token, host } = site.analytics;
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#F5F1E8" />
     <!-- Theme before first paint (blocking on purpose; tiny, same origin). -->
-    <script src="/js/theme.js" is:inline></script>
+    <script src="/js/theme.js" data-posters={posters && JSON.stringify(posters)} is:inline></script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />

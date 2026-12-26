@@ -36,3 +36,21 @@ export async function settle(page: import('@playwright/test').Page): Promise<voi
     document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity),
   );
 }
+
+/**
+ * False where the test browser has no working sound: Playwright's WebKit reports a running AudioContext whose
+ * clock never moves, even on an empty page. There the site shows its silent version, so tests that need the
+ * hum or a fake voice are skipped; Safari's sound is checked by hand (decision 019).
+ */
+export async function soundWorks(page: import('@playwright/test').Page): Promise<boolean> {
+  await page.goto('about:blank');
+  await page.setContent('<button>go</button>');
+  await page.evaluate(() => document.querySelector('button')!.addEventListener('click', () => {
+    const ac = new AudioContext();
+    void ac.resume();
+    (window as unknown as { ac: AudioContext }).ac = ac;
+  }));
+  await page.click('button');
+  await page.waitForTimeout(600);
+  return page.evaluate(() => (window as unknown as { ac: AudioContext }).ac.currentTime > 0);
+}

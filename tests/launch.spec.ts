@@ -22,7 +22,7 @@ test('project addresses in the sitemap answer directly and name themselves as ca
 
 test('the homepage keeps its height when its fonts arrive', async ({ page }) => {
   // Without the web fonts the greeting must take the same number of lines as with them.
-  const heroIntro = () => page.locator('.intro').evaluate((el) => el.getBoundingClientRect().height);
+  const heroIntro = () => page.locator('[data-hero] .intro').evaluate((el) => el.getBoundingClientRect().height);
   await page.route('**/fonts/**', (r) => r.abort());
   await page.goto('/');
   const before = await heroIntro();
