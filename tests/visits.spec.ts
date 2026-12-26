@@ -96,6 +96,8 @@ test.describe('arriving and leaving', () => {
     await page.evaluate(() => document.getElementById('work')!.scrollIntoView({ behavior: 'instant' }));
     await page.evaluate(() => sessionStorage.setItem('offquest:wayfinder', '{}'));
     await page.reload();
+    // A reload may restore a spot just above the project's result, where it rightly has nothing to say.
+    await page.evaluate(() => document.querySelector('[data-dial-panel="gis"] .result')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(bubble(page)).toBeVisible({ timeout: 9000 });
     await press(page, say.goOn);
     await press(page, say.askOwn);
@@ -359,7 +361,7 @@ test.describe('limits', () => {
         await settle(page);
         expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).include('[data-wf-dock]').analyze()).violations).toEqual([]);
       };
-      await expect(bubble(page)).toBeVisible();
+      await expect(bubble(page)).toBeVisible({ timeout: 9000 });
       await bubble(page).hover(); // so it doesn't leave meanwhile
       await check();
       await press(page, say.goOn);

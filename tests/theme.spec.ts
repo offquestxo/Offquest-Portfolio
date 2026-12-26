@@ -56,6 +56,7 @@ for (const scheme of ['light', 'dark'] as const) {
     for (const path of ['/', ...slugs.map((s) => `/work/${s}`), '/nowhere-at-all']) {
       test(`${path} has zero violations`, async ({ page }) => {
         await page.goto(path);
+        if (path.startsWith('/work/')) await page.waitForURL(/#work\//); // it moves to the homepage by itself
         expect(await theme(page)).toBe(scheme);
         await settle(page);
         expect((await new AxeBuilder({ page }).withTags(wcag).analyze()).violations).toEqual([]);
