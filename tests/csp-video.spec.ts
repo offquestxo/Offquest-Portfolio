@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import workshop from '../src/content/workshop.json' with { type: 'json' };
+import { isNetwork } from './helpers';
 
 const YT = 'www.youtube-nocookie.com';
 const ANALYTICS_HOSTS = ['static.cloudflareinsights.com', 'cloudflareinsights.com'];
@@ -69,7 +70,7 @@ test('YouTube facade: nothing from YouTube before the click, only youtube-nocook
     route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>stub</title>' }),
   );
   const hosts: string[] = [];
-  page.on('request', (r) => hosts.push(new URL(r.url()).hostname));
+  page.on('request', (r) => { if (isNetwork(r.url())) hosts.push(new URL(r.url()).hostname); });
 
   await page.goto('/');
   await page.waitForLoadState('networkidle');
@@ -95,7 +96,7 @@ test('YouTube facade: nothing from YouTube before the click, only youtube-nocook
 });
 
 test('YouTube facade is keyboard and screen-reader friendly', async ({ page }, info) => {
-  test.skip(info.project.name === 'mobile', 'keyboard test runs on desktop');
+  test.skip(!!info.project.use.isMobile, 'keyboard test runs on desktop');
   await page.route(`https://${YT}/**`, (route) =>
     route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>stub</title>' }),
   );

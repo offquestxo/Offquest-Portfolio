@@ -2,7 +2,7 @@
 // only, no network), the two unlocks, reduced motion, no-JS, axe.
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { settle } from './helpers';
+import { isNetwork, settle } from './helpers';
 import arcade from '../src/content/arcade.json' with { type: 'json' };
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -43,6 +43,7 @@ test('nothing leaves the site before INSERT COIN, and coin events make no reques
   const thirdParty: string[] = [];
   const all: string[] = [];
   page.on('request', (r) => {
+    if (!isNetwork(r.url())) return;
     const host = new URL(r.url()).hostname;
     // Same-site lazy images (the Short's poster) load when the phone deck scrolls; not a coin event.
     if (!(host === ownHost && r.resourceType() === 'image')) all.push(r.url());

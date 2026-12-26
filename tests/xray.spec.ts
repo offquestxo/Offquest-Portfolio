@@ -3,7 +3,7 @@
 import { test, expect, type Page, type BrowserContextOptions } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
-import { slugs, settle } from './helpers';
+import { slugs, settle, tabKey } from './helpers';
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 type XRay = { heading: string; defaultPart: string; parts: { id: string; title: string; desc: string }[] };
@@ -103,13 +103,13 @@ test.describe('wide screens', () => {
     await expect(page.locator('[data-xray-switch][aria-checked="true"]')).toHaveCount(1);
   });
 
-  test('keyboard: focus moves into the X-Ray and back to the switch (Escape, the switch)', async ({ page }) => {
+  test('keyboard: focus moves into the X-Ray and back to the switch (Escape, the switch)', async ({ page, browserName }) => {
     await page.goto('/#work/goodcompany');
     await sw(page, 'goodcompany').focus();
     await page.keyboard.press('Space');
     const heading = slot(page, 'goodcompany').locator('[data-xray-heading]');
     await expect(heading).toBeFocused();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tabKey(browserName));
     await expect(slot(page, 'goodcompany').locator('[data-part]').first()).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(slot(page, 'goodcompany')).toBeHidden();
@@ -138,11 +138,11 @@ test('Back closes the X-Ray (focus returns to the switch); Forward reopens it', 
   await expect(slot(page, 'interphq').locator('[data-part="offline"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('the hard part: real text where Jason wrote one, a visible TODO otherwise', async ({ page }) => {
+test('the hard part: real text where Jason wrote one, no box otherwise', async ({ page }) => {
   await page.goto('/#work/thanh-viet/xray');
   await expect(slot(page, 'thanh-viet').locator('.xr-hard')).toContainText('33% → 94%');
   await page.goto('/?h=1#work/gis/xray');
-  await expect(slot(page, 'gis').locator('.xr-hard')).toContainText('[TODO: the hard part, from Jason]');
+  await expect(slot(page, 'gis').locator('.xr-hard')).toHaveCount(0);
 });
 
 test('reduced motion: no scan line and no packet; the blueprint in its end state', async ({ browser }, info) => {
@@ -183,7 +183,7 @@ test.describe('no JavaScript', () => {
     await expect(page.locator('[data-xray-switch]').first()).toBeHidden();
     const link = page.locator('[id="work/gis"] .xray-link');
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute('href', '/work/gis#xray');
+    await expect(link).toHaveAttribute('href', '/work/gis/#xray');
     await link.click();
     const section = page.locator('#xray');
     await expect(section).toBeVisible();

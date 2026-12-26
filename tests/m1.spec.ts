@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import site from '../src/content/site.json' with { type: 'json' };
-import { contentCorpus, slugs } from './helpers';
+import { contentCorpus, slugs, tabKey } from './helpers';
 
 const axe = (page: import('@playwright/test').Page) =>
   new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -84,7 +84,7 @@ test('unknown pages get the 404 page', async ({ page }) => {
 
 test('sitemap and robots.txt list the site', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const slug of slugs) expect(sitemap).toContain(`${site.url}/work/${slug}`);
+  for (const slug of slugs) expect(sitemap).toContain(`<loc>${site.url}/work/${slug}/</loc>`);
   expect(await (await request.get('/robots.txt')).text()).toContain(`${site.url}/sitemap.xml`);
 });
 
@@ -107,7 +107,7 @@ test('"Thanh Việt" renders in the Vietnamese subset of Space Grotesk', async (
 });
 
 test('keyboard walkthrough reaches every control with a visible focus ring', async ({ page, browserName }, info) => {
-  test.skip(info.project.name === 'mobile', 'keyboard walkthrough runs on desktop');
+  test.skip(!!info.project.use.isMobile, 'keyboard walkthrough runs on desktop');
   // Quiet mode: a companion bubble arriving mid-walk would change the count.
   await page.addInitScript(() => localStorage.setItem('offquest:quiet', '1'));
   await page.goto('/', { waitUntil: 'networkidle' });
@@ -119,7 +119,7 @@ test('keyboard walkthrough reaches every control with a visible focus ring', asy
   const seen: string[] = [];
   // A video's native controls take several Tab presses while the video stays the active element.
   for (let i = 0; i < expected + 2 + 8 * (await page.locator('video[controls]').count()); i++) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tabKey(browserName));
     const info = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body) return null;
@@ -136,7 +136,6 @@ test('keyboard walkthrough reaches every control with a visible focus ring', asy
   }
   expect(seen[0]).toContain('Skip to content');
   expect(seen.length).toBe(expected);
-  void browserName;
 });
 
 test('Copy email copies the address', async ({ page, context, browserName }) => {
@@ -159,9 +158,11 @@ test('on the production host the beacon loads with SPA tracking off, so dial mov
   // Serve this build under the production hostname so analytics.js takes its production path,
   // and stub the beacon itself: nothing leaves the machine.
   const local = baseURL ?? 'http://127.0.0.1:8787';
+  // Automated browsers get no beacon; here we stand in for a visitor.
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
   await page.route(`https://${site.analytics.host}/**`, async (route) => {
     const u = new URL(route.request().url());
-    route.fulfill({ response: await route.fetch({ url: new URL(u.pathname + u.search, local).href }) });
+    await route.fulfill({ response: await route.fetch({ url: new URL(u.pathname + u.search, local).href }) });
   });
   await page.route('https://static.cloudflareinsights.com/**', (route) =>
     route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }),
@@ -169,4 +170,6 @@ test('on the production host the beacon loads with SPA tracking off, so dial mov
   await page.goto(`https://${site.analytics.host}/`);
   const cfg = await page.locator('script[data-cf-beacon]').getAttribute('data-cf-beacon');
   expect(JSON.parse(cfg ?? '{}')).toEqual({ token: site.analytics.token, spa: false });
+  // Files still on their way when the test ends must not fail the next one.
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
 });

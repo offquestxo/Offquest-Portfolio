@@ -1,8 +1,9 @@
 // Cloudflare Web Analytics, production host only (decision 008).
-// Previews, local runs and CI never load the beacon.
+// Previews, local runs and CI never load the beacon, and neither do automated browsers
+// (our own checks of the live site), so tests don't count as visits.
 (() => {
   const me = document.currentScript;
-  if (!me || location.hostname !== me.dataset.host) return;
+  if (!me || location.hostname !== me.dataset.host || navigator.webdriver) return;
   const s = document.createElement('script');
   s.defer = true;
   s.src = 'https://static.cloudflareinsights.com/beacon.min.js';

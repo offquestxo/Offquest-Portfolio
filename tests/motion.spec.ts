@@ -211,8 +211,8 @@ test.describe('buttons', () => {
     expect(shadow).toContain('inset');
   });
 
-  test('the contact Wayfinder points at a hovered button and nods on Copy email', async ({ page, context, isMobile }) => {
-    test.skip(isMobile, 'clipboard permission is a desktop-browser feature here');
+  test('the contact Wayfinder points at a hovered button and nods on Copy email', async ({ page, context, isMobile, browserName }) => {
+    test.skip(isMobile || browserName !== 'chromium', 'only desktop Chromium can grant the clipboard in tests');
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/#contact');
     const m = page.locator('#contact-wayfinder');

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import site from '../src/content/site.json' with { type: 'json' };
-import { ALLOWED_THIRD_PARTY } from './helpers';
+import { ALLOWED_THIRD_PARTY, isNetwork } from './helpers';
 
 test('home page loads with no console errors', async ({ page }) => {
   const errors: string[] = [];
@@ -60,6 +60,7 @@ test('fonts are self-hosted (no third-party requests beyond analytics)', async (
   const siteHost = new URL(baseURL ?? 'http://127.0.0.1').hostname;
   const external: string[] = [];
   page.on('request', (req) => {
+    if (!isNetwork(req.url())) return;
     const url = new URL(req.url());
     if (url.hostname !== siteHost && !ALLOWED_THIRD_PARTY.includes(url.hostname)) external.push(req.url());
   });
