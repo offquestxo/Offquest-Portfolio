@@ -5,7 +5,6 @@ bearing: "240"
 group: arcade
 kicker: ONE BUTTON · LIVE
 status: Live
-# [TODO: store line, after Jason checks Stripe] goes at the end of the summary and of the last paragraph.
 summary: A one-button browser game with server-checked scores.
 why: "It started as a college course project to learn game mechanics, UI and UX. Then I shipped it for real."
 result:

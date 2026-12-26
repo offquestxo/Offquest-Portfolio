@@ -65,7 +65,7 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - Tests: 36 unit, 26 acceptance + 17 hardening, 49 store checks.
 - Load (both on a free-tier database with nano compute): 1,000 concurrent steady, p95 ~330 ms, 0% errors. Breaking point ~1.0–1.6k on a free-tier database with nano compute (a floor, not a ceiling).
 - 60 fps average on iPhone (TikTok build). 429 KB gzipped game code. Builds for TikTok, iOS, itch.
-- Store: `[TODO: Jason checks Stripe. If there is at least one live, unrefunded payment: "Stripe store with real sales (paused)". Otherwise: "Live Stripe store, launched Oct 2026, currently paused".]`
+- Store: paused. No store line on the site (Jason, 2026-12-26).
 - No total run count claimed.
 
 ## Georgia Data Explorer
@@ -117,7 +117,7 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 ## M3 additions (Jason, 2026-12-18)
 - X-Ray content for Georgia, Wyrd, GoodCompany&Ette, InterpHQ and touch grass: approved as drafted in `docs/drafts/m3-xray-plan.md`, including the lines marked "inferred" there. It lives in each project's `xray.json`.
 - Still `[TODO]`: the "why" lines marked TODO in those files, and five hard parts (all but Thanh Việt).
-- touch grass gets no store part until the Stripe line is settled.
+- touch grass gets no store part (Jason, 2026-12-26).
 
 ---
 

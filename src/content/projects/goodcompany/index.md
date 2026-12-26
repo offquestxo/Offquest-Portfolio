@@ -19,7 +19,7 @@ poster:
   label: players
 clip:
   mp4: /clips/goodcompany-ette.mp4
-  poster: /clips/goodcompany-ette-poster.jpg
+  poster: /clips/goodcompany-ette-poster.webp
   alt: "The TV lobby shows a join code and QR next to the game picker, then a Family Trivia round with answers on screen, then four karts launching under the PartyKart arch."
 # Automated test counts; the Workshop total is their sum (checked against workshop.json).
 tests:
