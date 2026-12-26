@@ -90,32 +90,37 @@
     // screen readers; the running figure is aria-hidden and keeps the final width (no shift).
     const NUM = /\d[\d,]*/g;
     const counters = [...document.querySelectorAll('[data-count]')];
-    for (const el of counters) {
-      const final = el.textContent || '';
-      const targets = [...final.matchAll(NUM)].map((m) => Number(m[0].replace(/,/g, '')));
-      if (!targets.length) continue;
-      const width = el.getBoundingClientRect().width;
-      const fmt = (n) => n.toLocaleString('en-US');
-      const shown = document.createElement('span');
-      shown.setAttribute('aria-hidden', 'true');
-      shown.className = 'count-run';
-      shown.style.minWidth = `${width}px`;
-      const said = document.createElement('span');
-      said.className = 'visually-hidden';
-      said.textContent = final;
-      const frameText = (t) => { let i = 0; return final.replace(NUM, () => fmt(Math.round(targets[i++] * t))); };
-      shown.textContent = frameText(0);
-      el.replaceChildren(shown, said);
-      when(el, () => {
-        const t0 = performance.now(), dur = 1200;
-        const tick = (now) => {
-          const p = Math.min(1, (now - t0) / dur);
-          shown.textContent = frameText(1 - Math.pow(1 - p, 3));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    }
+    const setUp = () => {
+      // Safari can get here before the stylesheet does, when widths are still wrong; nothing paints until then.
+      if (getComputedStyle(document.body).marginTop !== '0px') { requestAnimationFrame(setUp); return; }
+      for (const el of counters) {
+        const final = el.textContent || '';
+        const targets = [...final.matchAll(NUM)].map((m) => Number(m[0].replace(/,/g, '')));
+        if (!targets.length) continue;
+        const width = el.getBoundingClientRect().width;
+        const fmt = (n) => n.toLocaleString('en-US');
+        const shown = document.createElement('span');
+        shown.setAttribute('aria-hidden', 'true');
+        shown.className = 'count-run';
+        shown.style.minWidth = `${width}px`;
+        const said = document.createElement('span');
+        said.className = 'visually-hidden';
+        said.textContent = final;
+        const frameText = (t) => { let i = 0; return final.replace(NUM, () => fmt(Math.round(targets[i++] * t))); };
+        shown.textContent = frameText(0);
+        el.replaceChildren(shown, said);
+        when(el, () => {
+          const t0 = performance.now(), dur = 1200;
+          const tick = (now) => {
+            const p = Math.min(1, (now - t0) / dur);
+            shown.textContent = frameText(1 - Math.pow(1 - p, 3));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }
+    };
+    setUp();
   }
 
   // ---- 404: the needle spins, then points at the way home ----

@@ -162,7 +162,8 @@ test.describe('pitch needle', () => {
     const w = window as unknown as { tracks: MediaStreamTrack[]; recorders: number; asked: number };
     w.tracks = []; w.recorders = 0; w.asked = 0;
     const R = window.MediaRecorder;
-    window.MediaRecorder = new Proxy(R, { construct(...a) { w.recorders++; return Reflect.construct(...a) as object; } });
+    // Playwright's Linux WebKit has no recorder at all.
+    if (R) window.MediaRecorder = new Proxy(R, { construct(...a) { w.recorders++; return Reflect.construct(...a) as object; } });
     if (m === 'unsupported') { Object.defineProperty(navigator, 'mediaDevices', { value: undefined }); return; }
     // On the prototype: Safari can drop what's set on navigator.mediaDevices itself.
     MediaDevices.prototype.getUserMedia = async () => {

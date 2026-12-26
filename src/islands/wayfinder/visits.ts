@@ -353,8 +353,9 @@ async function reveal(target: Element, wait: Wait): Promise<void> {
 }
 async function pageStill(wait: Wait): Promise<void> {
   moving = true;
+  // Still means three looks in a row: a smooth scroll can start late.
   let y = NaN;
-  for (let i = 0; i < 25 && y !== scrollY; i++) { y = scrollY; await wait(120); }
+  for (let i = 0, same = 0; i < 30 && same < 2; i++) { same = y === scrollY ? same + 1 : 0; y = scrollY; await wait(120); }
   moving = false;
   from = scrollY;
 }
