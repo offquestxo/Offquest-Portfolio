@@ -553,7 +553,7 @@
       "Can I play GoodCompany now?",
       "Can I play the party game yet?"
     ],
-    "answer": "Spring 2027. Until then, there’s a clip of it in the Arcade.",
+    "answer": "Spring 2027. Until then, you can play a round of its trivia in the Arcade.",
     "action": "navigate(arcade)"
   },
   {

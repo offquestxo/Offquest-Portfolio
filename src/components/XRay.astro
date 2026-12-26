@@ -19,8 +19,8 @@ const d = project.data;
 const x = xray.data;
 const slug = project.id;
 const { Content } = await render(project);
-const isTodo = (s: string) => s.startsWith('[TODO');
-const HARD_PART_TODO = '[TODO: the hard part, from Jason]';
+// Not written yet ("[TODO: …]"): the box is left out, never shown to visitors (decision 019).
+const written = (s: string) => !s.startsWith('[TODO');
 const detailId = (part: string) => `xr-${slug}-${part}`;
 const lang = slug === 'thanh-viet' ? 'vi' : undefined;
 // Nothing is clickable in the static X-Ray, so its heading drops the instruction.
@@ -66,10 +66,12 @@ const heading = mode === 'static' ? x.heading.replace(/ · CLICK A PART$/, '') :
               <p class="xr-detail-title">{p.title}</p>
               <p>{p.desc}</p>
             </div>
-            <div class="xr-why">
-              <p class="xr-label mono">Why it's built this way</p>
-              <p>{isTodo(p.why) ? <span class="todo">{p.why}</span> : p.why}</p>
-            </div>
+            {written(p.why) && (
+              <div class="xr-why">
+                <p class="xr-label mono">Why it's built this way</p>
+                <p>{p.why}</p>
+              </div>
+            )}
           </div>
         ))}
       </>
@@ -82,26 +84,24 @@ const heading = mode === 'static' ? x.heading.replace(/ · CLICK A PART$/, '') :
               <p class="xr-detail-title">{p.title}</p>
               <p>{p.desc}</p>
             </div>
-            <div class="xr-why">
-              <p class="xr-label mono">Why it's built this way</p>
-              <p>{isTodo(p.why) ? <span class="todo">{p.why}</span> : p.why}</p>
-            </div>
+            {written(p.why) && (
+              <div class="xr-why">
+                <p class="xr-label mono">Why it's built this way</p>
+                <p>{p.why}</p>
+              </div>
+            )}
           </li>
         ))}
       </ul>
     )}
 
-    <div class="xr-hard">
-      <p class="xr-label mono">The hard part</p>
-      {d.hardPart ? (
-        <>
-          <p class="xr-hard-text">{d.hardPart.text}</p>
-          <p class="xr-hard-value">{d.hardPart.value}</p>
-        </>
-      ) : (
-        <p class="xr-hard-text"><span class="todo">{HARD_PART_TODO}</span></p>
-      )}
-    </div>
+    {d.hardPart && (
+      <div class="xr-hard">
+        <p class="xr-label mono">The hard part</p>
+        <p class="xr-hard-text">{d.hardPart.text}</p>
+        <p class="xr-hard-value">{d.hardPart.value}</p>
+      </div>
+    )}
   </div>
 
   {mode === 'live' && (

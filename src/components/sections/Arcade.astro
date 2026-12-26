@@ -70,7 +70,7 @@ const games = projects.filter((p) => p.data.group === 'arcade');
               <p class="hood"><span class="mono hood-label">Under the hood · </span>{g.data.underTheHood}</p>
             )}
             <Facts facts={g.data.facts} tone="night" />
-            <a class="more" href={`/work/${g.id}`}>Read more<span class="visually-hidden"> about {g.data.title}</span></a>
+            <a class="more" href={`/work/${g.id}/`}>Read more<span class="visually-hidden"> about {g.data.title}</span></a>
           </div>
         </article>
       ))}

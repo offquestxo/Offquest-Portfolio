@@ -92,6 +92,11 @@
     "token": "64df57d5cb1846e992c7032312f342ab",
     "host": "offquest-dev.app"
   },
+  "console": [
+    "You opened the console. Good instinct.",
+    "The tidy version of what's in here: https://offquest-dev.app/#xray-site",
+    "Say hello: jason@offquest-dev.app"
+  ],
   "theme": {
     "label": "Dark theme"
   }

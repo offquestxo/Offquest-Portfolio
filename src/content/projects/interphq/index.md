@@ -39,8 +39,8 @@ facts:
     label: end-to-end tests
   - value: FSRS
     label: spaced repetition
-# Guest demo link returns in M5 with the demos (flashcards.offquest-dev.app/?guest=1).
-linkNote: "Guest demo coming. [TODO: guest URL, M5]"
+# [TODO: guest URL] flashcards.offquest-dev.app/?guest=1 becomes the link once the guest demo is live.
+linkNote: Guest demo coming.
 ---
 
 Offline-first, with its own sync engine: cards and progress live in the browser (Dexie/IndexedDB) and sync to Supabase when there's a connection. Reviews are scheduled with FSRS spaced repetition.

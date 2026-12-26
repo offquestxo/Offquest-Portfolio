@@ -5,7 +5,8 @@ bearing: "240"
 group: arcade
 kicker: ONE BUTTON · LIVE
 status: Live
-summary: "A one-button browser game with server-checked scores. [TODO: store line, after Jason checks Stripe]"
+# [TODO: store line, after Jason checks Stripe] goes at the end of the summary and of the last paragraph.
+summary: A one-button browser game with server-checked scores.
 why: "It started as a college course project to learn game mechanics, UI and UX. Then I shipped it for real."
 result:
   value: "1,000"
@@ -49,4 +50,4 @@ The simulation is deterministic, so the server re-runs each run's inputs with th
 
 It was load-tested with k6 from cloud machines, against a free-tier database with nano compute: 1,000 concurrent players held steady at p95 ~330 ms with 0% errors, and it broke at about 1.0–1.6k. That breaking point is a floor, not a ceiling.
 
-60 fps average on iPhone (TikTok build), 429 KB of gzipped game code, with builds for TikTok, iOS and itch. [TODO: store line, after Jason checks Stripe]
+60 fps average on iPhone (TikTok build), 429 KB of gzipped game code, with builds for TikTok, iOS and itch.

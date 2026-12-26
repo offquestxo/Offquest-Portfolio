@@ -48,7 +48,9 @@
     const v = inHash();
     if (v === current && root.dataset.view === (v || undefined)) return;
     const was = current;
-    const focusInside = !was || !panel(was) || panel(was).contains(document.activeElement) || document.activeElement === document.body;
+    // Safari doesn't focus a clicked button; it focuses whatever is around the panel instead (<main>, or <body>).
+    const at = document.activeElement ?? document.body;
+    const focusInside = !was || !panel(was) || panel(was).contains(at) || at.contains(panel(was));
     if (v && !was) scroll = window.scrollY;
     current = v;
     if (v) root.dataset.view = v; else delete root.dataset.view;

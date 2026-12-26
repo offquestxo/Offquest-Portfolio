@@ -95,7 +95,7 @@
         p.className = 'note';
         p.append("The X-Ray didn't load. ");
         const a = document.createElement('a');
-        a.href = `/work/${slug}#xray`;
+        a.href = `/work/${slug}/#xray`;
         a.textContent = 'Open it on its own page';
         p.append(a, '.');
         s.append(p);

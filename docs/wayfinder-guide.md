@@ -287,7 +287,7 @@ Each answer is matched by meaning, so one written question covers many phrasings
 | What is GoodCompany&Ette? | A Bible and family party game: the TV is the game board and everyone’s phone is the controller. Ette, a warm capybara host in a bow tie, runs trivia, bluffing and drawing games. | launch\_demo(goodcompany) |
 | How many people can play? | 2 to 8 players. Round length depends on the game. | launch\_demo(goodcompany) |
 | How do the phones connect? | The TV opens a room with a code; phones join it over a live connection. The server runs every timer and reveal, so nobody can cheat from their phone, and a dropped phone rejoins its own seat. | open\_xray(goodcompany) |
-| When does it launch? | Spring 2027. Until then, there’s a clip of it in the Arcade. | navigate(arcade) |
+| When does it launch? | Spring 2027. Until then, you can play a round of its trivia in the Arcade. | navigate(arcade) |
 
 **This site and the Wayfinder**
 

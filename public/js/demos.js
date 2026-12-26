@@ -29,7 +29,9 @@
   function close({ focus = true } = {}) {
     if (!open) return;
     const { slot, stop, from } = open;
-    const inside = slot.contains(document.activeElement);
+    // Safari doesn't focus a clicked button; it focuses whatever is around the slot instead (<main>, or <body>).
+    const at = document.activeElement ?? document.body;
+    const inside = slot.contains(at) || at.contains(slot);
     open = null;
     stop?.();
     slot.hidden = true;

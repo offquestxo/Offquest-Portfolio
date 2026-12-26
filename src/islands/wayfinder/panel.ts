@@ -21,7 +21,7 @@ export const isOpen = (): boolean => !panel.hidden;
 
 export function open(focus: 'input' | 'panel' | 'none' = 'input'): void {
   if (panel.hidden) {
-    returnTo = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : opener;
+    returnTo = document.activeElement instanceof HTMLElement && !document.activeElement.contains(panel) && document.activeElement.id !== 'main' ? document.activeElement : opener;
     panel.hidden = false;
     opener.setAttribute('aria-expanded', 'true');
     document.dispatchEvent(new CustomEvent('oq:ask-open'));
@@ -33,7 +33,9 @@ export function open(focus: 'input' | 'panel' | 'none' = 'input'): void {
 
 export function close(): void {
   if (panel.hidden) return;
-  const inside = panel.contains(document.activeElement);
+  // Safari doesn't focus a clicked button; it focuses whatever is around the panel instead.
+  const at = document.activeElement ?? document.body;
+  const inside = panel.contains(at) || at.contains(panel);
   panel.hidden = true;
   opener.setAttribute('aria-expanded', 'false');
   asked++; // drop an answer that's still on its way
