@@ -194,12 +194,24 @@
       });
     }
     select(current, { updateHash: false, scroll: false, animate: false });
-    if (mode === 'deck') {
-      // Jump straight to the current slide (CSS smooth scrolling would animate even this),
-      // then start tracking swipes, so the tracker never reports the slide we're leaving.
+    if (mode === 'deck') land();
+  }
+
+  // Safari can run this before the stylesheet is in, when every position is still wrong. Nothing paints
+  // until it is, so the next frame is soon enough.
+  function whenStyled(fn) {
+    if (getComputedStyle(track).display === 'block') requestAnimationFrame(() => whenStyled(fn));
+    else fn();
+  }
+
+  // Jump straight to the current slide (CSS smooth scrolling would animate even this),
+  // then start tracking swipes, so the tracker never reports the slide we're leaving.
+  function land() {
+    whenStyled(() => {
+      if (mode !== 'deck' || io) return;
       track.scrollTo({ left: panels[current].offsetLeft, behavior: 'instant' });
       requestAnimationFrame(() => requestAnimationFrame(() => { if (mode === 'deck' && !io) startDeck(); }));
-    }
+    });
   }
 
   prev && prev.addEventListener('click', () => select(current - 1));
@@ -208,7 +220,12 @@
   const fromHash = hashSlug();
   if (fromHash && indexOf(fromHash) >= 0) current = indexOf(fromHash);
   enter(phone.matches ? 'deck' : 'tabs');
-  if (fromHash && indexOf(fromHash) >= 0) panels[current].scrollIntoView({ block: 'start', inline: 'nearest' });
+  if (fromHash && indexOf(fromHash) >= 0) {
+    whenStyled(() => {
+      // If the wait was long enough for the linked X-Ray to open first, it has already scrolled to itself.
+      if (!root.querySelector('[data-xray-slot]:not([hidden]) [data-xray]')) panels[current].scrollIntoView({ block: 'start', inline: 'nearest' });
+    });
+  }
 
   phone.addEventListener('change', (e) => enter(e.matches ? 'deck' : 'tabs'));
   addEventListener('hashchange', () => {

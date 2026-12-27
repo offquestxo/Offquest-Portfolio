@@ -93,7 +93,9 @@ test('no horizontal scrolling at 360 px', async ({ page }) => {
   for (const path of ['/', '/work/thanh-viet', '/no-such-page']) {
     await page.goto(path.startsWith('/work') ? `${path}?` : path, { waitUntil: 'networkidle' });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow, path).toBeLessThanOrEqual(0);
+    const wide = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5 && !e.closest('.panels'))
+      .map((e) => `${e.tagName}.${e.getAttribute('class')} ${e.getBoundingClientRect().right.toFixed(1)}`).slice(0, 12).join('\n'));
+    expect(overflow, `${path} ${wide}`).toBeLessThanOrEqual(0);
   }
 });
 

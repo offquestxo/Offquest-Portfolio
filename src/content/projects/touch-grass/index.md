@@ -5,7 +5,6 @@ bearing: "240"
 group: arcade
 kicker: ONE BUTTON · LIVE
 status: Live
-# [TODO: store line, after Jason checks Stripe] goes at the end of the summary and of the last paragraph.
 summary: A one-button browser game with server-checked scores.
 why: "It started as a college course project to learn game mechanics, UI and UX. Then I shipped it for real."
 result:
@@ -20,7 +19,7 @@ poster:
   label: concurrent players, steady
 clip:
   mp4: /clips/touch-grass-almost.mp4
-  poster: /clips/touch-grass-almost-poster.jpg
+  poster: /clips/touch-grass-almost-poster.webp
   alt: "A blue goblin jumps between grassy pillars, falls short with a giant \"MISSED BY 3px\" while its phone roasts it, then respawns and sticks a landing \"SAVED BY 1px\"."
 # Automated test counts; the Workshop total is their sum (checked against workshop.json).
 tests:

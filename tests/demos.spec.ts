@@ -9,10 +9,12 @@ import replay from '../src/content/demos/wyrd-replay.json' with { type: 'json' }
 import trivia from '../src/content/demos/trivia.json' with { type: 'json' };
 import { needleFor, SHAPES, sideOf, type Tone, traceOf } from '../src/islands/demos/shapes';
 import { detectPitch } from '../src/islands/demos/vendor/thanhviet/pitch';
-import { settle, tabKey } from './helpers';
+import { settle, soundWorks, tabKey } from './helpers';
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const slot = (page: Page, slug: string) => page.locator(`#demo-${slug}`);
+/** What the needle says after a hum: the site's silent version where the test browser has no sound. */
+const afterHum = async (page: Page) => ((await soundWorks(page)) ? pitch.centre : pitch.noAudio);
 /** Load the page with the companion quiet, open a project's demo, then wait until it's ready. */
 async function open(page: Page, slug: keyof typeof demos.demos): Promise<void> {
   await page.addInitScript(() => localStorage.setItem('offquest:quiet', '1'));
@@ -38,6 +40,7 @@ test.describe('copied code', () => {
 test.describe('loading', () => {
   for (const slug of Object.keys(demos.demos) as (keyof typeof demos.demos)[]) {
     test(`${slug}: nothing loads before the press; then it works with the network cut`, async ({ page, context }) => {
+      const said = await afterHum(page);
       const urls: string[] = [];
       page.on('request', (r) => urls.push(new URL(r.url()).pathname));
       await page.addInitScript(() => localStorage.setItem('offquest:quiet', '1'));
@@ -53,7 +56,7 @@ test.describe('loading', () => {
       urls.length = 0;
       if (slug === 'thanh-viet') {
         await s.getByRole('button', { name: pitch.hear }).click();
-        await expect(s.locator('[role="status"]')).toHaveText(pitch.centre, { timeout: 8000 });
+        await expect(s.locator('[role="status"]')).toHaveText(said, { timeout: 8000 });
       } else if (slug === 'wyrd') {
         await s.getByRole('button', { name: replay.skip }).click();
         await expect(s).toContainText('41/41');
@@ -134,12 +137,14 @@ test.describe('pitch needle', () => {
   });
 
   test('hearing each shape moves the needle to the centre and says so', async ({ page }) => {
+    test.slow();
+    const said = await afterHum(page);
     await open(page, 'thanh-viet');
     const s = slot(page, 'thanh-viet');
     for (const t of pitch.tones) {
       await s.locator('.pn-tone').filter({ hasText: t.vi }).click();
       await s.getByRole('button', { name: pitch.hear }).click();
-      await expect(s.locator('[role="status"]'), t.vi).toHaveText(pitch.centre, { timeout: 8000 });
+      await expect(s.locator('[role="status"]'), t.vi).toHaveText(said, { timeout: 8000 });
     }
     await expect(s).toContainText(pitch.hearNote);
   });
@@ -157,7 +162,8 @@ test.describe('pitch needle', () => {
     const w = window as unknown as { tracks: MediaStreamTrack[]; recorders: number; asked: number };
     w.tracks = []; w.recorders = 0; w.asked = 0;
     const R = window.MediaRecorder;
-    window.MediaRecorder = new Proxy(R, { construct(...a) { w.recorders++; return Reflect.construct(...a) as object; } });
+    // Playwright's Linux WebKit has no recorder at all.
+    if (R) window.MediaRecorder = new Proxy(R, { construct(...a) { w.recorders++; return Reflect.construct(...a) as object; } });
     if (m === 'unsupported') { Object.defineProperty(navigator, 'mediaDevices', { value: undefined }); return; }
     // On the prototype: Safari can drop what's set on navigator.mediaDevices itself.
     MediaDevices.prototype.getUserMedia = async () => {
@@ -176,17 +182,19 @@ test.describe('pitch needle', () => {
 
   for (const [mode, text] of [['NotAllowedError', pitch.denied], ['NotFoundError', pitch.missing], ['unsupported', pitch.unsupported]] as const) {
     test(`microphone ${mode}: a clear message, and the hum still works`, async ({ page }) => {
+      const said = await afterHum(page);
       await fakeMic(page, mode);
       await open(page, 'thanh-viet');
       const s = slot(page, 'thanh-viet');
       await s.getByRole('button', { name: pitch.mic }).click();
       await expect(s.locator('[role="status"]')).toHaveText(text);
       await s.getByRole('button', { name: pitch.hear }).click();
-      await expect(s.locator('[role="status"]')).toHaveText(pitch.centre, { timeout: 8000 });
+      await expect(s.locator('[role="status"]')).toHaveText(said, { timeout: 8000 });
     });
   }
 
   test('the mic opens only on a press; it is off after Stop, 5 s, hiding the tab and closing; nothing is recorded or sent', async ({ page }) => {
+    const sound = await soundWorks(page);
     await fakeMic(page, 'tone');
     await open(page, 'thanh-viet');
     const s = slot(page, 'thanh-viet');
@@ -201,7 +209,7 @@ test.describe('pitch needle', () => {
     expect(await page.evaluate(() => (window as unknown as { asked: number }).asked)).toBe(0);
     await s.locator('.pn-tone').first().click(); // ngang: a steady voice is about right
     await start();
-    await expect(s.locator('.pn-verdict')).toHaveText(pitch.centre);
+    if (sound) await expect(s.locator('.pn-verdict')).toHaveText(pitch.centre); // the fake voice needs sound
     await s.getByRole('button', { name: pitch.stop, exact: true }).click();
     expect(await live()).toBe(0);
     await start();

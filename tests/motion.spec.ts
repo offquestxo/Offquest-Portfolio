@@ -294,7 +294,8 @@ test.describe('section entrances', () => {
 });
 
 test.describe('M2 acceptance: performance', () => {
-  test('no layout shift from motion: load, scroll the whole page, hover the hero', async ({ page }) => {
+  test('no layout shift from motion: load, scroll the whole page, hover the hero', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'Safari does not report layout shifts');
     await page.addInitScript(() => {
       (window as unknown as { __cls: number }).__cls = 0;
       new PerformanceObserver((list) => {
