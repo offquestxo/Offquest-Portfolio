@@ -9,7 +9,7 @@
       "title": "Map & charts",
       "metric": "1,518 indicators · 23 levels",
       "desc": "Linked map, table, scatterplot and histograms, drawn with custom SVG charts.",
-      "why": "[TODO: why, from Jason]"
+      "why": "Custom SVG keeps the map and charts linked without a heavy chart library."
     },
     {
       "id": "data",
@@ -33,7 +33,7 @@
       "title": "Checks",
       "metric": "0 axe violations on 18 screens",
       "desc": "7 pytest and 18 Vitest tests on main; axe on 18 screens.",
-      "why": "[TODO: why, from Jason]"
+      "why": "Public data should be usable by everyone, so accessibility gets checked along with the code."
     }
   ]
 }

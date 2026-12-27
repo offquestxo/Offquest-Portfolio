@@ -9,7 +9,7 @@
       "title": "TV & phone screens",
       "metric": "2–8 players",
       "desc": "One TV shows the game; phones join as controllers with a 4-letter code or QR.",
-      "why": "[TODO: why, from Jason]"
+      "why": "Everyone already has a controller in their pocket, and there's nothing to install."
     },
     {
       "id": "rooms",
@@ -33,7 +33,7 @@
       "title": "PartyKart",
       "metric": "34 kart tests",
       "desc": "PartyKart, one of 13 game modes, built with Three.js.",
-      "why": "[TODO: why, from Jason]"
+      "why": "A kart race needs real 3D, and Three.js runs in the TV's browser."
     }
   ]
 }

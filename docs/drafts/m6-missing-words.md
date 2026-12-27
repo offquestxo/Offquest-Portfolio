@@ -1,5 +1,10 @@
 # Missing words and items (2026-12-26)
 
+**Answered by Jason, 2026-12-27.** A, B and C are on the site; the final words are in `docs/gathered/project-facts.md`, "M6 additions".
+Still open: D1 (keep "Guest demo coming"), D2 (Jason's four steps; `thanhviet1.vercel.app` until he says the new address works),
+E1–E4 (Jason's checks, before the `m6` tag), F1 (`name.mp3` if he records it). F2 is skipped for launch; F3 is after launch.
+The list below is as it was sent.
+
 For Jason. One plain sentence each is enough. The guesses are Claude's, not facts: say "yes", fix them, or skip.
 Anything skipped stays hidden on the site.
 
@@ -49,4 +54,4 @@ Example, already live for Thanh Việt: "The first scoring rule failed native sp
 - **F3.** Coffee Break section: after launch, or drop it
 
 ## Settled
-- touch grass store: no store line on the site (Jason, 2026-12-26).
+- touch grass store: no store line on the project card or page, for good (Jason, 2026-12-27).

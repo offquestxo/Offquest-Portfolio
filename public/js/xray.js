@@ -107,7 +107,10 @@
       s.innerHTML = html; // our own static fragment, same origin
       s.removeAttribute('aria-busy');
       s.querySelectorAll('[data-part]').forEach((btn) => {
-        btn.addEventListener('click', () => setPart(slug, btn.dataset.part));
+        btn.addEventListener('click', () => {
+          focusInXray = true; // Safari doesn't focus a clicked button: focus went to <main> on the way down
+          setPart(slug, btn.dataset.part);
+        });
       });
     }
     s.hidden = false;

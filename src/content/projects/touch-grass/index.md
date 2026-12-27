@@ -40,6 +40,9 @@ facts:
     label: acceptance and hardening tests
   - value: "49"
     label: store checks
+hardPart:
+  text: "With just 60 test players, saving a score could take about 8 seconds, because each one made about 10 trips to the database. I cut that to one."
+  value: "1,000 players, p95 ~330 ms"
 link:
   href: https://offquest.dev
   label: Play now ↗

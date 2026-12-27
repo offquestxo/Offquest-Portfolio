@@ -39,6 +39,9 @@ facts:
     label: end-to-end tests
   - value: FSRS
     label: spaced repetition
+hardPart:
+  text: "Syncing didn't fit the learning method, where every answer decides when a card comes back. Now each review saves on the device first, and a sync can't overwrite it before it's sent."
+  value: "10/10 offline reviews synced, no duplicates"
 # [TODO: guest URL] flashcards.offquest-dev.app/?guest=1 becomes the link once the guest demo is live.
 linkNote: Guest demo coming.
 ---

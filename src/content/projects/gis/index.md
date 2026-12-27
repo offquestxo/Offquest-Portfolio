@@ -31,6 +31,9 @@ facts:
     label: to host
   - value: "0"
     label: axe violations on 18 screens
+hardPart:
+  text: "The first version didn't have enough demographics or options to explore. I found more public data, then stored it as static files the map fetches only when it needs them."
+  value: "1,518 indicators, $0/month"
 link:
   href: https://demo.offquest-dev.app
   label: Explore ↗
