@@ -9,7 +9,7 @@
       "title": "Flashcards & drills",
       "metric": "2,118 cards · used daily",
       "desc": "Flashcards and drills for a court-interpreter oral exam.",
-      "why": "[TODO: why, from Jason]"
+      "why": "The exam is spoken, so it needed drills, not just cards."
     },
     {
       "id": "fsrs",
@@ -25,7 +25,7 @@
       "title": "Offline store",
       "metric": "offline-first",
       "desc": "Reviews are kept in the browser and synced by a sync engine.",
-      "why": "[TODO: why, from Jason]"
+      "why": "Studying shouldn't stop when the signal does."
     },
     {
       "id": "sync",
@@ -33,7 +33,7 @@
       "title": "Sync & accounts",
       "metric": "33 database tests · 51 end-to-end",
       "desc": "Postgres, Auth, Storage and one Edge Function behind the sync.",
-      "why": "[TODO: why, from Jason]"
+      "why": "Progress follows the learner from one device to another."
     }
   ]
 }

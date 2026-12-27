@@ -34,6 +34,9 @@ facts:
     label: game modes
   - value: 209 + 34
     label: engine and kart tests
+hardPart:
+  text: "A room can go to sleep mid-game and forget everything. I save it after every change, so the game picks up where it left off."
+  value: "13 game modes"
 linkNote: Launches spring 2027.
 ---
 

@@ -22,6 +22,8 @@ Date: 2026-12-26 · Status: built to the approved plan (`docs/drafts/m6-launch-p
 
 9. **Focus returns after closing a panel in Safari.** Safari doesn't focus a clicked button; it focuses whatever is around it. The
    demos, "X-Ray this site" and the Ask panel now count that as focus having been inside.
+   The project X-Rays do too, after a click on a part (2026-12-27). Only WebKit on a Mac shows this: on GitHub's Linux machines it
+   does focus clicked buttons, so run `npm run test:webkit` on the Mac after touching focus code.
 10. **Safari can run scripts before the stylesheet is in.** Anything that measures the page then gets wrong numbers: project and X-Ray
     links landed on the wrong card, and count-ups locked in too wide. `work-dial.js` and `motion.js` now wait for the styles first.
     New code that measures at load must do the same.
@@ -29,6 +31,8 @@ Date: 2026-12-26 · Status: built to the approved plan (`docs/drafts/m6-launch-p
     projects with clips have a looser LCP limit there (2.6 s): the local model reads about 0.45 s high. On a Cloudflare preview
     (2026-12-26, 4 runs each) they took 1.92-2.05 s and 1.98 s against SPEC's 2.0 s, so there is no room to spare. Check them on the
     live site after each deploy: `LIGHTHOUSE_BASE_URL=https://offquest-dev.app npm run lighthouse`.
+    Live, 2026-12-27, after PR 19: touch grass 1.90-1.97 s (5 runs, passes). GoodCompany&Ette 1.82-2.05 s, on the line: over in 1 of
+    4 single runs, and in all three tries of the script (2.05 s). Every other page is 1.07-1.23 s.
 12. **Tests don't expect sound where the test browser has none.** Playwright's WebKit, and Firefox on GitHub's machines, never move the
     audio clock; there the tests check the site's silent version. Real Safari sound is checked by hand on an iPhone.
 

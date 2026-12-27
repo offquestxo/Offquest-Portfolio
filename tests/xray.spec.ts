@@ -138,11 +138,14 @@ test('Back closes the X-Ray (focus returns to the switch); Forward reopens it', 
   await expect(slot(page, 'interphq').locator('[data-part="offline"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('the hard part: real text where Jason wrote one, no box otherwise', async ({ page }) => {
-  await page.goto('/#work/thanh-viet/xray');
-  await expect(slot(page, 'thanh-viet').locator('.xr-hard')).toContainText('33% → 94%');
-  await page.goto('/?h=1#work/gis/xray');
-  await expect(slot(page, 'gis').locator('.xr-hard')).toHaveCount(0);
+test('every X-Ray shows its hard part, and a "why" for each part', async ({ request }) => {
+  const count = (html: string, cls: string) => html.split(`class="${cls}"`).length - 1;
+  for (const slug of slugs) {
+    const html = await (await request.get(`/xray/${slug}/`)).text();
+    expect(count(html, 'xr-hard'), slug).toBe(1);
+    expect(count(html, 'xr-why'), slug).toBe(xrays[slug]!.parts.length);
+  }
+  expect(await (await request.get('/xray/thanh-viet/')).text()).toContain('33% → 94%');
 });
 
 test('reduced motion: no scan line and no packet; the blueprint in its end state', async ({ browser }, info) => {

@@ -36,6 +36,9 @@ facts:
     label: decision-log entries (~219 decisions)
   - value: 75 in 47 s
     label: items scored in parallel
+hardPart:
+  text: "Every quote was real, but some claims said more than their quote did. I added a second check that compares each claim with its quote."
+  value: "41/41 claims verified"
 link:
   href: https://github.com/offquestxo/Wyrd-Engine
   label: View the code ↗

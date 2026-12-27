@@ -56,6 +56,8 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - Tests: 215 unit, 33 database, 51 end-to-end.
 - Guest demo: original 20-term sample deck (corrected from ~25, Jason, 2026-12-18), browser voice only, progress kept in the browser. `[TODO: https://flashcards.offquest-dev.app/?guest=1 — link returns in M5 with the demos; host not live yet]`
 - Flip-card sample term (from that deck, signed off): front "felony"; back "delito grave — not felonía (treachery)".
+- Sync test: 10 reviews done offline, then a reload and 3 forced syncs, reached the server exactly once each (`docs/STATUS.md`, T5, in the private repo; Jason, 2026-12-27).
+- Before the guest demo is ever linked: check that the learner's name and nicknames don't appear in any code or data it serves. Until then the site says "Guest demo coming" (Jason, 2026-12-27).
 - Never name the learner. Never link the private repo.
 
 ## touch grass
@@ -65,7 +67,9 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - Tests: 36 unit, 26 acceptance + 17 hardening, 49 store checks.
 - Load (both on a free-tier database with nano compute): 1,000 concurrent steady, p95 ~330 ms, 0% errors. Breaking point ~1.0–1.6k on a free-tier database with nano compute (a floor, not a ceiling).
 - 60 fps average on iPhone (TikTok build). 429 KB gzipped game code. Builds for TikTok, iOS, itch.
-- Store: paused. No store line on the site (Jason, 2026-12-26).
+- Score saves, staging load test on the free tier (Jason, 2026-12-27): before the database change, score submits were p95 ~8 s at 60 players, with about 10 database calls each. After it, one call each: p95 ~0.33 s at 60 players, and ~330 ms at a steady 1,000.
+- Don't claim more than 1,000 concurrent players. Nothing larger held up in a test (Jason, 2026-12-27).
+- Store: paused. No store line on the project card or page, for good; it doesn't wait on a sale (Jason, 2026-12-27). The two Wayfinder answers that say the store is paused ("What is touch grass?", "How do payments work?") stay.
 - No total run count claimed.
 
 ## Georgia Data Explorer
@@ -116,7 +120,7 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 
 ## M3 additions (Jason, 2026-12-18)
 - X-Ray content for Georgia, Wyrd, GoodCompany&Ette, InterpHQ and touch grass: approved as drafted in `docs/drafts/m3-xray-plan.md`, including the lines marked "inferred" there. It lives in each project's `xray.json`.
-- Still `[TODO]`: the "why" lines marked TODO in those files, and five hard parts (all but Thanh Việt).
+- The "why" lines and hard parts missing then are filled in: see "M6 additions".
 - touch grass gets no store part (Jason, 2026-12-26).
 
 ---
@@ -132,3 +136,18 @@ M1.5 (Jason, 2026-12-17): Work becomes a compass dial with all six projects; tou
 - GoodCompany&Ette, Family Trivia rules (the game's engine): 30 seconds a question; 500 points for a right answer plus up to 500 for speed; +100 for each answer in a row after the first, at most +300. The demo plays one round of 3 questions.
 - GoodCompany&Ette rooms: one SQLite-backed Durable Object per room code. The demo has no server; it runs in the browser.
 - Thanh Việt pitch needle: the demo uses the app's own `src/lib/pitch.ts`. "Hear the shape" is a synthesized hum, not a native speaker.
+
+---
+
+## M6 additions (Jason, 2026-12-27)
+Hard parts, in Jason's words, each with its short result. They live in each project's `index.md` (`hardPart`).
+- Georgia: "The first version didn't have enough demographics or options to explore. I found more public data, then stored it as static files the map fetches only when it needs them." → 1,518 indicators, $0/month
+- Wyrd: "Every quote was real, but some claims said more than their quote did. I added a second check that compares each claim with its quote." → 41/41 claims verified
+- InterpHQ: "Syncing didn't fit the learning method, where every answer decides when a card comes back. Now each review saves on the device first, and a sync can't overwrite it before it's sent." → 10/10 offline reviews synced, no duplicates
+- touch grass: "With just 60 test players, saving a score could take about 8 seconds, because each one made about 10 trips to the database. I cut that to one." → 1,000 players, p95 ~330 ms
+- GoodCompany&Ette: "A room can go to sleep mid-game and forget everything. I save it after every change, so the game picks up where it left off." → 13 game modes
+
+"Why it's built this way" lines, all nine approved by Jason. They live in each project's `xray.json`.
+- Wyrd job runner: a failed step fails the plan and skips the rest; only failed scoring batches go back in the queue for another provider (`docs/decisions.md` in the public repo). Never say each step runs on its own.
+
+Also approved: the console note (`site.json`) and the Wayfinder's answer to "When does it launch?".
